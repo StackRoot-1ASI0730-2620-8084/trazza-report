@@ -152,7 +152,7 @@ En esta sección se presentan los líderes y colaboradores responsables de los p
 
 El objetivo del Sprint 2 fue desplegar la primera versión del frontend de la Web Application. Las tareas se agruparon por bounded context y se trabajaron en el repositorio `trazza-webapp`. En paralelo se publicó una nueva versión del Landing Page en `trazza-website`.
 
-**URL público del Board:** [Pendiente: URL del Board del Sprint 2](URL)
+**URL público del Board:** [URL del Board del Sprint 2](https://trello.com/b/qQGOPUTO/sprint-backlog-2)
 
 | Sprint # | Sprint 2 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -208,8 +208,17 @@ Al cierre del Sprint 2, la Web Application quedó publicada con sus vistas princ
 
 <!-- Pendiente: capturas de la Web Application del Sprint 2 en assets/images/chapter5/ -->
 
+<div align="center">
 
-**Video de navegación del Sprint 2:** [Pendiente: URL del video del Sprint 2](URL)
+![Foto](../assets/images/chapter5/Sprint2/1.jpeg)
+
+![Foto](../assets/images/chapter5/Sprint2/2.jpeg)
+
+![Foto](../assets/images/chapter5/Sprint2/3.jpeg)
+
+</div>
+
+
 
 #### 5.2.2.6. Services Documentation Evidence for Sprint Review
 
@@ -249,6 +258,14 @@ Los conteos consideran commits sin merges con fecha entre el 19 de septiembre y 
 
 
 <!-- Pendiente: capturas de GitHub Insights (Contributors) de trazza-webapp y trazza-website en el Sprint 2 -->
+<div align="center">
+
+![Foto](../assets/images/chapter5/sprint2/contribution.jpeg)
+
+
+![Foto](../assets/images/chapter5/Sprint2/insights.jpeg)
+
+</div>
 
 
 ### 5.2.3. Sprint 3
@@ -290,7 +307,7 @@ Los aspectos del Sprint 3 corresponden a los bounded contexts de los Web Service
 
 El objetivo del Sprint 3 fue implementar y desplegar los Web Services e integrar la Web Application. Cada bounded context se trabajó en su rama `feature/*` de `trazza-platform` y `trazza-webapp`, y se integró a `develop` mediante Pull Requests.
 
-**URL público del Board:** [Pendiente: URL del Board del Sprint 3](URL)
+**URL público del Board:** [URL del Board del Sprint 3](https://trello.com/b/W5B0Tjhs/sprint-backlog-3)
 
 | Sprint # | Sprint 3 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -376,9 +393,56 @@ Al cierre del Sprint 3, la Web Application quedó integrada con los Web Services
 
 
 <!-- Pendiente: capturas de la Web Application del Sprint 3 en assets/images/chapter5/ -->
+<div align="center">
 
+![Foto](../assets/images/chapter5/Sprint3/WebApp/1.png)
 
-**Video de navegación del Sprint 3:** [Pendiente: URL del video del Sprint 3](URL)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/2.png)
+
+![Foto](../assets/images/chapter5/Sprint3/WebApp/3.png)
+
+</div>
+
+**Carrier**
+<div align="center">
+
+![Foto](../assets/images/chapter5/Sprint3/WebApp/4.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/5.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/6.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/7.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/8.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/9.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/10.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/11.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/12.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/13.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/14.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/15.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/16.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/17.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/18.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/19.png)
+
+</div>
+
+**Merchant**
+
+<div align="center">
+
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/1.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/2.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/3.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/4.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/5.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/6.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/7.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/8.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/9.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/10.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/11.png)
+![Foto](../assets/images/chapter5/Sprint3/WebApp/m/12.png)
+
+</div>
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
@@ -409,6 +473,22 @@ Los Web Services se documentaron con OpenAPI y se publican de forma interactiva 
 
 <!-- Pendiente: capturas de Scalar (listado de endpoints y una petición de ejemplo) en assets/images/chapter5/ -->
 
+<div align="center">
+
+![Foto](../assets/images/chapter5/Sprint3/Scalar/1.png)
+![Foto](../assets/images/chapter5/Sprint3/Scalar/2.png)
+![Foto](../assets/images/chapter5/Sprint3/Scalar/3.png)
+![Foto](../assets/images/chapter5/Sprint3/Scalar/4.png)
+![Foto](../assets/images/chapter5/Sprint3/Scalar/5.png)
+![Foto](../assets/images/chapter5/Sprint3/Scalar/6.png)
+![Foto](../assets/images/chapter5/Sprint3/Scalar/7.png)
+![Foto](../assets/images/chapter5/Sprint3/Scalar/8.png)
+
+
+![Foto](../assets/images/chapter5/Sprint3/openapi.png)
+
+</div>
+
 
 #### 5.2.3.7. Software Deployment Evidence for Sprint Review
 
@@ -433,6 +513,7 @@ El endpoint `GET /api/v1/health` de la API desplegada responde `{"status":"healt
 <!-- Pendiente: capturas de AWS Amplify, CloudFront y RDS en assets/images/chapter5/ -->
 
 
+
 #### 5.2.3.8. Team Collaboration Insights during Sprint
 
 En el Sprint 3 el equipo trabajó en `trazza-platform` y `trazza-webapp` con GitFlow: cada bounded context se desarrolló en su rama `feature/*`, los ajustes de integración en ramas `fix/*`, y todo se integró a `develop` mediante Pull Requests. En `trazza-platform` la versión `v1.0.0` se integró a `main` con el Pull Request #11. En `trazza-webapp` el Pull Request de release (#11) quedó abierto al cierre del Sprint.
@@ -450,7 +531,11 @@ Los conteos consideran commits sin merges con fecha entre el 7 de octubre y el 1
 
 <!-- Pendiente: capturas de GitHub Insights (Contributors y Network) de trazza-platform y trazza-webapp en el Sprint 3 -->
 
+<div align="center">
 
+![Foto](../assets/images/chapter5/Sprint3/Contributors.png)
+
+</div>
 
 ### 5.2.4. Sprint 4
 
@@ -484,6 +569,9 @@ En esta sección se registra el avance en producto y en trabajo colaborativo del
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C | C | L | C |
 
 #### 5.2.4.3. Sprint Backlog 4
+El objetivo del Sprint 4 es consolidar, corregir y optimizar lo desarrollado en los Sprints 2 y 3 para la presentación final. Cada responsable trabaja su bounded context en ramas feature/* (mejoras) y fix/* (correcciones) de los repositorios trazza-platform, trazza-webapp y trazza-website, y los integra a develop mediante Pull Requests.
+
+**URL público del Board:** [URL del Board del Sprint 4](https://trello.com/b/L5cqmf6J/sprint-backlog-4)
 
 | Sprint # | Sprint 4 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -493,17 +581,20 @@ En esta sección se registra el avance en producto y en trabajo colaborativo del
 
 
 #### 5.2.4.4. Development Evidence for Sprint Review
+En el Sprint 4 se registran los commits de consolidación, corrección y optimización de los repositorios trazza-platform, trazza-webapp, trazza-website y trazza-report. La siguiente tabla muestra los commits principales por bounded context.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | |  |  |   |  |  |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
-
+Al cierre del Sprint 4, la Landing Page, la Web Application y los Web Services quedan consolidados en su versión final. La siguiente tabla resume las evidencias de ejecución que se presentarán en la revisión del Sprint, siguiendo el recorrido completo de ambos segmentos.
 
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
+En el Sprint 4 se redespliegan los artefactos finales de Trazza con las correcciones y mejoras del Sprint. La API se ejecuta sobre Kestrel en Amazon EC2, detrás de Amazon CloudFront, con base de datos MySQL 8 en Amazon RDS; la Web Application y el Landing Page se publican en AWS Amplify Hosting.
+
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
