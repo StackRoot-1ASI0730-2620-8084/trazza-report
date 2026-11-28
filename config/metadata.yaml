@@ -10,5 +10,14 @@ anchos-imagen:
   reglas:               # primera regla cuyo patrón Lua coincide con la ruta
     - patron: "mob"
       ancho: "38%"
+    # imágenes altas de UXPressia: se limitan para que imagen + enlace + descripción entren en una página
+    - patron: "user%-persona%-JuanDavid"
+      ancho: "67%"
+    - patron: "user%-persona%-ValeriaTorres"
+      ancho: "72%"
+    - patron: "empathy%-map%-juan"
+      ancho: "60%"
+    - patron: "empathy%-map%-valeria"
+      ancho: "54%"
 salto-antes-de:         # patrones Lua de títulos que empiezan en página nueva
   - "^Anexo %u%."
