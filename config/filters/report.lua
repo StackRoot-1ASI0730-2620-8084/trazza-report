@@ -311,9 +311,12 @@ local function transform(blocks)
     local last = out[#out]
     if #out > 0 and not is_pagebreak(last) then out[#out + 1] = pagebreak() end
   end
+  local skip = 0
   for i = first, #blocks do
     local b = blocks[i]
-    if b.t == "RawBlock" and b.format == "tex" and b.text:match("^\\newpage") then
+    if skip > 0 then
+      skip = skip - 1
+    elseif b.t == "RawBlock" and b.format == "tex" and b.text:match("^\\newpage") then
       push_break()
     elseif b.t == "Header" then
       if b.level == 1 then in_front_matter = false end
@@ -323,7 +326,20 @@ local function transform(blocks)
     elseif b.t == "Div" and b.classes:includes("toc") then
       push_break(); out[#out + 1] = toc_block(); push_break()
     elseif b.t == "Para" and image_only(b) then
-      for _, x in ipairs(centered({ size_images(b) })) do out[#out + 1] = x end
+      local nxt, desc = blocks[i + 1], blocks[i + 2]
+      local grouped = is_typst() and nxt and nxt.t == "BlockQuote"
+        and desc and desc.t == "Para" and stringify(desc):match("^Descripci")
+      if grouped then
+        -- imagen + enlace + descripción juntos en la misma página
+        out[#out + 1] = pandoc.RawBlock("typst", "#block(breakable: false)[")
+        for _, x in ipairs(centered({ size_images(b) })) do out[#out + 1] = x end
+        out[#out + 1] = nxt
+        out[#out + 1] = desc
+        out[#out + 1] = pandoc.RawBlock("typst", "]")
+        skip = 2
+      else
+        for _, x in ipairs(centered({ size_images(b) })) do out[#out + 1] = x end
+      end
     else
       out[#out + 1] = b
     end
