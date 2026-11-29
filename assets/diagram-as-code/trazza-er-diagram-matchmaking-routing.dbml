@@ -1,0 +1,116 @@
+// Trazza - Database Diagram - Matchmaking & Routing Bounded Context
+Project trazza {
+  database_type: 'MySQL'
+}
+
+Table return_routes [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  public_id binary(16) [unique, not null]
+  carrier_profile_id bigint [not null]
+  vehicle_id bigint [not null]
+  driver_id bigint
+  origin_address varchar(255) [not null]
+  origin_location point [not null]
+  destination_address varchar(255) [not null]
+  destination_location point [not null]
+  departure_at timestamp [not null]
+  max_shipments tinyint [not null]
+  status varchar(20) [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+
+  Note: 'origin_location / destination_location: POINT SRID 4326'
+}
+
+Table shipment_requests [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  public_id binary(16) [unique, not null]
+  merchant_profile_id bigint [not null]
+  description varchar(500) [not null]
+  weight_kg decimal(10,2) [not null]
+  volume_m3 decimal(7,2) [not null]
+  pickup_address varchar(255) [not null]
+  pickup_location point [not null]
+  delivery_address varchar(255) [not null]
+  delivery_location point [not null]
+  pickup_from timestamp [not null]
+  pickup_until timestamp [not null]
+  status varchar(20) [not null]
+  cancelled_at timestamp
+  cancellation_reason varchar(255)
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+
+  Note: 'pickup_location / delivery_location: POINT SRID 4326'
+}
+
+Table match_proposals [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  public_id binary(16) [unique, not null]
+  shipment_request_id bigint [not null]
+  return_route_id bigint [not null]
+  offered_rate decimal(10,2) [not null]
+  currency varchar(3) [not null]
+  status varchar(20) [not null]
+  responded_at timestamp
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+
+  indexes {
+    (shipment_request_id, return_route_id) [unique]
+  }
+}
+
+Table messages [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  match_proposal_id bigint [not null]
+  sender_user_id bigint [not null]
+  content varchar(2000) [not null]
+  sent_at timestamp [not null]
+  read_at timestamp
+
+  indexes {
+    (match_proposal_id, sent_at)
+  }
+}
+
+// ---- Tablas de otros bounded contexts (solo para resolver relaciones) ----
+Table carrier_profiles [headercolor: #9E9E9E] {
+  id bigint [pk, not null]
+
+  Note: 'Tabla de otro bounded context (solo referencia)'
+}
+
+Table drivers [headercolor: #9E9E9E] {
+  id bigint [pk, not null]
+
+  Note: 'Tabla de otro bounded context (solo referencia)'
+}
+
+Table merchant_profiles [headercolor: #9E9E9E] {
+  id bigint [pk, not null]
+
+  Note: 'Tabla de otro bounded context (solo referencia)'
+}
+
+Table users [headercolor: #9E9E9E] {
+  id bigint [pk, not null]
+
+  Note: 'Tabla de otro bounded context (solo referencia)'
+}
+
+Table vehicles [headercolor: #9E9E9E] {
+  id bigint [pk, not null]
+
+  Note: 'Tabla de otro bounded context (solo referencia)'
+}
+
+// ---- Relationships ----
+Ref: return_routes.carrier_profile_id > carrier_profiles.id
+Ref: return_routes.vehicle_id > vehicles.id
+Ref: return_routes.driver_id > drivers.id
+Ref: shipment_requests.merchant_profile_id > merchant_profiles.id
+Ref: match_proposals.shipment_request_id > shipment_requests.id
+Ref: match_proposals.return_route_id > return_routes.id
+Ref: messages.match_proposal_id > match_proposals.id
+Ref: messages.sender_user_id > users.id
