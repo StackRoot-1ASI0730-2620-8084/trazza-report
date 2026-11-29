@@ -44,13 +44,14 @@ Se dividieron las siguientes ramas para la colaboración en el proyecto:
 * `feature/63-anexos`
 
 ### Avance 1 - AV1
-#### Versiones 1.0 a 1.2 (06/09/2026 – 15/09/2026)
 
-Durante el primer avance (AV1), el equipo StackRoot se centró en sentar las bases del informe: la elaboración del Capítulo 1, la adopción del formato *documentation as code* indicado por el docente y el inicio del Capítulo 2 con la sección de *Needfinding*. Las actividades se desarrollaron de manera colaborativa; nos dividimos las tareas de investigación y redacción para garantizar la participación equitativa de todos los miembros. El trabajo se integró en el repositorio utilizando la estrategia GitFlow, realizando *commits* frecuentes y descriptivos en las ramas correspondientes antes de integrarlos a `develop`. A continuación, se describe cada una de las versiones del informe que conforman este avance:
+Durante el primer avance (AV1), el equipo StackRoot sentó las bases del informe y del producto: la elaboración del Capítulo 1, el inicio del Capítulo 2 y del Capítulo 3, el prototipo y la programación de la Landing Page. Las actividades se desarrollaron de manera colaborativa y el trabajo se integró en el repositorio utilizando la estrategia GitFlow, realizando *commits* frecuentes y descriptivos en las ramas correspondientes antes de integrarlos a `develop`. Las contribuciones de cada integrante fueron las siguientes:
 
-* **Versión 1.0 (06/09/2026) - Elaboración del Capítulo 1:** Primera versión del informe, con el Capítulo 1 (*Introducción*) completo: la descripción de la startup StackRoot y los perfiles de los integrantes del equipo (sección 1.1), los antecedentes y la problemática que aborda Trazza junto con el *Lean UX Process* (*Problem Statements*, *Assumptions*, *Hypothesis Statements* y *Lean UX Canvas*) en la sección 1.2, y la definición de los segmentos objetivo (sección 1.3). Este avance se trabajó inicialmente en un repositorio previo del equipo (NexusLibre) y fue migrado al repositorio `Trazza-report` el 15/09/2026.
-* **Versión 1.1 (13/09/2026) - Correcciones del docente y formato *documentation as code*:** Aplicación de las observaciones del docente sobre la primera versión. Se reorganizaron las carpetas y archivos del repositorio según la plantilla *documentation as code* proporcionada en el curso (carpeta `assets` para los recursos gráficos, separación del contenido por capítulos y actualización del índice), se registraron los nombres de los integrantes en el control de versiones y se corrigió el formato de la tabla del *Student Outcome*.
-* **Versión 1.2 (15/09/2026) - Needfinding:** Elaboración y redacción completa de la sección 2.3 *Needfinding* a partir de la información recolectada en las entrevistas. Incluye los *User Personas* de los dos segmentos objetivo (Juan David Ramos, transportista de carga terrestre, y Valeria Torres, emprendedora MYPE), el *User Task Matrix*, los *User Journey Maps* y los *Empathy Maps* de cada persona, así como los escenarios *As-Is* que describen la situación actual de ambos segmentos antes de contar con la plataforma.
+* **Emanuel Renato Checalla Apaza (`Emanuelca135`):** Elaboración del prototipo de la Landing Page.
+* **Fabricio Jofred Lozano Quispe (`FabricioZz15`):** Programación de la Landing Page.
+* **Ingrid Melani Medina Merma (`Grini913`):** Elaboración del Needfinding (sección 2.3).
+* **Gabriel Augusto Peñaranda Caldas (`gapc2024`):** Elaboración del Capítulo 1, del Product Backlog, de las entrevistas y del Keynote.
+* **Rodrigo Matias Vite Celis (`rodriznnn`):** Elaboración del Capítulo 3.
 
 **Analíticas de colaboración del repositorio del informe (Contributors y Network Graph):**
 
