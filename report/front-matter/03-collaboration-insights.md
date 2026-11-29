@@ -52,11 +52,15 @@ Durante el primer avance (AV1), el equipo StackRoot se centró en sentar las bas
 * **Versión 1.1 (13/09/2026) - Correcciones del docente y formato *documentation as code*:** Aplicación de las observaciones del docente sobre la primera versión. Se reorganizaron las carpetas y archivos del repositorio según la plantilla *documentation as code* proporcionada en el curso (carpeta `assets` para los recursos gráficos, separación del contenido por capítulos y actualización del índice), se registraron los nombres de los integrantes en el control de versiones y se corrigió el formato de la tabla del *Student Outcome*.
 * **Versión 1.2 (15/09/2026) - Needfinding:** Elaboración y redacción completa de la sección 2.3 *Needfinding* a partir de la información recolectada en las entrevistas. Incluye los *User Personas* de los dos segmentos objetivo (Juan David Ramos, transportista de carga terrestre, y Valeria Torres, emprendedora MYPE), el *User Task Matrix*, los *User Journey Maps* y los *Empathy Maps* de cada persona, así como los escenarios *As-Is* que describen la situación actual de ambos segmentos antes de contar con la plataforma.
 
-**Analíticas de colaboración (Contributors y Network Graph):**
+**Analíticas de colaboración del repositorio del informe (Contributors y Network Graph):**
 
 ![GitHub Contributors - AV1](../../assets/images/av1-contributors.png)
 
 ![GitHub Network Graph - AV1](../../assets/images/av1-network-graph.png)
+
+**Analíticas de colaboración del repositorio del Landing Page (Contributors):**
+
+![GitHub Contributors Landing Page - AV1](../../assets/images/av1-website-contributors.png)
 
 ### Trabajo Parcial - TB1
 #### Versiones 2.0 a 2.9 (01/10/2026 – 06/10/2026)
