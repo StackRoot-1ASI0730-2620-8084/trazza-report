@@ -1,0 +1,121 @@
+// Trazza - Database Diagram - Service Execution & Monitoring Bounded Context
+Project trazza {
+  database_type: 'MySQL'
+}
+
+Table trips [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  public_id binary(16) [unique, not null]
+  match_proposal_id bigint [unique, not null]
+  driver_id bigint
+  agreed_rate decimal(10,2) [not null]
+  currency char(3) [not null]
+  status varchar(20) [not null]
+  picked_up_at timestamp
+  delivered_at timestamp
+  confirmed_at timestamp
+  cancelled_at timestamp
+  cancelled_by_user_id bigint
+  cancellation_reason varchar(255)
+  total_distance_km decimal(8,2)
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table trip_status_history [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  trip_id bigint [not null]
+  from_status varchar(20)
+  to_status varchar(20) [not null]
+  changed_by_user_id bigint
+  changed_at timestamp [not null]
+}
+
+Table tracking_points [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  trip_id bigint [not null]
+  location point [not null]
+  speed_kmh decimal(6,2)
+  source varchar(10) [not null]
+  recorded_at timestamp [not null]
+
+  Note: 'location: POINT SRID 4326'
+}
+
+Table deviation_alerts [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  trip_id bigint [not null]
+  location point [not null]
+  deviation_km decimal(8,2) [not null]
+  detected_at timestamp [not null]
+  notified_at timestamp
+  acknowledged_at timestamp
+
+  Note: 'location: POINT SRID 4326'
+}
+
+Table incidents [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  trip_id bigint [not null]
+  reported_by_user_id bigint [not null]
+  type varchar(20) [not null]
+  description varchar(1000) [not null]
+  status varchar(20) [not null]
+  resolution varchar(1000)
+  reported_at timestamp [not null]
+  resolved_at timestamp
+}
+
+Table incident_evidences [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  incident_id bigint [not null]
+  s3_key varchar(512) [not null]
+  uploaded_at timestamp [not null]
+}
+
+Table iot_devices [headercolor: #306B99] {
+  id bigint [pk, increment, not null]
+  serial_number varchar(60) [unique, not null]
+  status varchar(20) [not null]
+  assigned_vehicle_id bigint
+  loaned_at timestamp
+  created_at timestamp [not null]
+}
+
+// ---- Tablas de otros bounded contexts (solo para resolver relaciones) ----
+Table drivers [headercolor: #9E9E9E] {
+  id bigint [pk, not null]
+
+  Note: 'Tabla de otro bounded context (solo referencia)'
+}
+
+Table match_proposals [headercolor: #9E9E9E] {
+  id bigint [pk, not null]
+
+  Note: 'Tabla de otro bounded context (solo referencia)'
+}
+
+Table users [headercolor: #9E9E9E] {
+  id bigint [pk, not null]
+
+  Note: 'Tabla de otro bounded context (solo referencia)'
+}
+
+Table vehicles [headercolor: #9E9E9E] {
+  id bigint [pk, not null]
+
+  Note: 'Tabla de otro bounded context (solo referencia)'
+}
+
+// ---- Relationships ----
+Ref: trips.match_proposal_id - match_proposals.id
+Ref: trips.driver_id > drivers.id
+Ref: trips.cancelled_by_user_id > users.id
+Ref: trip_status_history.trip_id > trips.id
+Ref: trip_status_history.changed_by_user_id > users.id
+Ref: tracking_points.trip_id > trips.id
+Ref: deviation_alerts.trip_id > trips.id
+Ref: incidents.trip_id > trips.id
+Ref: incidents.reported_by_user_id > users.id
+Ref: incident_evidences.incident_id > incidents.id
+Ref: iot_devices.assigned_vehicle_id > vehicles.id
