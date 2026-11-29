@@ -84,6 +84,26 @@ A continuación, explicamos y detallamos las analíticas de colaboración en bas
 
 ![GitHub Network Graph](../../assets/images/github-network-graph.jpeg)
 
+#### Analíticas de colaboración del TB1 en Trazza-report
+
+**Contributors:**
+
+![GitHub Contributors Trazza-report - TB1](../../assets/images/tb1-report-contributors.png)
+
+**Network Graph:**
+
+![GitHub Network Graph Trazza-report - TB1](../../assets/images/tb1-report-network-graph.png)
+
+#### Analíticas de colaboración del TB1 en Trazza-webapp
+
+**Contributors:**
+
+![GitHub Contributors Trazza-webapp - TB1](../../assets/images/tb1-webapp-contributors.png)
+
+**Network Graph:**
+
+![GitHub Network Graph Trazza-webapp - TB1](../../assets/images/tb1-webapp-network-graph.png)
+
 
 ### Avance 2 - AV2
 #### Versiones 3.0 a 3.3 (10/11/2026 – 13/11/2026)
