@@ -1,0 +1,403 @@
+@startuml
+title Trazza - Class Diagram (Web Application, Matchmaking & Routing)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+left to right direction
+
+package "Matchmaking & Routing Bounded Context" as matchmaking {
+
+    package "Domain" as mm_domain {
+
+        class Place <<value object>> {
+            - address: string
+            - latitude: Number|null
+            - longitude: Number|null
+            + constructor({address, latitude, longitude})
+        }
+
+        class ReturnRoute <<entity>> {
+            + {static} MAX_SHIPMENTS: Number
+            - id: string
+            - origin: Place
+            - destination: Place
+            - departureAt: string
+            - maxShipments: Number
+            - status: ReturnRouteStatus
+            - vehicle: Vehicle
+            - driverId: string|null
+            - driverName: string|null
+            - acceptedShipments: Number
+            - availableWeightKg: Number
+            - availableVolumeM3: Number
+            - pendingProposals: Number
+            - createdAt: string|null
+            + label: string
+            + isOpen: boolean
+            + isClosed: boolean
+            + freeSlots: Number
+            + constructor(params)
+        }
+
+        class ShipmentRequest <<entity>> {
+            - id: string
+            - description: string
+            - weightKg: Number
+            - volumeM3: Number
+            - pickup: Place
+            - delivery: Place
+            - pickupFrom: string
+            - pickupUntil: string
+            - status: ShipmentRequestStatus
+            - merchantName: string
+            - pendingProposals: Number
+            - cancellationReason: string|null
+            - cancelledAt: string|null
+            - createdAt: string|null
+            + label: string
+            + isOpen: boolean
+            + constructor(params)
+        }
+
+        class MatchProposal <<entity>> {
+            - id: string
+            - offeredRate: Number
+            - currency: string
+            - status: MatchProposalStatus
+            - respondedAt: string|null
+            - createdAt: string|null
+            - route: ReturnRoute
+            - shipment: ShipmentRequest
+            - carrier: object|null
+            - merchant: object|null
+            - tripId: string|null
+            + isPending: boolean
+            + isAccepted: boolean
+            + chatOpen: boolean
+            + constructor(params)
+        }
+
+        class Message <<entity>> {
+            - id: string
+            - senderId: Number
+            - senderName: string
+            - isMine: boolean
+            - content: string
+            - sentAt: string
+            - readAt: string|null
+            + constructor(params)
+        }
+
+        enum ReturnRouteStatus {
+            PUBLISHED
+            FULL
+            IN_PROGRESS
+            COMPLETED
+            CANCELLED
+        }
+
+        enum ShipmentRequestStatus {
+            OPEN
+            MATCHED
+            IN_TRANSIT
+            DELIVERED
+            CANCELLED
+        }
+
+        enum MatchProposalStatus {
+            PENDING
+            ACCEPTED
+            REJECTED
+            EXPIRED
+            CANCELLED
+        }
+
+        class CreateReturnRouteCommand <<command>> {
+            - vehicleId: string
+            - driverId: string|null
+            - origin: object
+            - destination: object
+            - departureAt: string
+            - maxShipments: Number
+            + constructor(params)
+        }
+
+        class CreateShipmentRequestCommand <<command>> {
+            - description: string
+            - weightKg: Number
+            - volumeM3: Number
+            - pickup: object
+            - delivery: object
+            - pickupFrom: string
+            - pickupUntil: string
+            + constructor(params)
+        }
+
+        class CreateMatchProposalCommand <<command>> {
+            - shipmentRequestId: string
+            - returnRouteId: string
+            - offeredRate: Number
+            - currency: string
+            + constructor(params)
+        }
+
+        ReturnRoute "1" *-- "2" Place : origin / destination
+        ShipmentRequest "1" *-- "2" Place : pickup / delivery
+        ReturnRoute "1" --> "1" ReturnRouteStatus : status
+        ShipmentRequest "1" --> "1" ShipmentRequestStatus : status
+        MatchProposal "1" --> "1" MatchProposalStatus : status
+        ReturnRoute "1" -- "0..*" MatchProposal : receives
+        ShipmentRequest "1" -- "0..*" MatchProposal : generates
+        MatchProposal "1" *-- "0..*" Message : contains
+        CreateReturnRouteCommand "1" ..> "1" ReturnRoute : creates
+        CreateShipmentRequestCommand "1" ..> "1" ShipmentRequest : creates
+        CreateMatchProposalCommand "1" ..> "1" MatchProposal : creates
+    }
+
+    package "Infrastructure" as mm_infrastructure {
+
+        class MatchmakingAssembler <<assembler>> {
+            + {static} toRoute(resource, context): ReturnRoute
+            + {static} toShipment(resource, pendingProposals): ShipmentRequest
+            + {static} toProposal(resource, route, shipment): MatchProposal
+            + {static} toMessage(resource, mySenderId): Message
+            + {static} toRouteResource(command): object
+            + {static} toShipmentResource(command): object
+            + {static} toProposalResource(command): object
+        }
+
+        class MatchmakingApi {
+            - returnRoutesPath: string
+            - shipmentRequestsPath: string
+            - matchProposalsPath: string
+            + listMyRoutes(): Promise
+            + getRoute(id): Promise
+            + createRoute(resource): Promise
+            + cancelRoute(id): Promise
+            + suggestShipments(routeId): Promise
+            + listMyShipments(): Promise
+            + listOpenShipments(): Promise
+            + getShipment(id): Promise
+            + createShipment(resource): Promise
+            + cancelShipment(id, reason): Promise
+            + suggestRoutes(shipmentId): Promise
+            + listProposals(): Promise
+            + getProposal(id): Promise
+            + createProposal(resource): Promise
+            + respondProposal(id, action): Promise
+            + listMessages(proposalId): Promise
+            + sendMessage(proposalId, content): Promise
+        }
+    }
+
+    package "Application" as mm_application {
+
+        class MatchmakingStore <<store>> {
+            - myRoutes: ReturnRoute[]
+            - myShipments: ShipmentRequest[]
+            - openShipments: ShipmentRequest[]
+            - proposals: MatchProposal[]
+            - loaded: boolean
+            + openRoutes: computed
+            + pendingProposals: computed
+            + fetchAll(role)
+            + fetchCarrierData()
+            + fetchMerchantData()
+            + fetchProposals()
+            + getRoute(id): ReturnRoute
+            + createRoute(command): ReturnRoute
+            + cancelRoute(route)
+            + suggestShipments(routeId): ShipmentRequest[]
+            + createShipment(command): ShipmentRequest
+            + cancelShipment(shipment, reason)
+            + suggestRoutes(shipmentId): ReturnRoute[]
+            + getProposal(id): MatchProposal
+            + createProposal(command): MatchProposal
+            + respondProposal(proposal, action): MatchProposal
+            + listMessages(proposalId): Message[]
+            + sendMessage(proposalId, content): Message
+        }
+    }
+
+    package "Presentation" as mm_presentation {
+
+        package "Components" as mm_components {
+
+            class OfferDialog <<component>> {
+                + emits: update:visible, created
+                - t: function
+                - locale: Ref
+                - store: MatchmakingStore
+                - visible: boolean
+                - shipment: ShipmentRequest|null
+                - routes: ReturnRoute[]
+                - routeId: string|null
+                - selectedRouteId: string|null
+                - rate: Number|null
+                - sending: boolean
+                - routeOptions: computed
+                + submit()
+            }
+
+            class ChatPanel <<component>> {
+                - t: function
+                - locale: Ref
+                - store: MatchmakingStore
+                - proposalId: string
+                - open: boolean
+                - counterpart: string
+                - list: Ref
+                - messages: Message[]
+                - draft: string
+                + scrollDown()
+                + load()
+                + send()
+            }
+        }
+
+        package "Views" as mm_views {
+
+            class ReturnRouteList <<component>> {
+                - t: function
+                - locale: Ref
+                - router: Router
+                - confirm: function
+                - store: MatchmakingStore
+                + cancel(route)
+            }
+
+            class ReturnRouteForm <<component>> {
+                - t: function
+                - router: Router
+                - route: Route
+                - store: MatchmakingStore
+                - fleet: FleetStore
+                - form: object
+                - vehicleOptions: computed
+                - driverOptions: computed
+                - slotOptions: Number[]
+                + submit()
+            }
+
+            class RouteSuggestions <<component>> {
+                - t: function
+                - locale: Ref
+                - route: Route
+                - currentRoute: Route
+                - store: MatchmakingStore
+                - suggestions: ShipmentRequest[]
+                - loading: boolean
+                - offerVisible: boolean
+                - selected: ShipmentRequest|null
+                - stops: computed
+                + load()
+                + offer(shipment)
+            }
+
+            class OpenShipments <<component>> {
+                - t: function
+                - locale: Ref
+                - store: MatchmakingStore
+                - offerVisible: boolean
+                - selected: ShipmentRequest|null
+                - loading: boolean
+                + offer(shipment)
+            }
+
+            class ShipmentRequestList <<component>> {
+                - t: function
+                - locale: Ref
+                - router: Router
+                - store: MatchmakingStore
+                - loading: boolean
+                - cancelVisible: boolean
+                - cancelReason: string
+                - target: ShipmentRequest|null
+                - suggestionsVisible: boolean
+                - suggestions: ReturnRoute[]
+                + askCancel(shipment)
+                + cancel()
+                + showSuggestions(shipment)
+            }
+
+            class ShipmentRequestForm <<component>> {
+                - t: function
+                - router: Router
+                - store: MatchmakingStore
+                - fleet: FleetStore
+                - form: object
+                + submit()
+            }
+
+            class ProposalList <<component>> {
+                - t: function
+                - locale: Ref
+                - router: Router
+                - store: MatchmakingStore
+                - iam: IamStore
+                - loading: boolean
+                + counterpart(proposal): object
+                + open(proposal)
+            }
+
+            class ProposalDetail <<component>> {
+                - t: function
+                - locale: Ref
+                - router: Router
+                - currentRoute: Route
+                - confirm: function
+                - store: MatchmakingStore
+                - iam: IamStore
+                - proposal: MatchProposal
+                - busy: boolean
+                - stops: computed
+                - counterpart: computed
+                + run(action)
+                + ask(action, severity)
+            }
+        }
+    }
+}
+
+' ---- Classes of other bounded contexts, shown only to resolve relationships ----
+package "External references" as external #F5F5F5 {
+    class Driver <<entity>> #EEEEEE
+    class FleetStore <<store>> #EEEEEE
+    class IamStore <<store>> #EEEEEE
+    class Trip <<entity>> #EEEEEE
+    class Vehicle <<entity>> #EEEEEE
+}
+
+' ---- Relationships ----
+MatchmakingStore "1" --> "1" MatchmakingApi : calls
+MatchmakingStore "1" --> "1" MatchmakingAssembler : maps with
+MatchmakingStore "1" ..> "1" FleetStore : vehicles / drivers
+MatchmakingStore "1" ..> "1" IamStore : current user
+MatchmakingAssembler "1" ..> "0..*" ReturnRoute : builds
+MatchmakingAssembler "1" ..> "0..*" ShipmentRequest : builds
+MatchmakingAssembler "1" ..> "0..*" MatchProposal : builds
+MatchmakingAssembler "1" ..> "0..*" Message : builds
+OfferDialog "1" --> "1" MatchmakingStore : uses
+OfferDialog "1" --> "0..*" CreateMatchProposalCommand : creates
+ChatPanel "1" --> "1" MatchmakingStore : uses
+ReturnRouteList "1" --> "1" MatchmakingStore : uses
+ReturnRouteForm "1" --> "1" MatchmakingStore : uses
+ReturnRouteForm "1" --> "0..*" CreateReturnRouteCommand : creates
+ReturnRouteForm "1" --> "1" FleetStore : uses
+RouteSuggestions "1" --> "1" MatchmakingStore : uses
+RouteSuggestions "1" --> "0..*" OfferDialog : renders
+OpenShipments "1" --> "1" MatchmakingStore : uses
+OpenShipments "1" --> "0..*" OfferDialog : renders
+ShipmentRequestList "1" --> "1" MatchmakingStore : uses
+ShipmentRequestForm "1" --> "1" MatchmakingStore : uses
+ShipmentRequestForm "1" --> "0..*" CreateShipmentRequestCommand : creates
+ShipmentRequestForm "1" --> "1" FleetStore : uses
+ProposalList "1" --> "1" MatchmakingStore : uses
+ProposalList "1" --> "1" IamStore : uses
+ProposalDetail "1" --> "1" MatchmakingStore : uses
+ProposalDetail "1" --> "1" IamStore : uses
+ProposalDetail "1" --> "0..*" ChatPanel : renders
+ReturnRoute "0..*" ..> "1" Vehicle : vehicle
+ReturnRoute "0..*" ..> "0..1" Driver : driver
+MatchProposal "1" ..> "0..1" Trip : generates trip
+
+@enduml

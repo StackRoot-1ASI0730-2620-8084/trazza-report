@@ -1,0 +1,384 @@
+@startuml
+title Trazza - Class Diagram (Web Application, IAM & Profiles)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+left to right direction
+
+package "IAM & Profiles Bounded Context" as iam {
+
+    package "Domain" as iam_domain {
+
+        class UserRole <<value object>> {
+            + {static} CARRIER: string
+            + {static} MERCHANT: string
+            + {static} VALUES: string[]
+            - _value: string
+            + value: string
+            + isCarrier: boolean
+            + isMerchant: boolean
+            + constructor(value)
+        }
+
+        class User <<entity>> {
+            - id: string
+            - email: string
+            - roles: string[]
+            - fullName: string
+            - dniMasked: string
+            - phone: string|null
+            - kycStatus: string|null
+            - carrierProfileId: string|null
+            - merchantProfile: object|null
+            - createdAt: string|null
+            + isCarrier: boolean
+            + isMerchant: boolean
+            + hasBothRoles: boolean
+            + isIdentityValidated: boolean
+            + constructor(params)
+            + hasRole(role): boolean
+        }
+
+        class Vehicle <<entity>> {
+            - id: string|null
+            - plate: string
+            - model: string
+            - maxLoadKg: Number
+            - cargoLengthM: Number
+            - cargoWidthM: Number
+            - cargoHeightM: Number
+            - cargoVolumeM3: Number
+            - photoS3Key: string|null
+            - isActive: boolean
+            + label: string
+            + constructor(params)
+        }
+
+        class Driver <<entity>> {
+            - id: string|null
+            - fullName: string
+            - sex: string|null
+            - experienceStars: Number
+            - isActive: boolean
+            + constructor(params)
+        }
+
+        class SavedAddress <<entity>> {
+            - id: string|null
+            - label: string
+            - address: string
+            - district: string|null
+            - latitude: Number|null
+            - longitude: Number|null
+            + constructor(params)
+        }
+
+        class Email <<value object>> {
+            + {static} PATTERN: RegExp
+            - _value: string
+            + value: string
+            + constructor(value)
+            + equals(other): boolean
+        }
+
+        class Phone <<value object>> {
+            + {static} PATTERN: RegExp
+            - _value: string
+            + value: string
+            + formatted: string
+            + constructor(value)
+        }
+
+        class Dni <<value object>> {
+            + {static} PATTERN: RegExp
+            - _value: string
+            + value: string
+            + constructor(value)
+        }
+
+        class Ruc <<value object>> {
+            + {static} PATTERN: RegExp
+            - _value: string
+            + value: string
+            + isCompany: boolean
+            + constructor(value)
+        }
+
+        class LicensePlate <<value object>> {
+            + {static} PATTERN: RegExp
+            - _value: string
+            + value: string
+            + constructor(value)
+            + equals(other): boolean
+        }
+
+        class SignInCommand <<command>> {
+            - _email: Email
+            - _password: string
+            + email: string
+            + password: string
+            + constructor({email, password})
+        }
+
+        class SignUpCommand <<command>> {
+            + {static} MIN_PASSWORD_LENGTH: Number
+            - _role: UserRole
+            - _fullName: string
+            - _businessName: string
+            - _businessType: string
+            - _email: Email
+            - _phone: Phone
+            - _dni: Dni
+            - _ruc: Ruc|null
+            - _password: string
+            + role: string
+            + fullName: string
+            + businessName: string
+            + businessType: string
+            + email: string
+            + phone: string
+            + dni: string
+            + ruc: string|null
+            + password: string
+            + isMerchant: boolean
+            + constructor({role, fullName, businessName, businessType, email, phone, dni, ruc, password, confirmPassword, acceptedTerms})
+        }
+
+        User "1" --> "1..2" UserRole : roles
+        User "1" -- "0..*" Vehicle : owns (carrier)
+        User "1" -- "0..*" Driver : employs (carrier)
+        User "1" -- "0..*" SavedAddress : saves
+        SignInCommand "1" --> "1" Email : email
+        SignUpCommand "1" --> "1" UserRole : role
+        SignUpCommand "1" --> "1" Email : email
+        SignUpCommand "1" --> "1" Phone : phone
+        SignUpCommand "1" --> "1" Dni : dni
+        SignUpCommand "1" --> "0..1" Ruc : ruc
+    }
+
+    package "Infrastructure" as iam_infrastructure {
+
+        class IamAssembler <<assembler>> {
+            + {static} toUser(resource): User
+            + {static} toVehicle(resource): Vehicle
+            + {static} toVehicleResource(vehicle): object
+            + {static} toDriver(resource): Driver
+            + {static} toDriverResource(driver): object
+            + {static} toSavedAddress(resource): SavedAddress
+        }
+
+        class IamApi {
+            - vehicles: BaseEndpoint
+            - drivers: BaseEndpoint
+            - savedAddresses: BaseEndpoint
+            + constructor()
+            + signIn(signInCommand): Promise
+            + signUp(signUpCommand): Promise
+            + signOut(refreshToken): Promise
+            + getMe(): Promise
+            + updateIdentity(resource): Promise
+            + addRole(resource): Promise
+            + updateMerchantProfile(resource): Promise
+            + listIdentityVerifications(): Promise
+            + submitIdentityVerification(resource): Promise
+        }
+
+        class sessionStorage <<storage>> {
+            - KEYS: object
+            - listeners: Set
+            + accessToken: string|null
+            + refreshToken: string|null
+            + user: object|null
+            + activeRole: string|null
+            + save(session)
+            + saveUser(user)
+            + clear()
+            + onChange(listener)
+        }
+
+        class authenticationGuard <<guard>> {
+            + {static} authenticationGuard(to): object|boolean
+        }
+
+        class iamInterceptor <<interceptor>> {
+            + {static} iamInterceptor(config): AxiosRequestConfig
+        }
+    }
+
+    package "Application" as iam_application {
+
+        class IamStore <<store>> {
+            - currentUser: User|null
+            - activeRole: string|null
+            - verifications: object[]
+            - errors: Error[]
+            - processing: boolean
+            + isSignedIn: computed
+            + roles: computed
+            + currentRole: computed
+            + currentUserId: computed
+            + isCarrier: computed
+            + isMerchant: computed
+            + signIn(signInCommand): Promise
+            + signUp(signUpCommand): Promise
+            + signOut()
+            + refreshAccount(): Promise
+            + switchRole(role)
+            + updateIdentity(identity): Promise
+            + addRole(role, merchant): Promise
+            + updateMerchantProfile(business): Promise
+            + fetchVerifications()
+            + submitVerification(documentFrontS3Key, documentBackS3Key): Promise
+        }
+
+        class FleetStore <<store>> {
+            - vehicles: Vehicle[]
+            - drivers: Driver[]
+            - savedAddresses: SavedAddress[]
+            - loaded: boolean
+            + activeVehicles: computed
+            + activeDrivers: computed
+            + fetchFleet()
+            + fetchSavedAddresses()
+            + findVehicle(id): Vehicle|null
+            + saveVehicle(vehicle): Promise
+            + deactivateVehicle(vehicle)
+            + saveDriver(driver)
+            + deactivateDriver(driver)
+            + createSavedAddress(savedAddress)
+            + deleteSavedAddress(savedAddress)
+        }
+    }
+
+    package "Presentation" as iam_presentation {
+
+        package "Views" as iam_views {
+
+            class SignIn <<component>> {
+                - t: function
+                - router: Router
+                - iamStore: IamStore
+                - describeError: function
+                - form: object
+                - errorMessage: string
+                + performSignIn()
+            }
+
+            class SignUp <<component>> {
+                - t: function
+                - router: Router
+                - route: Route
+                - iamStore: IamStore
+                - describeError: function
+                - form: object
+                - roles: object[]
+                - errorMessage: string
+                - isMerchant: computed
+                + performSignUp()
+            }
+
+            class Profile <<component>> {
+                - t: function
+                - locale: Ref
+                - store: IamStore
+                - user: computed
+                - identity: object
+                - business: object
+                - newMerchant: object
+                + fill()
+                + attempt(action, successKey)
+                + saveIdentity()
+                + saveBusiness()
+                + addCarrierRole()
+                + addMerchantRole()
+                + verify()
+            }
+
+            class VehicleList <<component>> {
+                - t: function
+                - confirm: function
+                - store: FleetStore
+                - dialog: boolean
+                - editing: Vehicle
+                + open(vehicle)
+                + save()
+                + deactivate(vehicle)
+            }
+
+            class DriverList <<component>> {
+                - t: function
+                - store: FleetStore
+                - dialog: boolean
+                - editing: Driver
+                - sexOptions: object[]
+                + open(driver)
+                + save()
+                + deactivate(driver)
+            }
+
+            class SavedAddressList <<component>> {
+                - t: function
+                - store: FleetStore
+                - dialog: boolean
+                - form: object
+                + open()
+                + save()
+                + remove(address)
+            }
+        }
+    }
+}
+
+' ---- Classes of other bounded contexts, shown only to resolve relationships ----
+package "External references" as external #F5F5F5 {
+    class IotDevice <<entity>> #EEEEEE
+    class MatchmakingStore <<store>> #EEEEEE
+    class PlanList <<component>> #EEEEEE
+    class ProposalDetail <<component>> #EEEEEE
+    class ProposalList <<component>> #EEEEEE
+    class ReturnRoute <<entity>> #EEEEEE
+    class ReturnRouteForm <<component>> #EEEEEE
+    class ShipmentRequestForm <<component>> #EEEEEE
+    class Subscription <<entity>> #EEEEEE
+    class Trip <<entity>> #EEEEEE
+    class TripDetail <<component>> #EEEEEE
+}
+
+' ---- Relationships ----
+authenticationGuard "1" --> "1" IamStore : checks session in
+iamInterceptor "1" --> "1" sessionStorage : reads token from
+IamStore "1" --> "1" IamApi : calls
+IamStore "1" --> "1" IamAssembler : maps with
+IamStore "1" --> "1" sessionStorage : persists session in
+IamStore "1" --> "0..1" User : current user
+IamStore "1" ..> "0..*" SignInCommand : receives
+IamStore "1" ..> "0..*" SignUpCommand : receives
+FleetStore "1" --> "1" IamApi : calls
+FleetStore "1" --> "1" IamAssembler : maps with
+IamAssembler "1" ..> "0..*" User : builds
+IamAssembler "1" ..> "0..*" Vehicle : builds
+IamAssembler "1" ..> "0..*" Driver : builds
+IamAssembler "1" ..> "0..*" SavedAddress : builds
+SignIn "1" --> "1" IamStore : uses
+SignIn "1" --> "0..*" SignInCommand : creates
+SignUp "1" --> "1" IamStore : uses
+SignUp "1" --> "0..*" SignUpCommand : creates
+Profile "1" --> "1" IamStore : uses
+VehicleList "1" --> "1" FleetStore : uses
+DriverList "1" --> "1" FleetStore : uses
+SavedAddressList "1" --> "1" FleetStore : uses
+MatchmakingStore "1" ..> "1" FleetStore : vehicles / drivers
+MatchmakingStore "1" ..> "1" IamStore : current user
+ReturnRouteForm "1" --> "1" FleetStore : uses
+ShipmentRequestForm "1" --> "1" FleetStore : uses
+ProposalList "1" --> "1" IamStore : uses
+ProposalDetail "1" --> "1" IamStore : uses
+TripDetail "1" --> "1" FleetStore : uses
+PlanList "1" --> "1" FleetStore : uses
+ReturnRoute "0..*" ..> "1" Vehicle : vehicle
+ReturnRoute "0..*" ..> "0..1" Driver : driver
+Trip "0..*" ..> "1" Vehicle : vehicle
+Trip "0..*" ..> "0..1" Driver : driver
+IotDevice "0..*" ..> "0..1" Vehicle : assigned to
+Subscription "0..*" ..> "1..*" Vehicle : covers
+
+@enduml
