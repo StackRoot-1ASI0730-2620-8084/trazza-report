@@ -1,0 +1,111 @@
+@startuml
+title Trazza - Class Diagram (Web Service, Loyalty & Reputation)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "Loyalty & Reputation Bounded Context" as bc4 {
+  package "Domain" as bc4_Domain {
+    package "Aggregates" as bc4_Domain_Aggregates {
+      class LoyaltyPointEntry <<aggregate root>> {
+          + {static} TripCompletedPoints: int
+          + {static} RatingGivenPoints: int
+          + Id: ulong
+          + UserId: ulong
+          + TripId: ulong?
+          + Points: int
+          + Reason: LoyaltyReason
+          + CreatedAt: DateTime
+
+          # LoyaltyPointEntry()
+          + LoyaltyPointEntry(userId: ulong, tripId: ulong?, points: int, reason: LoyaltyReason, now: DateTime)
+      }
+
+      enum LoyaltyReason {
+          TripCompleted
+          RatingGiven
+          Redemption
+          Adjustment
+      }
+
+      class Rating <<aggregate root>> {
+          + {static} MaxCommentLength: int
+          + Id: ulong
+          + TripId: ulong
+          + RaterUserId: ulong
+          + RatedUserId: ulong
+          + Score: byte
+          + Comment: string?
+          + CreatedAt: DateTime
+
+          # Rating()
+          + Rating(tripId: ulong, raterUserId: ulong, ratedUserId: ulong, score: byte, comment: string?, now: DateTime)
+      }
+
+    }
+    package "Repositories" as bc4_Domain_Repositories {
+      interface ILoyaltyPointEntryRepository <<repository>> {
+          + ListByUserAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<LoyaltyPointEntry>>
+          + GetBalanceAsync(userId: ulong, cancellationToken: CancellationToken): Task<int>
+          + ExistsAsync(userId: ulong, tripId: ulong, reason: LoyaltyReason, cancellationToken: CancellationToken): Task<bool>
+      }
+
+      interface IRatingRepository <<repository>> {
+          + ExistsAsync(tripId: ulong, raterUserId: ulong, cancellationToken: CancellationToken): Task<bool>
+          + ListReceivedAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<Rating>>
+          + ListGivenAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<Rating>>
+      }
+
+    }
+    package "Services" as bc4_Domain_Services {
+      interface IReputationCommandService <<command service>> {
+          + Handle(command: RateTripCommand, ct: CancellationToken): Task<Result<RatingView, CommandError>>
+          + Handle(command: RedeemPointsCommand, ct: CancellationToken): Task<Result<LoyaltyAccount, CommandError>>
+      }
+
+      interface IReputationQueryService <<query service>> {
+          + ListReceivedAsync(userId: ulong, ct: CancellationToken): Task<List<RatingView>>
+          + ListGivenAsync(userId: ulong, ct: CancellationToken): Task<List<RatingView>>
+          + GetSummaryAsync(userPublicId: Guid, ct: CancellationToken): Task<Result<ReputationSummary, CommandError>>
+          + GetLoyaltyAccountAsync(userId: ulong, ct: CancellationToken): Task<LoyaltyAccount>
+      }
+
+    }
+  }
+  package "Interfaces" as bc4_Interfaces {
+    package "Controllers" as bc4_Interfaces_Controllers {
+      class LoyaltyController <<controller>> {
+          - commandService: IReputationCommandService
+          - queryService: IReputationQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + Points(ct: CancellationToken): Task<IActionResult>
+          + Redeem(resource: RedeemPointsResource, ct: CancellationToken): Task<IActionResult>
+      }
+
+      class RatingsController <<controller>> {
+          - commandService: IReputationCommandService
+          - queryService: IReputationQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + Rate(resource: RateTripResource, ct: CancellationToken): Task<IActionResult>
+          + Received(ct: CancellationToken): Task<IActionResult>
+          + Given(ct: CancellationToken): Task<IActionResult>
+          + Summary(userId: Guid, ct: CancellationToken): Task<IActionResult>
+      }
+
+    }
+  }
+}
+
+LoyaltyPointEntry "1" --> "1" LoyaltyReason : reason
+RatingsController "1" --> "1" IReputationCommandService : commandService
+RatingsController "1" --> "1" IReputationQueryService : queryService
+LoyaltyController "1" --> "1" IReputationCommandService : commandService
+LoyaltyController "1" --> "1" IReputationQueryService : queryService
+IRatingRepository ..> Rating : manages
+ILoyaltyPointEntryRepository ..> LoyaltyPointEntry : manages
+@enduml
