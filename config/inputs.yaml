@@ -1,0 +1,72 @@
+# Orden de los capítulos del informe (compartido por pdf.yaml y docx.yaml)
+from: markdown+rebase_relative_paths-implicit_figures
+file-scope: true
+input-files:
+  - ${.}/../report/front-matter/01-front-page.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/front-matter/02-version-register.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/front-matter/03-collaboration-insights.md
+  - ${.}/pagebreak.md
+  - ${.}/toc.md
+  - ${.}/../report/front-matter/05-student-outcome.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/11-startup-profile.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/12-solution-profile.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/13-segmentos-objetivo.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/21-competidores.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/22-entrevistas.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/23-needfinding.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/24-event-storming.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/25-ubiquitous-language.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/31-user-stories.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/32-impact-mapping.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/33-product-backlog.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/41-style-guidelines.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/42-information-architecture.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/43-landing-page-ui-design.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/44-web-applications-ux-ui-design.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/45-web-applications-prototyping.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/46-domain-driven-software-architecture.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/47-software-object-oriented-design.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/48-database-design.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/51-software-configuration-management.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/52-landing-page-services-applications-implementation.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/53-Validation Interviews.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/54-video-about-the-product.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/61-conclusiones.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/62-bibliografia.md
+  - ${.}/pagebreak.md
+  - ${.}/../report/63-anexos.md
+resource-path:
+  - ${.}/..
+metadata-files:
+  - ${.}/metadata.yaml
+filters:
+  - ${.}/filters/report.lua
+standalone: true
+number-sections: false   # los títulos ya vienen numerados a mano (1.1., 2.3.1., ...)
