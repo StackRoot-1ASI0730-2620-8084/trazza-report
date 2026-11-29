@@ -68,6 +68,14 @@ Durante el primer avance (AV1), el equipo StackRoot sentó las bases del informe
 
 A continuación, explicamos y detallamos las analíticas de colaboración en base a lo obtenido de GitHub Insights para la entrega del Trabajo Parcial (TB1). Hemos colocado en el siguiente orden las imágenes correspondientes a: **Contributors** y **Network Graph** del repositorio del informe (`Trazza-report`) y del repositorio de la aplicación web (`Trazza-webapp`).
 
+Las contribuciones de cada integrante durante el Trabajo Parcial fueron las siguientes:
+
+* **Emanuel Renato Checalla Apaza (`Emanuelca135`):** Corrección de los mock-ups en Figma, avance del Keynote del curso, incorporación de información relacionada al documento y reparación de enlaces, además de la organización estratégica del equipo y la estructuración de las presentaciones.
+* **Fabricio Jofred Lozano Quispe (`FabricioZz15`):** Actualización del Capítulo 5, avance en el desarrollo del código del frontend, estandarización bilingüe de las interfaces y gestión de los recursos visuales.
+* **Ingrid Melani Medina Merma (`Grini913`):** Corrección de los diagramas C4 y actualización del diagrama de base de datos, migración de los diagramas C4 a código en Structurizr, rediseño de los diagramas de clases, especificación avanzada de historias de usuario y consolidación de la documentación del Sprint 2 en la sección 5.2.2.
+* **Gabriel Augusto Peñaranda Caldas (`gapc2024`):** Corrección de errores en los Capítulos 1 y 5, subida y actualización de artefactos desde UXPressia, reestructuración de los artefactos C4, correcciones mayores de redacción en los Capítulos 1, 2, 4 y 5, actualización continua del Product Backlog y consolidación del Student Outcome para el hito TB1.
+* **Rodrigo Matias Vite Celis (`rodriznnn`):** Integración de los nuevos cambios de Figma, incorporación del user flow al documento, y corrección y unificación del idioma en los wireframes, además de la optimización de los flujos de usuario y los mockups móviles.
+
 
 #### Trazza-report: Contributors
 
