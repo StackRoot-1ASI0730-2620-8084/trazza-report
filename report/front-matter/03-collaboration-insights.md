@@ -65,42 +65,22 @@ Durante el primer avance (AV1), el equipo StackRoot se centró en sentar las bas
 ### Trabajo Parcial - TB1
 #### Versiones 2.0 a 2.9 (01/10/2026 – 06/10/2026)
 
-A continuación, explicamos y detallamos las analíticas de colaboración en base a lo obtenido de GitHub Insights para la entrega del Trabajo Parcial (TB1). Hemos colocado en el siguiente orden las imágenes correspondientes a: **Pulse**, **Contributors**, **Traffic** y **Network Graph**.
+A continuación, explicamos y detallamos las analíticas de colaboración en base a lo obtenido de GitHub Insights para la entrega del Trabajo Parcial (TB1). Hemos colocado en el siguiente orden las imágenes correspondientes a: **Contributors** y **Network Graph** del repositorio del informe (`Trazza-report`) y del repositorio de la aplicación web (`Trazza-webapp`).
 
 
-#### 1. Pulse
-
-![GitHub Pulse](../../assets/images/github-pulse.jpeg)
-
-#### 2. Contributors
-
-![GitHub Contributors](../../assets/images/github-contributors.jpeg)
-
-#### 3. Traffic
-
-![GitHub Traffic](../../assets/images/github-traffic.jpeg)
-
-#### 4. Network Graph
-
-![GitHub Network Graph](../../assets/images/github-network-graph.jpeg)
-
-#### Analíticas de colaboración del TB1 en Trazza-report
-
-**Contributors:**
+#### Trazza-report: Contributors
 
 ![GitHub Contributors Trazza-report - TB1](../../assets/images/tb1-report-contributors.png)
 
-**Network Graph:**
+#### Trazza-report: Network Graph
 
 ![GitHub Network Graph Trazza-report - TB1](../../assets/images/tb1-report-network-graph.png)
 
-#### Analíticas de colaboración del TB1 en Trazza-webapp
-
-**Contributors:**
+#### Trazza-webapp: Contributors
 
 ![GitHub Contributors Trazza-webapp - TB1](../../assets/images/tb1-webapp-contributors.png)
 
-**Network Graph:**
+#### Trazza-webapp: Network Graph
 
 ![GitHub Network Graph Trazza-webapp - TB1](../../assets/images/tb1-webapp-network-graph.png)
 
