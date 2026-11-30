@@ -45,6 +45,9 @@ Este anexo contiene el tablero completo de Event Storming realizado para el proy
 
 Este anexo contiene el diagrama entidad-relación completo de la base de datos de Trazza, organizado según los Bounded Contexts definidos mediante Domain-Driven Design.
 
-**Enlace al diagrama interactivo:**  https://dbdiagram.io/d/DBD-Trazza-6ac45a0d0f25a52d019c48b2
+**Fuente del diagrama (PlantUML):** [`assets/diagram-as-code/trazza-er-diagram.puml`](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-report/blob/develop/assets/diagram-as-code/trazza-er-diagram.puml)
 
-> El diagrama permite explorar de forma interactiva todas las tablas, relaciones, claves primarias y foráneas de los Bounded Contexts: IAM & Profiles, Matchmaking & Routing, Service Execution & Monitoring, Payment & Billing y Loyalty & Reputation.
+![Diagrama Entidad-Relación completo - Trazza](../assets/images/chapter4/database-design/trazza-er-diagram.png)
+
+> El diagrama incluye las 29 tablas, con sus claves primarias, foráneas y restricciones de unicidad, de los Bounded Contexts IAM & Profiles, Matchmaking & Routing, Service Execution & Monitoring, Payment & Billing y Loyalty & Reputation.
+

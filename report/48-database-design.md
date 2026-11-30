@@ -4,7 +4,7 @@ El diseño de base de datos de Trazza define la estructura utilizada para almace
 
 Para la persistencia de la información se utiliza MySQL 8. El modelo considera las entidades que requieren almacenamiento permanente, sus claves primarias y foráneas, restricciones de unicidad e índices necesarios para mantener la integridad y facilitar la consulta de los datos. Las ubicaciones geográficas (rutas, solicitudes, seguimiento y direcciones guardadas) se almacenan en columnas espaciales de tipo `POINT` con SRID 4326, mientras que los datos personales sensibles, como el DNI y el teléfono, se guardan cifrados.
 
-El diseño comprende 29 tablas, distribuidas en los siguientes Bounded Contexts: **IAM & Profiles**, **Matchmaking & Routing**, **Service Execution & Monitoring**, **Loyalty & Reputation** y **Payment & Billing**.
+Los diagramas se elaboraron con PlantUML (diagram-as-code); sus fuentes están en `assets/diagram-as-code/trazza-er-diagram*.puml` y reflejan el esquema que usa la RESTful API. El diseño comprende 29 tablas, distribuidas en los siguientes Bounded Contexts: **IAM & Profiles**, **Matchmaking & Routing**, **Service Execution & Monitoring**, **Loyalty & Reputation** y **Payment & Billing**.
 
 ## 4.8.1. Entity-Relationship Diagram (ERD)
 
@@ -24,7 +24,7 @@ El Bounded Context **IAM & Profiles** almacena la información necesaria para id
 
 Los datos personales se almacenan en `person_identities`, donde el DNI y el teléfono se guardan cifrados; el hash del DNI es único para evitar registros duplicados y el estado KYC refleja el resultado de la validación de identidad. Cada intento de validación documental queda registrado en `identity_verifications`.
 
-Dependiendo del rol, un usuario dispone de un `carrier_profile` o un `merchant_profile`, ambos en relación uno a uno con `users`; el perfil de emprendedor incluye el RUC (único) y los datos del negocio. Los transportistas registran sus vehículos mediante la tabla `vehicles`, que almacena la placa (única) y las dimensiones y la capacidad de carga, y a sus conductores mediante `drivers`. Finalmente, `saved_addresses` guarda las direcciones frecuentes de cada usuario.
+Dependiendo del rol, un usuario dispone de un registro en `carrier_profiles` o en `merchant_profiles`, ambos en relación uno a uno con `users`; el perfil de emprendedor incluye el RUC (único) y los datos del negocio. Los transportistas registran sus vehículos mediante la tabla `vehicles`, que almacena la placa (única) y las dimensiones y la capacidad de carga, y a sus conductores mediante `drivers`. Finalmente, `saved_addresses` guarda las direcciones frecuentes de cada usuario.
 
 ![Diagrama Entidad-Relación - IAM & Profiles](../assets/images/chapter4/database-design/trazza-er-diagram-iam-profiles.png)
 
@@ -82,4 +82,4 @@ Esta organización mantiene una separación lógica entre los distintos dominios
 
 ![Diagrama Entidad-Relación - Trazza](../assets/images/chapter4/database-design/trazza-er-diagram.png)
 
-> *Fuente: Elaboración propia. Ver **Anexo G – Diagrama de Base de Datos Completo** para el diagrama interactivo.*
+> *Fuente: Elaboración propia con PlantUML. Ver **Anexo G – Diagrama de Base de Datos Completo** para el diagrama en tamaño completo.*
