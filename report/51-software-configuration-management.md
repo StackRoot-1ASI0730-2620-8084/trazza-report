@@ -10,15 +10,17 @@ A continuación se presentan los productos de software que utiliza el equipo, ag
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
 | :--- | :--- | :--- | :--- |
-| JetBrains YouTrack | Gestión del Product Backlog, planificación de Sprints, tablero ágil (To-do / In-Process / To-Review / Done) y seguimiento de las tareas asignadas a cada integrante. | SaaS | [https://trazza.youtrack.cloud](https://trazza.youtrack.cloud/agiles/204-1/current) |
+| JetBrains YouTrack | Tablero ágil del Sprint 1 (To-do / In-Process / To-Review / Done) y seguimiento de las tareas asignadas a cada integrante. | SaaS | [https://trazza.youtrack.cloud](https://trazza.youtrack.cloud/agiles/204-1/current) |
+| Trello | Tablero ágil de los Sprints 2, 3 y 4 (To-do / In-Process / To-Review / Done) y seguimiento de las tareas de cada integrante. | SaaS | [https://trello.com](https://trello.com) |
 | GitHub (Organization) | Organización `StackRoot-1ASI0730-2620-8084`, que agrupa los repositorios del proyecto y la gestión de Pull Requests y revisiones de código. | SaaS | [https://github.com/StackRoot-1ASI0730-2620-8084](https://github.com/StackRoot-1ASI0730-2620-8084) |
-| Microsoft Teams | Reuniones de Sprint Planning, Daily Scrum, Sprint Review y Sprint Retrospective. | SaaS / Desktop | [https://teams.microsoft.com](https://teams.microsoft.com) |
+| Microsoft Teams | Reuniones de Sprint Planning, Review y Retrospective del Sprint 1. | SaaS / Desktop | [https://teams.microsoft.com](https://teams.microsoft.com) |
+| Discord · Google Meet | Reuniones de Sprint Planning, Review y Retrospective y coordinación diaria del equipo desde el Sprint 2. | SaaS / Desktop | [https://discord.com](https://discord.com) · [https://meet.google.com](https://meet.google.com) |
 
 #### Requirements Management
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
 | :--- | :--- | :--- | :--- |
-| JetBrains YouTrack | Registro de Epics y User Stories, estimación en Story Points (escala Fibonacci) y priorización del Product Backlog. | SaaS | [https://trazza.youtrack.cloud](https://trazza.youtrack.cloud/agiles/204-1/current) |
+| JetBrains YouTrack · Trello | Registro de Epics y User Stories, estimación en Story Points (escala Fibonacci) y priorización del Product Backlog en el tablero de cada Sprint. | SaaS | [https://trazza.youtrack.cloud](https://trazza.youtrack.cloud/agiles/204-1/current) · [https://trello.com](https://trello.com) |
 | Gherkin | Lenguaje para redactar los criterios de aceptación de cada User Story bajo la estructura Given / When / Then. | Especificación | [https://cucumber.io/docs/gherkin/reference/](https://cucumber.io/docs/gherkin/reference/) |
 | GitHub Markdown | Documentación versionada de requisitos y del Project Report bajo el enfoque document as code. | SaaS | [https://docs.github.com/en/get-started/writing-on-github](https://docs.github.com/en/get-started/writing-on-github) |
 
@@ -35,8 +37,9 @@ A continuación se presentan los productos de software que utiliza el equipo, ag
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
 | :--- | :--- | :--- | :--- |
-| PlantUML (C4-PlantUML) | Diagramas como código (Diagram-as-Code) para el C4 Model (Context, Container y Component), el Class Diagram y el Database Diagram. Los archivos `.puml` se versionan en `assets/diagram-as-code` del repositorio del informe. | Open source | [https://plantuml.com](https://plantuml.com) |
-| Visual Studio Code + extensión PlantUML | Edición y previsualización local de los diagramas `.puml`. | Desktop | [https://code.visualstudio.com/download](https://code.visualstudio.com/download) |
+| Structurizr DSL | Diagramas como código del C4 Model (Context, Container, Component y Deployment). El workspace `trazza_workspace.dsl` se versiona en `assets/diagram-as-code/diagrams-v2` del repositorio del informe. | Open source | [https://structurizr.com](https://structurizr.com) |
+| PlantUML | Diagramas como código de los Class Diagrams por bounded context y del Database Diagram (ERD). Los archivos `.puml` se versionan en `assets/diagram-as-code`. | Open source | [https://plantuml.com](https://plantuml.com) |
+| JetBrains WebStorm / Visual Studio Code + extensión PlantUML | Edición y previsualización local de los diagramas `.puml`. | Desktop | [https://plugins.jetbrains.com/plugin/7017-plantuml-integration](https://plugins.jetbrains.com/plugin/7017-plantuml-integration) |
 
 #### Software Development
 
@@ -47,21 +50,22 @@ A continuación se presentan los productos de software que utiliza el equipo, ag
 | Visual Studio Code | Editor alternativo para el Landing Page, la Web Application y los archivos Markdown del informe. | Desktop | [https://code.visualstudio.com/download](https://code.visualstudio.com/download) |
 | Node.js (LTS) + npm | Entorno de ejecución y gestor de paquetes para construir la Web Application con Vite. | Desktop | [https://nodejs.org/en/download](https://nodejs.org/en/download) |
 | Vue 3 + Vite | Framework y herramienta de construcción de la Frontend Web Application. | Biblioteca | [https://vuejs.org](https://vuejs.org) |
-| PrimeVue | Biblioteca de componentes de UI para la Web Application, con tema basado en Material Design. | Biblioteca | [https://primevue.org](https://primevue.org) |
-| Vue Router · Pinia / Vue Reactivity · Vue I18n | Navegación entre vistas, manejo de estado reactivo por bounded context e internacionalización (`en_US` por defecto, `es_419`). | Biblioteca | [https://router.vuejs.org](https://router.vuejs.org) · [https://vuejs.org](https://vuejs.org) · [https://vue-i18n.intlify.dev](https://vue-i18n.intlify.dev) |
-| Leaflet | Biblioteca open-source de mapas interactivos para selección de coordenadas, visualización de corredores y monitoreo GPS en vivo. | Biblioteca | [https://leafletjs.com](https://leafletjs.com) |
+| PrimeVue | Biblioteca de componentes de UI para la Web Application, con el preset Material de `@primeuix/themes` adaptado a los colores de Trazza. | Biblioteca | [https://primevue.org](https://primevue.org) |
+| Vue Router · Vue Reactivity · Vue I18n | Navegación entre vistas, stores reactivos por bounded context (composables con `reactive`/`ref`, sin Pinia) e internacionalización (`en-US` por defecto, `es-419`). | Biblioteca | [https://router.vuejs.org](https://router.vuejs.org) · [https://vuejs.org](https://vuejs.org) · [https://vue-i18n.intlify.dev](https://vue-i18n.intlify.dev) |
+| Leaflet · OpenStreetMap · Nominatim · OSRM | Mapas interactivos con teselas de OpenStreetMap para selección de coordenadas, visualización de corredores y monitoreo GPS en vivo; búsqueda de direcciones con Nominatim y trazado de rutas por calles con OSRM. | Biblioteca | [https://leafletjs.com](https://leafletjs.com) |
 | Axios | Cliente HTTP con interceptores JWT para consumir el Fake API (Sprint 2) y la RESTful API en producción (Sprint 3). | Biblioteca | [https://axios-http.com](https://axios-http.com) |
 | json-server | Fake API basado en un archivo `db.json`, utilizado durante el Sprint 2 antes de la integración con los Web Services en ASP.NET Core. | Biblioteca | [https://github.com/typicode/json-server](https://github.com/typicode/json-server) |
 | JetBrains Rider | IDE para el desarrollo de la RESTful API en C# 14 con ASP.NET Core (.NET 10) y Entity Framework Core. | Desktop | [https://www.jetbrains.com/rider/download/](https://www.jetbrains.com/rider/download/) |
 | .NET 10 SDK | SDK para compilar y ejecutar los Web Services en ASP.NET Core (`Trazza.Platform`). | Desktop | [https://dotnet.microsoft.com/en-us/download](https://dotnet.microsoft.com/en-us/download) |
-| Cortex.Mediator · Scalar.AspNetCore · BCrypt.Net-Next | Mediador in-process con comportamientos de pipeline CQRS, documentación interactiva OpenAPI y cifrado de contraseñas. | Biblioteca | [https://www.nuget.org](https://www.nuget.org) |
+| Cortex.Mediator · Scalar.AspNetCore · Swashbuckle.AspNetCore.SwaggerUI · BCrypt.Net-Next | Mediador in-process con comportamientos de pipeline CQRS, documentación interactiva OpenAPI (Scalar y Swagger UI) y hash de contraseñas. | Biblioteca | [https://www.nuget.org](https://www.nuget.org) |
 | MySQL Server 8 + MySQL Workbench | Motor de base de datos relacional (`trazza_database`) y herramienta de administración y consultas. | Desktop | [https://dev.mysql.com/downloads/](https://dev.mysql.com/downloads/) |
 
 #### Software Testing
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
 | :--- | :--- | :--- | :--- |
-| Scalar / Swagger UI (OpenAPI Specification) | Documentación interactiva y prueba de los endpoints de la RESTful API en `/scalar/v1` y `/openapi/v1.json`. | Biblioteca | [https://scalar.com](https://scalar.com) · [https://swagger.io/tools/swagger-ui/](https://swagger.io/tools/swagger-ui/) |
+| xUnit · Microsoft.AspNetCore.Mvc.Testing · EF Core InMemory | Proyecto `Trazza.Platform.Tests`: pruebas unitarias del dominio y pruebas de aceptación de la API con `WebApplicationFactory`, sobre una base de datos en memoria (no requieren la instancia RDS). Se ejecutan con `dotnet test`. | Biblioteca | [https://xunit.net](https://xunit.net) · [https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests) |
+| Scalar / Swagger UI (OpenAPI Specification) | Documentación interactiva y prueba manual de los endpoints de la RESTful API en `/scalar/v1`, `/swagger` y `/openapi/v1.json`. | Biblioteca | [https://scalar.com](https://scalar.com) · [https://swagger.io/tools/swagger-ui/](https://swagger.io/tools/swagger-ui/) |
 | Chrome DevTools | Pruebas de responsive design (Desktop 1280 px / Mobile 390 px), revisión de atributos ARIA y depuración de llamadas HTTP. | Desktop | [https://developer.chrome.com/docs/devtools](https://developer.chrome.com/docs/devtools) |
 | Lighthouse | Auditoría de accesibilidad, rendimiento y SEO del Landing Page y la Web Application. | Desktop | [https://developer.chrome.com/docs/lighthouse](https://developer.chrome.com/docs/lighthouse) |
 
@@ -69,8 +73,8 @@ A continuación se presentan los productos de software que utiliza el equipo, ag
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
 | :--- | :--- | :--- | :--- |
-| AWS Amplify Hosting | Publicación continua del Landing Page y de la Frontend Web Application a partir de la rama `main` de cada repositorio. | SaaS (Cloud) | [https://aws.amazon.com/amplify/hosting/](https://aws.amazon.com/amplify/hosting/) |
-| AWS EC2 · Amazon CloudFront | Ejecución en contenedor Docker de la RESTful API (`Trazza.Platform`) en AWS EC2 y distribución HTTPS mediante Amazon CloudFront. | SaaS (Cloud) | [https://aws.amazon.com/ec2/](https://aws.amazon.com/ec2/) · [https://aws.amazon.com/cloudfront/](https://aws.amazon.com/cloudfront/) |
+| AWS Amplify Hosting · AWS CLI | Hosting del Landing Page y de la Frontend Web Application. Las apps de Amplify no están conectadas a GitHub: cada versión de `main` se publica manualmente subiendo un archivo `.zip` con AWS CLI. | SaaS (Cloud) | [https://aws.amazon.com/amplify/hosting/](https://aws.amazon.com/amplify/hosting/) |
+| AWS EC2 · Amazon CloudFront | Ejecución de la RESTful API (`Trazza.Platform`) como servicio systemd en AWS EC2 y distribución HTTPS mediante Amazon CloudFront. | SaaS (Cloud) | [https://aws.amazon.com/ec2/](https://aws.amazon.com/ec2/) · [https://aws.amazon.com/cloudfront/](https://aws.amazon.com/cloudfront/) |
 | Amazon RDS for MySQL | Instancia administrada de base de datos relacional MySQL 8 (`trazza_database`) consumida por los Web Services en producción. | SaaS (Cloud) | [https://aws.amazon.com/rds/mysql/](https://aws.amazon.com/rds/mysql/) |
 
 #### Software Documentation
@@ -79,7 +83,7 @@ A continuación se presentan los productos de software que utiliza el equipo, ag
 | :--- | :--- | :--- | :--- |
 | GitHub (trazza-report) | Redacción y control de versiones del Project Report en Markdown. | SaaS | [https://github.com/StackRoot-1ASI0730-2620-8084/trazza-report](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-report) |
 | Microsoft Stream · YouTube | Publicación de los videos de exposición, entrevistas de validación, navegación por Sprint, *Video About-the-Product* y *Video About-the-Team*. | SaaS | [https://www.microsoft.com/microsoft-365/microsoft-stream](https://www.microsoft.com/microsoft-365/microsoft-stream) · [https://www.youtube.com](https://www.youtube.com) |
-| OpenAPI 3.1 + Scalar | Documentación interactiva de los Web Services generada desde el proyecto ASP.NET Core. | Especificación | [https://swagger.io/specification/](https://swagger.io/specification/) |
+| OpenAPI 3.1 + Scalar + Swagger UI | Documentación interactiva de los Web Services generada desde el proyecto ASP.NET Core. | Especificación | [https://swagger.io/specification/](https://swagger.io/specification/) |
 
 ### 5.1.2. Source Code Management
 
@@ -88,9 +92,9 @@ El equipo utiliza GitHub como plataforma y sistema de control de versiones. Todo
 | Producto | Repositorio | Contenido |
 | :--- | :--- | :--- |
 | Project Report | [https://github.com/StackRoot-1ASI0730-2620-8084/trazza-report](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-report) | Informe en Markdown, imágenes y diagramas como código (`.puml` y `.dsl`). |
-| Landing Page | [https://github.com/StackRoot-1ASI0730-2620-8084/trazza-website](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-website) | Sitio estático en HTML5, CSS3 y JavaScript con i18n (EN / ES) y enlaces directos a la Web Application. |
+| Landing Page | [https://github.com/StackRoot-1ASI0730-2620-8084/trazza-website](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-website) | Sitio estático en HTML5, CSS3 y JavaScript con i18n (`en-US` / `es-419`), páginas legales y enlaces directos a la Web Application. |
 | Frontend Web Application | [https://github.com/StackRoot-1ASI0730-2620-8084/trazza-webapp](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-webapp) | Aplicación Vue 3 + PrimeVue + Leaflet organizada por bounded context (`iam`, `matchmaking`, `execution`, `billing`, `reputation`, `shared`). |
-| Web Services (RESTful API) | [https://github.com/StackRoot-1ASI0730-2620-8084/trazza-platform](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-platform) | Proyecto ASP.NET Core (.NET 10, C# 14) + Entity Framework Core (MySQL 8), arquitectura DDD/CQRS, documentación OpenAPI/Scalar y herramientas de simulación GPS. |
+| Web Services (RESTful API) | [https://github.com/StackRoot-1ASI0730-2620-8084/trazza-platform](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-platform) | Proyecto ASP.NET Core (.NET 10, C# 14) + Entity Framework Core (MySQL 8), arquitectura DDD/CQRS, documentación OpenAPI (Scalar y Swagger UI), pruebas xUnit y herramientas de simulación GPS. |
 
 #### GitFlow Workflow
 
@@ -100,7 +104,7 @@ El equipo aplica el modelo de ramificación GitFlow propuesto por Vincent Driess
 
 | Rama | Propósito | Regla |
 | :--- | :--- | :--- |
-| `main` | Contiene únicamente versiones estables y desplegadas. Cada merge a `main` dispara el despliegue automático en AWS Amplify. | Solo recibe merges desde `release/*` o `hotfix/*`, y cada merge se etiqueta con su versión (`vX.Y.Z`). |
+| `main` | Contiene únicamente versiones estables y desplegadas. Cada versión de `main` es la que se publica en AWS. | Solo recibe merges desde `release/*` o `hotfix/*`, y cada merge se etiqueta con su versión (`vX.Y.Z`). |
 | `develop` | Rama de integración en la que se consolidan las funcionalidades terminadas antes de un release. | Recibe merges desde `feature/*` mediante Pull Request revisado por al menos un integrante. |
 
 **Supporting branches**
@@ -166,13 +170,13 @@ Ejemplos tomados del historial del proyecto:
 
 ### 5.1.3. Source Code Style Guide & Conventions
 
-En todos los productos de la solución se utiliza el **inglés** para nombrar archivos, carpetas, variables, funciones, clases, componentes, tablas, columnas, endpoints y mensajes de commit. Los textos que ve el usuario se manejan con i18n (en_US por defecto y es_419). A continuación se indican las guías adoptadas por lenguaje.
+En todos los productos de la solución se utiliza el **inglés** para nombrar archivos, carpetas, variables, funciones, clases, componentes, tablas, columnas, endpoints y mensajes de commit. Los textos que ve el usuario se manejan con i18n (`en-US` por defecto y `es-419`). A continuación se indican las guías adoptadas por lenguaje.
 
 **HTML5**
 
 Referencias: [W3Schools HTML Style Guide and Coding Conventions](https://www.w3schools.com/html/html5_syntax.asp) y [Google HTML/CSS Style Guide](https://google.github.io/styleguide/htmlcssguide.html).
 
-* Declarar `<!DOCTYPE html>` y el atributo `lang` en la etiqueta `<html>` (`lang="en"` por defecto).
+* Declarar `<!DOCTYPE html>` y el atributo `lang` en la etiqueta `<html>` (`lang="en-US"` por defecto).
 * Elementos y atributos en minúsculas, valores de atributos entre comillas dobles e indentación de 2 espacios.
 * Uso de etiquetas semánticas (`header`, `nav`, `main`, `section`, `footer`).
 * Todas las imágenes incluyen `alt`, y los controles sin texto visible incluyen `aria-label` (a11y).
@@ -211,7 +215,8 @@ Referencias: [C# Coding Conventions](https://learn.microsoft.com/en-us/dotnet/cs
 * PascalCase para clases, métodos y propiedades públicas (`ReturnRoute`, `GetByCarrierIdAsync`); camelCase para variables locales y parámetros; prefijo `_` para campos privados y prefijo `I` para interfaces (`IReturnRouteRepository`).
 * Una clase por archivo, sufijo `Async` en métodos asíncronos y uso de inyección de dependencias.
 * Organización por bounded context (`Iam`, `Matchmaking`, `Execution`, `Billing`, `Reputation`, `Shared`) con capas `Domain`, `Application`, `Infrastructure` e `Interfaces` (controllers REST en plural y kebab-case, por ejemplo `/api/v1/return-routes`).
-* Endpoints documentados con OpenAPI 3.1 y expuestos de forma interactiva mediante Scalar (`/scalar/v1`).
+* Endpoints documentados con OpenAPI 3.1 y expuestos de forma interactiva mediante Scalar (`/scalar/v1`) y Swagger UI (`/swagger`).
+* Pruebas en el proyecto `Trazza.Platform.Tests` (xUnit), con clases nombradas por el sujeto de prueba y el sufijo `Tests` (`MatchProposalTests`) y métodos que describen el escenario y el resultado esperado (`Accept_PendingProposal_MarksItAccepted`).
 
 **Gherkin**
 
