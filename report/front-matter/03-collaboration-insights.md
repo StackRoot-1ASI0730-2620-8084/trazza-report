@@ -126,6 +126,16 @@ Durante la elaboración del avance AV2 correspondiente al Sprint 3, el equipo St
 
 ![GitHub Network Graph Trazza-webapp - AV2](../../assets/images/av2-webapp-network-graph.png)
 
+#### Analíticas de colaboración en Trazza-platform (Contributors y Network Graph)
+
+**Contributors:**
+
+![GitHub Contributors Trazza-platform - AV2](../../assets/images/av2-platform-contributors.png)
+
+**Network Graph:**
+
+![GitHub Network Graph Trazza-platform - AV2](../../assets/images/av2-platform-network-graph.png)
+
 ### Trabajo Final - TB2
 #### Versión 4.0 (27/11/2026)
 
