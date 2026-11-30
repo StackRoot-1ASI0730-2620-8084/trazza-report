@@ -1,0 +1,48 @@
+@startuml Trazza_Database_Diagram_Loyalty_Reputation_Bounded_Context
+title Trazza - Database Diagram - Loyalty & Reputation Bounded Context
+hide circle
+hide methods
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 6
+skinparam dpi 150
+skinparam ArrowColor #444444
+
+entity "ratings" as ratings #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+  * rater_user_id : bigint <<FK>>
+  * rated_user_id : bigint <<FK>>
+  * score : tinyint
+    comment : varchar(500)
+  * created_at : timestamp
+}
+
+entity "loyalty_point_entries" as loyalty_point_entries #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+    trip_id : bigint <<FK>>
+  * points : int
+  * reason : varchar(20)
+  * created_at : timestamp
+}
+
+entity "trips" as trips #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "users" as users #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+trips ||--o{ ratings : trip_id
+users ||--o{ ratings : rater_user_id
+users ||--o{ ratings : rated_user_id
+users ||--o{ loyalty_point_entries : user_id
+trips |o--o{ loyalty_point_entries : trip_id
+@enduml
