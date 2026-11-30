@@ -106,11 +106,15 @@ Durante la elaboración del avance AV2 correspondiente al Sprint 3, el equipo St
 * **Rodrigo Matias Vite Celis (`rodriznnn`):** Documentación del registro de entrevistas de validación (sección 5.3.2), redacción de las secciones *Video About-the-Product* (5.4) y *Video About-the-Team*, y documentación del Bounded Context *Loyalty & Reputation* (calificaciones mutuas y puntos de fidelidad).
 
 
-#### Contribuciones acumuladas en Trazza-report y Trazza-LandingPage
+#### Analíticas de colaboración en Trazza-report (Contributors y Network Graph)
 
-![GitHub Insights - Trazza-report contributors](../../assets/images/chapter5/insights-report-contributors.png)
+**Contributors:**
 
-![Commits recientes en Trazza-report](../../assets/images/chapter5/sprint2-commits-report.png)
+![GitHub Contributors Trazza-report - AV2](../../assets/images/av2-report-contributors.png)
+
+**Network Graph:**
+
+![GitHub Network Graph Trazza-report - AV2](../../assets/images/av2-report-network-graph.png)
 
 ### Trabajo Final - TB2
 #### Versión 4.0 (27/11/2026)
