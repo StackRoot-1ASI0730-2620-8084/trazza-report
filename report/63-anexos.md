@@ -19,7 +19,7 @@ A continuación, se listan progresivamente los enlaces a las exposiciones corres
 | **AV1** | Exposición Sprint Review AV1 | https://tinyurl.com/mrxzz2yd |
 | **TB1** | Exposición Sprint Review TB1 | https://tinyurl.com/457ck4x6 |
 | **AV2** | Exposición Sprint Review AV2 | https://tinyurl.com/2e76c6n3 |
-| **TF1** | Exposición Sprint Review TF1 |  |
+| **TB2** | Exposición Release Review TB2 |  |
 
 ## Anexo D. Formato para Evaluación de User Experience según Heurísticas
 
