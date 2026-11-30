@@ -29,8 +29,9 @@ En esta sección se presenta el User Task Matrix, el cual concentra las tareas c
 > User Task Matrix: [https://canva.link/ublc7myvirh3hob](https://canva.link/ublc7myvirh3hob)
 
 **Análisis de tareas:**
-Al comparar ambos perfiles, observamos que las tareas con mayor frecuencia e importancia para el Emprendedor MYPE son la "Búsqueda de transportistas" y el "Monitoreo del envío", dado que de ello depende la satisfacción de su cliente final. Por su parte, para el Transportista, la "Búsqueda de carga de retorno" y la "Negociación de tarifas" son críticas, ya que impactan directamente en su rentabilidad. 
-Una coincidencia importante es que ambos segmentos dedican mucho esfuerzo a la "Coordinación de tiempos y recojo". La principal diferencia radica en el enfoque de seguridad: el emprendedor teme por el estado de su mercadería, mientras que el transportista teme la informalidad del pago o asaltos en ruta.
+Al comparar ambos perfiles, observamos que las tareas con mayor frecuencia e importancia para el Emprendedor MYPE son la "Búsqueda de transportistas" y el "Monitoreo del envío", dado que de ello depende la satisfacción de su cliente final. Por su parte, para el Transportista, la "Búsqueda de carga de retorno" y la "Negociación de tarifas" son críticas, ya que impactan directamente en su rentabilidad.
+Una coincidencia importante es que ambos segmentos dedican mucho esfuerzo a la "Coordinación de tiempos y recojo". La principal diferencia radica en el riesgo que cada segmento busca reducir: para el emprendedor, la seguridad y confiabilidad de la mercadería es la prioridad (3 de 3 entrevistados), mientras que para el transportista lo es el retorno sin carga y la pérdida económica que genera (3 de 3). En un caso, el transportista también señala la desconfianza frente a intermediarios y la incertidumbre sobre el cobro (2.2.3).
+
 
 
 ### 2.3.3 User Journey Mapping
