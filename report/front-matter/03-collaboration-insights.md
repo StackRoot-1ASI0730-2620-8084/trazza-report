@@ -137,7 +137,7 @@ Durante la elaboración del avance AV2 correspondiente al Sprint 3, el equipo St
 ![GitHub Network Graph Trazza-platform - AV2](../../assets/images/av2-platform-network-graph.png)
 
 ### Trabajo Final - TB2
-#### Versión 4.0 (27/11/2026)
+#### Versión 4.0 (período 14/11/2026 – 30/11/2026)
 
 Para la entrega del Trabajo Final (TB2), el equipo StackRoot realizó la actualización y cierre integral del informe, aplicando las correcciones pendientes para asegurar la total coherencia entre la documentación, los artefactos de diseño y el código en producción. Además de las asignaciones individuales, todos los integrantes participaron conjuntamente en la mejora del video *About-the-Team* (incorporando evidencias fotográficas de reuniones de equipo, experiencias personales en el curso y observaciones alineadas al *Student Outcome 3* de comunicación efectiva), la elaboración del *Keynote* y la grabación del video final de exposición.
 
