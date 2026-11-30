@@ -48,7 +48,7 @@ El objetivo del Sprint 1 fue publicar la primera versión del Landing Page. Las 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **User Story** | | **Work-Item / Task** | | | | | |
 | **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-| US04 | Landing Page: Propuesta para Transportistas | T01 | Estructura base del repositorio | Crear el repositorio `Trazza-LandingPage` y la estructura inicial del sitio. | 4 | Medina Merma, Ingrid Melani | Done |
+| US04 | Landing Page: Propuesta para Transportistas | T01 | Estructura base del repositorio | Crear el repositorio `trazza-website` y la estructura inicial del sitio. | 4 | Medina Merma, Ingrid Melani | Done |
 | US04 | Landing Page: Propuesta para Transportistas | T02 | Header, navegación y Hero | Implementar la barra de navegación responsive y la sección Hero con los botones por rol. | 6 | Peñaranda Caldas, Gabriel Augusto | Done |
 | US04 | Landing Page: Propuesta para Transportistas | T03 | Sección para transportistas | Maquetar los beneficios para el transportista y el llamado a registrarse. | 4 | Peñaranda Caldas, Gabriel Augusto | Done |
 | US05 | Landing Page: Propuesta para Emprendedores | T04 | Sección para comerciantes y comparativa | Maquetar los beneficios para el comerciante MYPE y la comparativa frente al flete tradicional. | 5 | Peñaranda Caldas, Gabriel Augusto | Done |
@@ -61,8 +61,8 @@ En el Sprint 1 se creó el repositorio del Landing Page y se implementó su prim
  
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| StackRoot-1ASI0730-2620-8084/Trazza-LandingPage | main | f5ef775 | first commit | - | 2026-09-11 |
-| StackRoot-1ASI0730-2620-8084/Trazza-LandingPage | main | 27773c4 | feat: creando nuevo repositorio debido a los errores del anterior | - | 2026-09-18 |
+| StackRoot-1ASI0730-2620-8084/trazza-website | main | f5ef775 | first commit | - | 2026-09-11 |
+| StackRoot-1ASI0730-2620-8084/trazza-website | main | 27773c4 | feat: creando nuevo repositorio debido a los errores del anterior | - | 2026-09-18 |
 | StackRoot-1ASI0730-2620-8084/Trazza-report | feature/43-landing-page-ui-design | 11323a7 | docs(landing): add landing wireframes images | - | 2026-09-18 |
 | StackRoot-1ASI0730-2620-8084/Trazza-report | feature/43-landing-page-ui-design | be862b6 | docs(landing): add landing mock ups desk images | - | 2026-09-18 |
 | StackRoot-1ASI0730-2620-8084/Trazza-report | feature/43-landing-page-ui-design | a05df02 | docs(chapter4): add landing page ui design desktop wireframes and mockups descriptions | - | 2026-09-18 |
@@ -89,7 +89,7 @@ El alcance del Sprint 1 se limitó al Landing Page, que es un sitio estático. P
  
 #### 5.2.1.7. Software Deployment Evidence for Sprint Review
  
-En el Sprint 1 se creó la aplicación en AWS Amplify Hosting y se conectó con la rama `main` del repositorio `Trazza-LandingPage`, siguiendo los pasos descritos en la sección 5.1.4. Al ser un sitio estático, no requiere comando de build. Desde entonces, cada cambio integrado en `main` se publica automáticamente.
+En el Sprint 1 se creó la aplicación en AWS Amplify Hosting para la rama `main` del repositorio `trazza-website` (creado con el nombre `Trazza-LandingPage` y renombrado después). Al ser un sitio estático, no requiere comando de build. La aplicación de Amplify no está conectada a GitHub, por lo que cada versión se publica manualmente siguiendo los pasos de la sección 5.1.4.
  
 **URL del Landing Page:** [https://main.d2c543oob0ogxp.amplifyapp.com](https://main.d2c543oob0ogxp.amplifyapp.com)
  
@@ -99,16 +99,16 @@ En el Sprint 1 se creó la aplicación en AWS Amplify Hosting y se conectó con 
 
 #### 5.2.1.8. Team Collaboration Insights during Sprint
  
-En el Sprint 1 el equipo trabajó en dos repositorios. En `Trazza-LandingPage` se registraron 2 commits: Medina Merma, Ingrid Melani (estructura inicial) y Peñaranda Caldas, Gabriel Augusto (primera versión completa), ambos directamente en `main`. En `Trazza-report` cada sección del informe se trabajó en su rama `feature/*` y se integró a `develop` mediante Pull Requests, con commits de los cinco integrantes.
+En el Sprint 1 el equipo trabajó en dos repositorios. En `trazza-website` se registraron 2 commits: Medina Merma, Ingrid Melani (estructura inicial) y Peñaranda Caldas, Gabriel Augusto (primera versión completa), ambos directamente en `main`. En `Trazza-report` cada sección del informe se trabajó en su rama `feature/*` y se integró a `develop` mediante Pull Requests, con commits de los cinco integrantes.
  
 Los gráficos de Contributors muestran las contribuciones semanales de cada integrante. Las barras de las semanas del 7 y 14 de septiembre corresponden al Sprint 1.
  
 
-![GitHub Insights - Trazza-LandingPage contributors](../assets/images/chapter5/insights-landing-contributors.png)
+![GitHub Insights - trazza-website contributors](../assets/images/chapter5/insights-landing-contributors.png)
 
 ![GitHub Insights - Trazza-report contributors](../assets/images/chapter5/insights-report-contributors.png)
 
-![Trazza-LandingPage commits during Sprint 1](../assets/images/chapter5/sprint1-commits-landing.png)
+![trazza-website commits during Sprint 1](../assets/images/chapter5/sprint1-commits-landing.png)
 
 ![Trazza-report commits during Sprint 1](../assets/images/chapter5/sprint1-commits-report.png)
 
@@ -492,7 +492,7 @@ Los Web Services se documentaron con OpenAPI y se publican de forma interactiva 
 
 #### 5.2.3.7. Software Deployment Evidence for Sprint Review
 
-En el Sprint 3 se desplegaron los Web Services y se publicó una nueva versión de la Web Application. La API se ejecuta sobre Kestrel en Amazon EC2, detrás de una distribución de Amazon CloudFront, y usa una base de datos MySQL 8 en Amazon RDS. Sus credenciales y el secreto del token se leen de variables de entorno. La Web Application se publica en AWS Amplify Hosting y lee la URL de la API desde la variable `VITE_TRAZZA_PLATFORM_API_URL` de `.env.production`. El Landing Page se actualizó para que sus botones de registro e inicio de sesión lleven a la nueva Web App.
+En el Sprint 3 se desplegaron los Web Services y se publicó una nueva versión de la Web Application. La API se ejecuta sobre Kestrel como servicio systemd en Amazon EC2, detrás de una distribución de Amazon CloudFront, y usa una base de datos MySQL 8 en Amazon RDS. Sus credenciales y el secreto del token se leen de un archivo de entorno en la instancia, fuera del repositorio. La Web Application se publica manualmente en AWS Amplify Hosting y lee la URL de la API desde la variable `VITE_TRAZZA_PLATFORM_API_URL` de `.env.production`. El Landing Page se actualizó para que sus botones de registro e inicio de sesión lleven a la nueva Web App.
 
 | Software Component | Deployment Platform | Repository / Branch | Deployment URL | Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -594,7 +594,7 @@ Al cierre del Sprint 4, la Landing Page, la Web Application y los Web Services q
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
-En el Sprint 4 se redespliegan los artefactos finales de Trazza con las correcciones y mejoras del Sprint. La API se ejecuta sobre Kestrel en Amazon EC2, detrás de Amazon CloudFront, con base de datos MySQL 8 en Amazon RDS; la Web Application y el Landing Page se publican en AWS Amplify Hosting.
+En el Sprint 4 se redespliegan los artefactos finales de Trazza con las correcciones y mejoras del Sprint. La API se ejecuta sobre Kestrel como servicio systemd en Amazon EC2, detrás de Amazon CloudFront, con base de datos MySQL 8 en Amazon RDS; la Web Application y el Landing Page se publican en AWS Amplify Hosting.
 
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
