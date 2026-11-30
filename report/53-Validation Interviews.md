@@ -364,23 +364,23 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-## SEGUIMIENTO SOBRE LA VERSIÓN DESPLEGADA (SPRINT 3)
+#### Seguimiento sobre la versión desplegada (Sprint 4)
 
-La evaluación anterior se hizo sobre los diseños de la sección 4.4. Al cierre del Sprint 3 se revisó cada problema contra el código de `trazza-webapp` y los endpoints de `trazza-platform`.
+La evaluación anterior se hizo sobre los diseños de la sección 4.4. Al cierre del Sprint 3 se revisó cada problema contra el código de `trazza-webapp` y los endpoints de `trazza-platform`, y al cierre del Sprint 4 se actualizó el estado sobre las versiones en producción (Web Application `v2.1.0` y Web Services `v2.1.0`).
 
 | # | Problema | Estado | Evidencia |
 |---|---|:---:|---|
 | 1 | Etiquetas del sidebar distintas a las pantallas | Resuelto | El menú usa los mismos nombres que las vistas: "Mis rutas de retorno", "Cargas sugeridas", "Viaje activo", entre otras. |
 | 2 | "Subastas de Carga" y "Liquidaciones y Pagos" | Resuelto | Ya no existe "Subastas", y "Liquidaciones" corresponde a una función real de la API. |
-| 3 | No se puede retirar una oferta ni cancelar un match | Parcial | Se pueden cancelar rutas, solicitudes y viajes. La API permite cancelar propuestas, pero la Web App todavía no lo usa. |
-| 4 | El mapa es el único medio para entender ruta y desvío | Por verificar | La línea de tiempo del envío ya muestra en texto las alertas de desvío y el regreso a la ruta. |
-| 5 | El seguimiento depende del navegador del transportista | Por verificar | El seguimiento se probó con el simulador GPS de la API. |
-| 6 | Terminología Carrier / Merchant mezclada | Por verificar | En español los roles se muestran como "Transportista" y "Emprendedor". |
-| 7 | Selector de modo frente al rol del registro | Por verificar | La API permite activar un segundo rol en la misma cuenta. |
+| 3 | No se puede retirar una oferta ni cancelar un match | Resuelto | El transportista puede cancelar una oferta pendiente desde su detalle, y se pueden cancelar rutas, solicitudes y viajes (con compensación por lucro cesante si ya pasó la hora de salida). |
+| 4 | El mapa es el único medio para entender ruta y desvío | Resuelto | La línea de tiempo del envío muestra en texto las alertas de desvío y el regreso a la ruta, además del mapa. |
+| 5 | El seguimiento depende del navegador del transportista | Resuelto | Cada ubicación indica su fuente: el dispositivo IoT del vehículo o el celular del transportista. |
+| 6 | Terminología Carrier / Merchant mezclada | Resuelto | En español los roles se muestran como "Transportista" y "Emprendedor" en toda la aplicación. |
+| 7 | Selector de modo frente al rol del registro | Resuelto | El rol se elige al registrarse; el segundo rol se agrega desde el perfil y el menú lateral permite cambiar entre ambas cuentas. |
 | 8 | "Delivered" no distingue entrega marcada y confirmada | Resuelto | La entrega marcada y la confirmada son estados distintos en la API y en la línea de tiempo. |
-| 9 | Ofertas cerradas sin aviso a otros transportistas | Por verificar | Falta comprobar qué ve el transportista cuya propuesta se cierra. |
-| 10 | Recuperación de errores en DNI / RUC | Por verificar | La API devuelve mensajes de error en español e inglés. |
+| 9 | Ofertas cerradas sin aviso a otros transportistas | Parcial | La oferta aparece con el estado "Cerrado" en la lista y en el detalle de ofertas del transportista, pero no se envía una notificación. |
+| 10 | Recuperación de errores en DNI / RUC | Resuelto | El registro muestra mensajes específicos para formato inválido y para DNI o RUC ya registrados, en español e inglés. |
 | 11 | Sin ayuda ni onboarding | Persiste | La Web App no tiene todavía una vista de ayuda ni un tutorial. |
 | 12 | Datos inconsistentes en el diseño | No aplica | Se refería a la documentación del diseño, no a la aplicación. |
 
-**Resumen del seguimiento:** 3 resueltos, 1 parcial, 1 persiste, 6 por verificar y 1 que no aplica. Para el siguiente release quedan con prioridad alta el retiro de ofertas desde la Web App (#3) y la ayuda para nuevos usuarios (#11).
+**Resumen del seguimiento:** 9 resueltos, 1 parcial, 1 persiste y 1 que no aplica. Para el siguiente release quedan la notificación de ofertas cerradas (#9) y la ayuda para nuevos usuarios (#11).
