@@ -1081,194 +1081,244 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 #### Payment & Billing Bounded Context
  
-##### PaymentStatus
+##### MonitoringType
  
 *Capa: Domain · Estereotipo: enum*
  
 | Valores | Descripción |
 |---|---|
-| PENDING | Pago creado, aún no procesado. |
-| PROCESSING | Pago en proceso en la pasarela. |
-| PAID | Pago confirmado. |
-| FAILED | Pago rechazado. |
-| REFUNDED | Pago reembolsado. |
+| ROUTE | Plan con seguimiento GPS desde el teléfono del conductor. |
+| IOT_CARGO | Plan con dispositivo IoT asignado al vehículo. |
+| FULL | Paquete de flota con seguimiento completo. |
  
-##### PaymentMethod
+##### PricingUnit
  
 *Capa: Domain · Estereotipo: enum*
  
 | Valores | Descripción |
 |---|---|
-| CARD | Tarjeta de crédito o débito. |
-| DIGITAL_WALLET | Billetera digital. |
+| PER_VEHICLE | El precio se multiplica por la cantidad de vehículos. |
+| PACKAGE | Precio único por el paquete, dentro del rango de vehículos permitido. |
  
-##### PaymentTransaction
+##### BillingPeriod
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| MONTHLY | Cobro mensual. |
+ 
+##### SubscriptionStatus
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| ACTIVE | Suscripción vigente. |
+| PAST_DUE | Período vencido sin renovar. |
+| CANCELLED | Suscripción cancelada. |
+ 
+##### SettlementStatus
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| PENDING | Viaje completado; el emprendedor aún no registra el pago. |
+| MARKED_PAID | El emprendedor registró el pago externo del flete. |
+| SETTLED | El transportista confirmó la recepción del pago. |
+ 
+##### CompensationStatus
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| PENDING | Compensación generada por una cancelación en ruta. |
+| PAID_EXTERNALLY | El transportista confirma que recibió la compensación. |
+| WAIVED | El transportista renuncia a la compensación. |
+| DISPUTED | El emprendedor disputa la compensación. |
+ 
+##### Plan
  
 *Capa: Domain · Estereotipo: entity*
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| tripId | Number |
-| payerUserId | Number |
-| payeeUserId | Number |
+| code | string |
+| name | string |
+| monitoringType | MonitoringType |
+| pricingUnit | PricingUnit |
+| price | Number |
+| currency | string |
+| billingPeriod | BillingPeriod |
+| minVehicles | Number |
+| maxVehicles | Number\|null |
+| includesIotDevice | boolean |
+| isPackage | boolean |
+ 
+| Métodos | Descripción |
+|---|---|
+| `acceptsVehicleCount(count): boolean` | Indica si la cantidad de vehículos está dentro del rango del plan. |
+| `priceFor(count): Number` | Calcula el precio: precio único si es paquete o precio por vehículo multiplicado por la cantidad. |
+ 
+##### Subscription
+ 
+*Capa: Domain · Estereotipo: entity*
+ 
+| Atributos | Tipos |
+|---|---|
+| id | string |
+| plan | Plan |
+| status | SubscriptionStatus |
+| currentPeriodStart | string |
+| currentPeriodEnd | string |
+| monthlyAmount | Number |
+| vehicles | object[] |
+| payments | object[] |
+| cancelledAt | string\|null |
+| createdAt | string |
+| isCancelled | boolean |
+ 
+##### FreightSettlement
+ 
+*Capa: Domain · Estereotipo: entity*
+ 
+| Atributos | Tipos |
+|---|---|
+| trip | object |
+| myRole | string |
 | amount | Number |
 | currency | string |
-| paymentMethod | PaymentMethod |
-| status | PaymentStatus |
-| externalTransactionId | string\|null |
-| createdAt | Date |
-| paidAt | Date\|null |
+| status | SettlementStatus |
+| merchantMarkedPaidAt | string\|null |
+| carrierConfirmedAt | string\|null |
+| externalReference | string\|null |
+| canMarkPaid | boolean |
+| canConfirm | boolean |
  
-| Métodos | Descripción |
-|---|---|
-| `markAsProcessing()` | Cambia el estado del pago a PROCESSING mientras la pasarela lo procesa. |
-| `markAsPaid(externalTransactionId)` | Cambia el estado a PAID, registra el identificador de la transacción externa y la fecha de pago. |
-| `markAsFailed()` | Cambia el estado a FAILED cuando la pasarela rechaza el pago. |
- 
-##### Receipt
+##### CancellationCompensation
  
 *Capa: Domain · Estereotipo: entity*
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| paymentTransactionId | Number |
-| receiptNumber | string |
-| issuedAt | Date |
-| status | string |
-| externalReceiptId | string\|null |
+| trip | object |
+| myRole | string |
+| amount | Number |
+| currency | string |
+| status | CompensationStatus |
+| createdAt | string |
+| settledAt | string\|null |
+| isOpen | boolean |
+| canSettle | boolean |
+| canDispute | boolean |
  
-##### CreatePaymentCommand
- 
-*Capa: Domain · Estereotipo: command*
- 
-| Atributos | Tipos |
-|---|---|
-| tripId | Number |
-| paymentMethod | PaymentMethod |
-| paymentToken | string |
- 
-##### PaymentTransactionAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): PaymentTransaction` | Convierte un recurso recibido de la API en una entidad de dominio PaymentTransaction. |
-| `toEntitiesFromResponse(response): PaymentTransaction[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades PaymentTransaction. |
- 
-##### ReceiptAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): Receipt` | Convierte un recurso recibido de la API en una entidad de dominio Receipt. |
-| `toEntitiesFromResponse(response): Receipt[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades Receipt. |
- 
-##### PaymentApi
+##### BillingApi
  
 *Capa: Infrastructure*
  
 | Atributos | Tipos |
 |---|---|
-| baseUrl | string |
+| plansPath | string |
+| subscriptionsPath | string |
+| settlementsPath | string |
+| compensationsPath | string |
  
 | Métodos | Descripción |
 |---|---|
-| `createPayment(resource): Promise` | Crea un pago para un viaje completado. |
-| `getPayment(id): Promise` | Obtiene un pago por su identificador. |
-| `getPayments(): Promise` | Obtiene los pagos del usuario autenticado. |
-| `getPaymentStatus(id): Promise` | Consulta el estado actual de un pago. |
-| `getReceipt(paymentId): Promise` | Obtiene el comprobante asociado a un pago. |
+| `listPlans(): Promise` | Obtiene el catálogo de planes. |
+| `listSubscriptions(): Promise` | Obtiene las suscripciones del transportista. |
+| `subscribe(planCode, vehicleIds): Promise` | Crea una suscripción al plan para los vehículos elegidos (pago simulado). |
+| `renew(id): Promise` | Renueva la suscripción por un nuevo período. |
+| `cancelSubscription(id): Promise` | Cancela la suscripción. |
+| `listSettlements(): Promise` | Obtiene las liquidaciones de flete del usuario. |
+| `markPaid(tripId, externalReference): Promise` | Registra que el emprendedor pagó el flete fuera de la plataforma. |
+| `confirmSettlement(tripId): Promise` | Registra que el transportista recibió el pago. |
+| `listCompensations(): Promise` | Obtiene las compensaciones por cancelación. |
+| `updateCompensation(tripId, action): Promise` | Liquida, condona o disputa una compensación. |
  
-##### PaymentStore
+##### BillingStore
  
 *Capa: Application · Estereotipo: store*
  
 | Atributos | Tipos |
 |---|---|
-| payments | PaymentTransaction[] |
-| currentPayment | PaymentTransaction\|null |
-| receipts | Receipt[] |
-| errors | any[] |
+| plans | Plan[] |
+| subscriptions | Subscription[] |
+| settlements | FreightSettlement[] |
+| compensations | CancellationCompensation[] |
  
 | Métodos | Descripción |
 |---|---|
-| `createPayment(command)` | Registra el pago de un viaje y lo agrega a la lista local. |
-| `fetchPayment(id)` | Carga un pago por su identificador. |
-| `fetchPayments()` | Carga el historial de pagos del usuario. |
-| `fetchReceipt(paymentId)` | Carga el comprobante de un pago. |
-| `refreshPaymentStatus(id)` | Consulta nuevamente el estado de un pago en proceso. |
+| `fetchPlans()` | Carga los planes. |
+| `fetchSubscriptions()` | Carga las suscripciones. |
+| `subscribe(plan, vehicleIds): Subscription` | Contrata un plan y agrega la suscripción al estado. |
+| `renew(subscription)` | Renueva una suscripción y actualiza el estado. |
+| `cancelSubscription(subscription)` | Cancela una suscripción y actualiza el estado. |
+| `fetchSettlements()` | Carga las liquidaciones de flete y las compensaciones. |
+| `markPaid(settlement, externalReference)` | Marca el flete como pagado con una referencia opcional. |
+| `confirmSettlement(settlement)` | Confirma la recepción del pago del flete. |
+| `updateCompensation(compensation, action)` | Aplica la acción elegida sobre una compensación. |
  
-##### PaymentForm
+##### PlanList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
-| store | PaymentStore |
-| form | object |
+| router | Router |
+| store | BillingStore |
+| fleet | FleetStore |
+| dialogVisible | boolean |
+| plan | Plan\|null |
+| vehicleIds | string[] |
+| sending | boolean |
+| vehicleOptions | computed |
+| total | computed |
+| validCount | computed |
  
 | Métodos | Descripción |
 |---|---|
-| `submitPayment()` | Valida los datos de pago y solicita su registro. |
+| `rangeText(plan): string` | Describe el rango de vehículos que acepta el plan. |
+| `choose(selected)` | Abre el diálogo para elegir los vehículos del plan. |
+| `subscribe()` | Contrata el plan con los vehículos seleccionados. |
  
-##### PaymentStatusPanel
+##### SubscriptionList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
-| store | PaymentStore |
-| payment | PaymentTransaction |
+| locale | Ref |
+| confirm | function |
+| store | BillingStore |
  
 | Métodos | Descripción |
 |---|---|
-| `refreshStatus()` | Actualiza el estado del pago mostrado. |
+| `renew(subscription)` | Renueva la suscripción. |
+| `cancel(subscription)` | Pide confirmación y cancela la suscripción. |
  
-##### ReceiptCard
+##### SettlementList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
-| receipt | Receipt |
+| locale | Ref |
+| router | Router |
+| store | BillingStore |
+| payVisible | boolean |
+| reference | string |
+| target | FreightSettlement\|null |
  
 | Métodos | Descripción |
 |---|---|
-| `viewReceipt()` | Abre el comprobante del pago. |
- 
-##### PaymentHistory
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| t | function |
-| store | PaymentStore |
-| payments | PaymentTransaction[] |
- 
-| Métodos | Descripción |
-|---|---|
-| `loadPayments()` | Carga los pagos para mostrarlos en la lista. |
-| `navigateToPayment(id)` | Navega al detalle del pago seleccionado. |
- 
-##### PaymentDetail
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| t | function |
-| store | PaymentStore |
-| payment | PaymentTransaction |
-| receipt | Receipt\|null |
- 
-| Métodos | Descripción |
-|---|---|
-| `loadPayment(id)` | Carga el pago y su comprobante. |
+| `askPaid(settlement)` | Abre el diálogo para registrar el pago del flete. |
+| `markPaid()` | Registra el pago con la referencia ingresada. |
+| `confirmReceived(settlement)` | Confirma que el transportista recibió el pago. |
+| `compensate(compensation, action)` | Liquida, condona o disputa una compensación. |
+| `openTrip(trip)` | Abre el detalle del viaje. |
