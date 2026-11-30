@@ -1,4 +1,4 @@
-# 4.8. Database Design
+## 4.8. Database Design
 
 El diseño de base de datos de Trazza define la estructura utilizada para almacenar y relacionar la información generada por los principales procesos de la plataforma. La base de datos se encuentra organizada de acuerdo con los Bounded Contexts identificados mediante Domain-Driven Design (DDD), permitiendo mantener una separación lógica entre las responsabilidades de cada dominio.
 
@@ -6,7 +6,7 @@ Para la persistencia de la información se utiliza MySQL 8. El modelo considera 
 
 El diseño comprende 29 tablas, distribuidas en los siguientes Bounded Contexts: **IAM & Profiles**, **Matchmaking & Routing**, **Service Execution & Monitoring**, **Loyalty & Reputation** y **Payment & Billing**.
 
-## 4.8.1. Entity-Relationship Diagram (ERD)
+### 4.8.1. Database Diagrams
 
 El diagrama completo de base de datos de Trazza integra las tablas pertenecientes a todos los Bounded Contexts y permite visualizar las relaciones necesarias para soportar el flujo principal de la plataforma.
 

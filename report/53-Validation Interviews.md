@@ -4,7 +4,7 @@
 
 En esta sección se define, por cada segmento objetivo, cómo se realizarán las entrevistas de validación de **Trazza**: qué elementos se muestran al entrevistado (Landing Page y aplicación web), qué user flows se recorren y qué preguntas se formulan. Las entrevistas buscan comprobar si la propuesta resuelve el problema de los fletes de retorno vacíos en Lima y si el diseño es comprensible, útil y confiable para cada segmento.
 
-### Estructura de cada sesión
+#### Estructura de cada sesión
  
 | Bloque | Tiempo | Contenido |
 |---|---|---|
@@ -15,19 +15,19 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
  
 ---
  
-## Segmento 1: Transportistas de carga terrestre (Carrier)
+#### Segmento 1: Transportistas de carga terrestre (Carrier)
  
 **Persona de referencia:** Juan David Ramos.
 **Perfil del entrevistado:** transportista independiente o dueño de una flota pequeña que opera en Lima y regresa con el vehículo vacío tras una entrega.
  
-### Elementos a validar
+##### Elementos a validar
  
 | Elemento | Qué se muestra | Qué se quiere comprobar |
 |---|---|---|
 | **Landing Page** | Inicio, Cómo funciona, Beneficios, Testimonios y el CTA "Soy Transportista" | Que entienda en pocos segundos qué es Trazza, qué gana y que no se cobra comisión por flete. |
 | **Web Application (Carrier)** | Sign up e inicio de sesión, Dashboard, Publish return route, Load Suggestions, Load Detail and Offer, Active Trip, Rate Merchant, Trip History, My Vehicles | Que pueda completar los flujos sin ayuda, entienda los términos y confíe en la información mostrada. |
  
-### User flows a validar
+##### User flows a validar
  
 | Flujo | User Goal | Recorrido que debe realizar el entrevistado |
 |---|---|---|
@@ -36,7 +36,7 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
 | **UF-C3. Ejecutar un viaje** | UG2 | Active Trip → Confirm pickup → viaje en tránsito → Confirm delivery → calificar al emprendedor. |
 | **UF-C4. Registrar un vehículo** | UG5 | My Vehicles → registrar vehículo con placa y capacidad. |
  
-### Guion de preguntas (8)
+##### Guion de preguntas (8)
  
 | # | Bloque | Pregunta | Qué valida |
 |---|---|---|---|
@@ -49,19 +49,19 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
 | 7 | Confianza | ¿Qué tanto confiaría en un emprendedor que no conoce a través de esta plataforma? ¿Qué le daría más seguridad? | Confianza en calificaciones, verificación y reputación. |
 | 8 | Valor y adopción | Si estuviera disponible hoy, ¿la usaría para sus viajes de retorno? ¿En qué se parece o se diferencia de cómo consigue carga actualmente? | Intención de uso frente a la alternativa actual (contactos y WhatsApp). |
 
-## Segmento 2: Pequeños y medianos emprendedores (Merchant)
+#### Segmento 2: Pequeños y medianos emprendedores (Merchant)
  
 **Persona de referencia:** Valeria Torres.
 **Perfil del entrevistado:** dueño o encargado de una MYPE en Lima que envía mercadería a clientes y hoy coordina el transporte de forma manual.
  
-### Elementos a validar
+##### Elementos a validar
  
 | Elemento | Qué se muestra | Qué se quiere comprobar |
 |---|---|---|
 | **Landing Page** | Inicio, Cómo funciona, Beneficios, Tabla comparativa, Testimonios y el CTA "Soy Emprendedor" | Que entienda cómo encontrar transporte económico y seguro, y por qué Trazza es distinto a lo que usa hoy. |
 | **Web Application (Merchant)** | Sign up e inicio de sesión, Dashboard, New freight request, Find Carriers, Offers, Shipment Tracking, Confirm Delivery, Report Incident, Rate Carrier, Plan & Billing | Que pueda solicitar un flete, elegir un transportista, seguir el envío y confirmar la entrega sin ayuda. |
  
-### User flows a validar
+##### User flows a validar
  
 | Flujo | User Goal | Recorrido que debe realizar el entrevistado |
 |---|---|---|
@@ -71,7 +71,7 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
 | **UF-M4. Reportar una incidencia** | UG4 | Confirm Delivery → "No, report an incident" → completar tipo, descripción y fotos. |
 | **UF-M5. Revisar el plan de suscripción** | UG5 | Plan & Billing → revisar plan actual y opción de mejorar a Pro. |
  
-### Guion de preguntas (8)
+##### Guion de preguntas (8)
  
 | # | Bloque | Pregunta | Qué valida |
 |---|---|---|---|
@@ -141,7 +141,7 @@ En esta sección se registran las entrevistas de validación realizadas con usua
 
 Esta sección presenta la evaluación de la experiencia de usuario de **Trazza** según heurísticas de usabilidad (Nielsen), principios de Inclusive Design y criterios de Arquitectura de Información (Morville), siguiendo la estructura del Anexo D.
 
-## UX Heuristics & Principles Evaluation
+#### UX Heuristics & Principles Evaluation
 **Usability – Inclusive Design – Information Architecture**
 
 | Campo | Detalle |
@@ -157,11 +157,11 @@ Esta sección presenta la evaluación de la experiencia de usuario de **Trazza**
 
 ---
 
-## SITE o APP A EVALUAR
+#### SITE o APP A EVALUAR
 
 **Trazza** – Plataforma web logística (Desktop 1280 px y Mobile 390 px) que conecta transportistas con capacidad ociosa en su viaje de retorno con emprendedores que necesitan enviar carga en Lima.
 
-## TAREAS A EVALUAR
+#### TAREAS A EVALUAR
 
 El alcance de esta evaluación incluye la revisión de la usabilidad de las siguientes tareas:
 
@@ -185,7 +185,7 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 5. Recuperación de contraseña y módulo de Métricas de Flota
 6. Landing Page (evaluada en su propia sección de UI Design)
 
-## ESCALA DE SEVERIDAD
+#### ESCALA DE SEVERIDAD
 
 Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
@@ -198,7 +198,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-## TABLA RESUMEN
+#### TABLA RESUMEN
 
 | # | Problema | Heurística / Principio violada(o) | Severidad |
 |---|---|---|:---:|
@@ -219,9 +219,9 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-## DESCRIPCIÓN DE PROBLEMAS
+#### DESCRIPCIÓN DE PROBLEMAS
 
-### PROBLEMA #1: Las etiquetas del sidebar de la IA no coinciden con las pantallas diseñadas
+##### PROBLEMA #1: Las etiquetas del sidebar de la IA no coinciden con las pantallas diseñadas
 **Severidad:** 3
 **Heurística violada:** Information Architecture – Is it findable? · Usabilidad – Consistencia y estándares
 
@@ -231,7 +231,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #2: "Subastas de Carga" y "Liquidaciones y Pagos" prometen funciones que Trazza no ofrece
+##### PROBLEMA #2: "Subastas de Carga" y "Liquidaciones y Pagos" prometen funciones que Trazza no ofrece
 **Severidad:** 3
 **Heurística violada:** Usabilidad – Coincidencia entre el sistema y el mundo real · Information Architecture – Is it credible?
 
@@ -241,7 +241,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #3: No hay forma de retirar una oferta enviada ni de cancelar un match confirmado
+##### PROBLEMA #3: No hay forma de retirar una oferta enviada ni de cancelar un match confirmado
 **Severidad:** 3
 **Heurística violada:** Usabilidad – Libertad y control del usuario
 
@@ -251,7 +251,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #4: El mapa es el único medio para entender ruta, desvío y ubicación del vehículo
+##### PROBLEMA #4: El mapa es el único medio para entender ruta, desvío y ubicación del vehículo
 **Severidad:** 3
 **Heurística violada:** Inclusive Design – Provide comparable experiences
 
@@ -261,7 +261,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #5: El seguimiento de ubicación depende del navegador del celular del transportista en ruta
+##### PROBLEMA #5: El seguimiento de ubicación depende del navegador del celular del transportista en ruta
 **Severidad:** 3
 **Heurística violada:** Inclusive Design – Consider situation · Usabilidad – Visibilidad del estado del sistema
 
@@ -271,7 +271,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #6: Terminología mezclada entre Carrier/Merchant y Transportista/Emprendedor
+##### PROBLEMA #6: Terminología mezclada entre Carrier/Merchant y Transportista/Emprendedor
 **Severidad:** 2
 **Heurística violada:** Usabilidad – Consistencia y estándares · Information Architecture – Is it usable?
 
@@ -281,7 +281,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #7: El selector "Modo Transportista / Modo Emprendedor" choca con el rol fijado en el registro
+##### PROBLEMA #7: El selector "Modo Transportista / Modo Emprendedor" choca con el rol fijado en el registro
 **Severidad:** 2
 **Heurística violada:** Usabilidad – Visibilidad del estado del sistema · Information Architecture – Is it usable?
 
@@ -291,7 +291,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #8: El estado "Delivered" no distingue entre entrega marcada y entrega confirmada
+##### PROBLEMA #8: El estado "Delivered" no distingue entre entrega marcada y entrega confirmada
 **Severidad:** 2
 **Heurística violada:** Usabilidad – Visibilidad del estado del sistema
 
@@ -301,7 +301,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #9: Las ofertas cerradas tras un match no se comunican a los otros transportistas
+##### PROBLEMA #9: Las ofertas cerradas tras un match no se comunican a los otros transportistas
 **Severidad:** 2
 **Heurística violada:** Usabilidad – Visibilidad del estado del sistema
 
@@ -311,7 +311,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #10: La recuperación de errores en el registro de DNI/RUC no está definida
+##### PROBLEMA #10: La recuperación de errores en el registro de DNI/RUC no está definida
 **Severidad:** 2
 **Heurística violada:** Usabilidad – Ayudar a los usuarios a reconocer, diagnosticar y recuperarse de los errores
 
@@ -321,7 +321,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #11: No existe ayuda ni onboarding para usuarios con bajo nivel de digitalización
+##### PROBLEMA #11: No existe ayuda ni onboarding para usuarios con bajo nivel de digitalización
 **Severidad:** 2
 **Heurística violada:** Usabilidad – Ayuda y documentación · Inclusive Design – Add value
 
@@ -331,7 +331,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-### PROBLEMA #12: Datos inconsistentes entre secciones del diseño
+##### PROBLEMA #12: Datos inconsistentes entre secciones del diseño
 **Severidad:** 1
 **Heurística violada:** Usabilidad – Consistencia y estándares
 
@@ -341,7 +341,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-## ASPECTOS POSITIVOS IDENTIFICADOS
+#### ASPECTOS POSITIVOS IDENTIFICADOS
 
 | Heurística / Principio | Evidencia en el diseño |
 |---|---|
@@ -354,7 +354,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 ---
 
-## CONCLUSIONES DE LA EVALUACIÓN
+#### CONCLUSIONES DE LA EVALUACIÓN
 
 1. **Prioridad alta (severidad 3, antes del siguiente release):** alineación de la IA con las pantallas (#1, #2), cancelación y retiro de ofertas (#3), alternativas al mapa (#4) y señalización del seguimiento de ubicación (#5).
 2. **Prioridad baja (severidad 2):** unificar terminología (#6), definir el modelo de roles (#7), refinar los estados de entrega y oferta (#8, #9), completar errores del registro (#10) y añadir ayuda (#11).
