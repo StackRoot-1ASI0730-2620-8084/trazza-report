@@ -117,7 +117,7 @@ El equipo aplica el modelo de ramificación GitFlow propuesto por Vincent Driess
 | Tipo | Se crea desde | Se integra en | Convención de nombre | Ejemplos |
 | :--- | :--- | :--- | :--- | :--- |
 | Feature | `develop` | `develop` | `feature/<user-story-id>-<short-description>` en kebab-case e inglés. Para tareas sin User Story se usa el nombre del aspecto. | `feature/us03-sign-in`, `feature/us08-publish-return-route`, `feature/i18n-language-switch` |
-| Release | `develop` | `main` y `develop` | `release/v<MAJOR>.<MINOR>.<PATCH>` | `release/v2.0.0` |
+| Release | `develop` | `main` y `develop` | `release/v<MAJOR>.<MINOR>.<PATCH>` | `release/v2.1.0`, `release/v1.1.0` |
 | Hotfix | `main` | `main` y `develop` | `hotfix/v<MAJOR>.<MINOR>.<PATCH>-<short-description>` | `hotfix/v1.1.1-mobile-menu-overflow` |
 
 En el repositorio del informe se aplica la misma estrategia: cada sección del informe se trabaja en una rama `feature/<número-de-sección>-<nombre>` (por ejemplo `feature/44-web-applications-ux-ui-design` o `feature/51-software-configuration-management`) y se integra a `develop` mediante Pull Request.
@@ -135,11 +135,14 @@ Cada release se marca con un tag `vX.Y.Z` sobre `main` y se publica como GitHub 
 | Producto | Tag | Fecha | Alcance |
 | :--- | :--- | :--- | :--- |
 | Landing Page (`trazza-website`) | `v1.0.0` | 27/11/2026 | Versión consolidada del Landing Page: selector EN / ES, precios de los planes, testimonios y enlaces de registro e inicio de sesión por rol hacia la Web Application en producción. |
+| Landing Page (`trazza-website`) | `v1.1.0` | 29/11/2026 | Páginas de Términos y Condiciones y Política de Privacidad enlazadas desde el pie de página, e idiomas `en-US` (por defecto) y `es-419`. |
 | Frontend Web Application (`trazza-webapp`) | `v2.0.0` | 27/11/2026 | Versión integrada con los RESTful Web Services (`Trazza.Platform`): autenticación JWT con refresh token, verificación de identidad (RENIEC simulado), mapas con Leaflet, búsqueda de direcciones con Nominatim, rutas por calles con OSRM, compatibilidad por corredor, chat de negociación, GPS en vivo (teléfono o IoT simulado), alertas de desvío, incidencias, planes y suscripciones, liquidaciones de flete, compensaciones, calificaciones y puntos de fidelidad. |
+| Frontend Web Application (`trazza-webapp`) | `v2.1.0` | 29/11/2026 | Preset Material de PrimeVue con los colores de Trazza, idiomas `en-US` / `es-419` (también en el encabezado `Accept-Language`), pie de página con enlaces legales y meta tags de SEO. |
 | RESTful Web Services (`trazza-platform`) | `v1.0.0` | 13/11/2026 | Primera versión de los Web Services en ASP.NET Core (.NET 10, C# 14) y Entity Framework Core sobre MySQL 8 (AWS RDS), con los cinco Bounded Contexts y Shared Kernel, CQRS con Cortex.Mediator, respuestas RFC 9457 `ProblemDetails`, i18n y documentación OpenAPI en Scalar (`/scalar/v1`). |
-| RESTful Web Services (`trazza-platform`) | `v2.0.0` | 27/11/2026 | Versión en producción: dispositivos IoT simulados sembrados al iniciar, fuente GPS por teléfono o IoT y endpoints que consume la Web Application `v2.0.0`. |
+| RESTful Web Services (`trazza-platform`) | `v2.0.0` | 27/11/2026 | Dispositivos IoT simulados sembrados al iniciar, fuente GPS por teléfono o IoT y endpoints que consume la Web Application `v2.0.0`. |
+| RESTful Web Services (`trazza-platform`) | `v2.1.0` | 29/11/2026 | Versión en producción: Swagger UI en `/swagger` junto a Scalar, culturas `en-US` / `es-419` y proyecto de pruebas `Trazza.Platform.Tests` (xUnit). |
 
-Los cambios integrados en `develop` después de estos tags (Swagger UI, culturas `en-US` / `es-419`, pruebas xUnit, preset Material y pie de página legal) se publicarán en el siguiente release.
+Las versiones `v1.1.0` del Landing Page, `v2.1.0` de la Web Application y `v2.1.0` de los Web Services se desplegaron en producción el 29/11/2026.
 
 #### Conventional Commits
 
@@ -233,14 +236,14 @@ Referencia: [Gherkin Conventions for Readable Specifications](https://specflow.o
 
 ### 5.1.4. Software Deployment Configuration
 
-La solución Trazza se compone de tres productos digitales desplegados de forma independiente en Amazon Web Services (AWS). La siguiente tabla resume la configuración vigente en producción al cierre del Sprint 3.
+La solución Trazza se compone de tres productos digitales desplegados de forma independiente en Amazon Web Services (AWS). La siguiente tabla resume la configuración vigente en producción al 29/11/2026.
 
 | Producto | Repositorio / rama | Tecnología | Servicio de despliegue | URL pública |
 | :--- | :--- | :--- | :--- | :--- |
-| Landing Page (`v1.0.0`) | `trazza-website` / `main` | HTML5, CSS3, JavaScript | AWS Amplify Hosting | [https://main.d2c543oob0ogxp.amplifyapp.com](https://main.d2c543oob0ogxp.amplifyapp.com) |
-| Frontend Web Application (`v2.0.0`) | `trazza-webapp` / `main` | Vue 3, Vite, PrimeVue, Leaflet, Vue Router, Vue I18n | AWS Amplify Hosting | [https://main.d32sst26l9v5eu.amplifyapp.com](https://main.d32sst26l9v5eu.amplifyapp.com) |
-| RESTful Web Services (`v2.0.0`) | `trazza-platform` / `main` | ASP.NET Core (.NET 10), C# 14, EF Core, Cortex.Mediator | AWS EC2 (servicio systemd) + Amazon CloudFront | [https://d3mwl1okiudzcg.cloudfront.net/api/v1](https://d3mwl1okiudzcg.cloudfront.net/api/v1) |
-| Documentación OpenAPI / Scalar | `trazza-platform` / `main` | Microsoft.AspNetCore.OpenApi + Scalar.AspNetCore | AWS EC2 + Amazon CloudFront | [https://d3mwl1okiudzcg.cloudfront.net/scalar/v1](https://d3mwl1okiudzcg.cloudfront.net/scalar/v1) |
+| Landing Page (`v1.1.0`) | `trazza-website` / `main` | HTML5, CSS3, JavaScript | AWS Amplify Hosting | [https://main.d2c543oob0ogxp.amplifyapp.com](https://main.d2c543oob0ogxp.amplifyapp.com) |
+| Frontend Web Application (`v2.1.0`) | `trazza-webapp` / `main` | Vue 3, Vite, PrimeVue, Leaflet, Vue Router, Vue I18n | AWS Amplify Hosting | [https://main.d32sst26l9v5eu.amplifyapp.com](https://main.d32sst26l9v5eu.amplifyapp.com) |
+| RESTful Web Services (`v2.1.0`) | `trazza-platform` / `main` | ASP.NET Core (.NET 10), C# 14, EF Core, Cortex.Mediator | AWS EC2 (servicio systemd) + Amazon CloudFront | [https://d3mwl1okiudzcg.cloudfront.net/api/v1](https://d3mwl1okiudzcg.cloudfront.net/api/v1) |
+| Documentación OpenAPI (Scalar y Swagger UI) | `trazza-platform` / `main` | Microsoft.AspNetCore.OpenApi + Scalar.AspNetCore + Swashbuckle.AspNetCore.SwaggerUI | AWS EC2 + Amazon CloudFront | [https://d3mwl1okiudzcg.cloudfront.net/scalar/v1](https://d3mwl1okiudzcg.cloudfront.net/scalar/v1) · [https://d3mwl1okiudzcg.cloudfront.net/swagger](https://d3mwl1okiudzcg.cloudfront.net/swagger) |
 | Base de datos relacional | — | MySQL 8 (`trazza_database`) | Amazon RDS for MySQL | Instancia privada vinculada a AWS EC2 |
 
 Las dos aplicaciones de AWS Amplify Hosting no están conectadas a GitHub, por lo que no hay despliegue automático: cada versión etiquetada en `main` se publica manualmente con AWS CLI. Ningún secreto se guarda en los repositorios.
@@ -271,6 +274,6 @@ Las dos aplicaciones de AWS Amplify Hosting no están conectadas a GitHub, por l
 2. Publicar la API como binario autocontenido para Linux: `dotnet publish Trazza.Platform -c Release -r linux-x64 --self-contained`.
 3. Copiar el paquete a la instancia **AWS EC2** (Amazon Linux 2023) en `/opt/trazza-api`, conservando la versión anterior en `/opt/trazza-api.prev` para poder volver atrás.
 4. Ejecutar la API como servicio **systemd** `trazza-api` con el usuario `trazza`, sobre Kestrel en el puerto `8080`. Las credenciales de producción (`DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_SCHEMA`, `TokenSettings__Secret`, `PersonalData__EncryptionKey`, `PersonalData__HashKey`, `Cors__AllowedOrigins__0`) se cargan desde el archivo de entorno `/etc/trazza/api.env` de la instancia, fuera del repositorio.
-5. Configurar una distribución de **Amazon CloudFront** (`https://d3mwl1okiudzcg.cloudfront.net`) frente a la instancia EC2 para proveer HTTPS y exponer los endpoints REST (`/api/v1/*`), la especificación OpenAPI (`/openapi/v1.json`) y la documentación interactiva en Scalar (`/scalar/v1`) y, desde el siguiente release, Swagger UI (`/swagger`).
+5. Configurar una distribución de **Amazon CloudFront** (`https://d3mwl1okiudzcg.cloudfront.net`) frente a la instancia EC2 para proveer HTTPS y exponer los endpoints REST (`/api/v1/*`), la especificación OpenAPI (`/openapi/v1.json`) y la documentación interactiva en Scalar (`/scalar/v1`) y Swagger UI (`/swagger`).
 
 El repositorio `trazza-platform` también incluye un `Dockerfile` multi-stage para ejecutar la API en un contenedor de forma local, pero el despliegue en producción usa el servicio systemd descrito.
