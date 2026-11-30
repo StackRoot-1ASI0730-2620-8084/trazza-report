@@ -25,3 +25,4 @@
 | 4.2 | 29/11/2026 | Fabricio Lozano | Actualización de la arquitectura del diagrama entidad-relación y del diagrama de clases. |
 | 4.3 | 30/11/2026 | Emanuel Checalla | Actualización de los Event Storming y de algunas reglas de negocio. |
 | 4.4 | 30/11/2026 | Gabriel Peñaranda | Actualización del despliegue en AWS, solución de problemas del front matter e integración de OpenStreetMap al proyecto. |
+| 4.5 | 30/11/2026 | Gabriel Peñaranda | Actualización de la sección Video About-the-Team con la versión oficial del video, su pauta de secuencias con timing hh:mm:ss y el cuadro representativo. |

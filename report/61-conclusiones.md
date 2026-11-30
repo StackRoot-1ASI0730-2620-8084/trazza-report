@@ -15,13 +15,31 @@
 
 # Video About-the-Team
 
-El siguiente video documenta de manera interactiva el esfuerzo, colaboración y las experiencias del equipo StackRoot a lo largo del desarrollo del proyecto.
+En esta sección se presenta el video About-the-Team del equipo StackRoot. El video resume el proceso de trabajo seguido durante el desarrollo de Trazza. Abre con una sesión de trabajo real del equipo por Zoom. Luego presenta una retrospectiva narrada en voz en off sobre la demo de la Web Application desplegada. Cierra con el testimonio ante cámara de cada integrante, en el que describe las actividades que realizó, los outcomes que logró y las competencias que desarrolló en el curso.
 
-| Timing | Sección / Contenido |
+**Video About-the-Team:** [upc-pre-202620-1asi0730-8084-StackRoot-about-the-team.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQAt5NA6WnFsTJfeJ-k6G2fvAQsKkaWu2z4_EuQ4MBYeTwQ?e=TaB8gb&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+
+![Cuadro representativo del video About-the-Team](../assets/images/conclusiones/captura-about-the-team.jpg)
+
+| Campo | Detalle |
 | :--- | :--- |
-| 00:00 - 00:45 | Presentación del Equipo y Misión de la Startup |
-| 00:45 - 02:30 | Resumen del proceso de investigación, Lean UX y diseño (Figma) |
-| 02:30 - 03:45 | Proceso de desarrollo técnico, Arquitectura (C4) y GitHub |
-| 03:45 - 05:00 | Reflexión final, logros del equipo y conclusiones generales |
+| Duración | 11:16 minutos |
+| Plataforma de publicación | Microsoft Stream |
+| Fecha de publicación | 30/11/2026 |
+| Participantes | Checalla Apaza, Emanuel Renato / Lozano Quispe, Fabricio Jofred / Medina Merma, Ingrid Melani / Peñaranda Caldas, Gabriel Augusto / Vite Celis, Rodrigo Matias |
 
-*Enlace al video en Microsoft Stream:* [upc-pre-202620-1asi0730-8084-StackRoot-about-the-team.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202213185_upc_edu_pe/IQB6N4cfb2MTRY7UUYn7G_SWAZzQoXAMy3E8hwFEIRluZ6Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=bdgT4Z)
+### Pauta de secuencias
+
+| Inicio (hh:mm:ss) | Sección | Contenido |
+| :--- | :--- | :--- |
+| 00:00:00 | Sesión de trabajo del equipo | Reunión de StackRoot por Zoom del 29/11/2026 con los cinco integrantes. |
+| 00:00:50 | Presentación | Título del video, startup StackRoot y propuesta de valor de Trazza. |
+| 00:00:57 | 01 · Nuestro proceso | Portada de la retrospectiva del equipo. |
+| 00:01:00 | Retrospectiva en voz en off | Narración del proceso de trabajo sobre la demo de la Web Application desplegada. |
+| 00:05:46 | 02 · Testimonios | Portada de los testimonios de los integrantes. |
+| 00:05:49 | Testimonio de Peñaranda Caldas, Gabriel Augusto | Team Leader. Líder de Matchmaking & Routing y de Shared Kernel & Deployment. |
+| 00:07:25 | Testimonio de Checalla Apaza, Emanuel Renato | Líder de IAM & Profiles. |
+| 00:08:23 | Testimonio de Lozano Quispe, Fabricio Jofred | Líder de Payment & Billing. |
+| 00:09:15 | Testimonio de Medina Merma, Ingrid Melani | Líder de Service Execution & Monitoring. |
+| 00:10:11 | Testimonio de Vite Celis, Rodrigo Matias | Líder de Loyalty & Reputation. |
+| 00:11:08 | Cierre | Agradecimiento y créditos del equipo StackRoot. |
