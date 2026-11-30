@@ -577,7 +577,18 @@ El objetivo del Sprint 4 es consolidar, corregir y optimizar lo desarrollado en 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **User Story** | | **Work-Item / Task** | | | | | |
 | **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-|  |   |    |     |   |     |     |      |
+| — | Mejora: entrevistas | T01 | Análisis de entrevistas actualizado | Actualizar el análisis de las entrevistas de la sección 2.2.3 con los hallazgos de las transcripciones. | 58 | Checalla Apaza, Emanuel Renato | Done |
+| — | Mejora: Event Storming | T02 | Event Storming Big Picture corregido | Corregir el Big Picture Event Storming de la sección 2.4 y diferenciarlo del Design-Level. | 59 | Checalla Apaza, Emanuel Renato | Done |
+| — | Mejora: diseño orientado a objetos | T03 | Diagrama de clases actualizado | Actualizar el diagrama de clases al estado actual del código. | 54 | Lozano Quispe, Fabricio Jofred | Done |
+| — | Mejora: diseño de base de datos | T04 | Diagrama Entidad-Relación actualizado | Actualizar el diagrama Entidad-Relación al estado actual del código. | 53 | Lozano Quispe, Fabricio Jofred | Done |
+| — | Mejora: sprints anteriores | T05 | Casillas de sprints pasados completadas | Completar las casillas pendientes de los Sprints 1 a 3 del informe. | 48 | Medina Merma, Ingrid Melani | Done |
+| — | Constraint: documentación del Sprint 4 | T06 | Sprint 4 actualizado | Actualizar las secciones del Sprint 4 del informe. | 48 | Medina Merma, Ingrid Melani | Done |
+| — | Landing Page: About-the-Product | T07 | About-the-Product en la Landing Page | Incorporar la sección About-the-Product a la Landing Page. | 62 | Vite Celis, Rodrigo Matias | Done |
+| — | Video About-the-Team | T08 | Edición y publicación del video About-the-Team | Editar y publicar el video About-the-Team. | 61 | Vite Celis, Rodrigo Matias | Done |
+| — | Integración con OpenStreetMap | T09 | Web App y Web Services con OSM | Conectar la Web App y los Web Services con la API de OpenStreetMap. | 64 | Peñaranda Caldas, Gabriel Augusto | Done |
+| — | Product Backlog | T10 | Product Backlog completado | Completar el Product Backlog de la sección 3.3. | 64 | Peñaranda Caldas, Gabriel Augusto | Done |
+| — | Video About-the-Team | T11 | About-the-Team con experiencias del equipo | Mejorar el video con imágenes de las reuniones del equipo, experiencia personal en el curso y el equipo, y observaciones sobre comunicación efectiva. | — | Todos los integrantes | Done |
+| — | Video de exposición | T12 | Video de exposición final | Grabar el último video de exposición de la entrega. | — | Todos los integrantes | Done |
 
 
 #### 5.2.4.4. Development Evidence for Sprint Review
