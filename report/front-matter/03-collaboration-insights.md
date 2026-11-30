@@ -95,7 +95,7 @@ Las contribuciones de cada integrante durante el Trabajo Parcial fueron las sigu
 
 
 ### Avance 2 - AV2
-#### Versiones 3.0 a 3.3 (10/11/2026 – 13/11/2026)
+#### Versiones 3.0 a 3.3 (07/10/2026 – 13/11/2026)
 
 Durante la elaboración del avance AV2 correspondiente al Sprint 3, el equipo StackRoot consolidó la documentación técnica y de validación del proyecto en paralelo al despliegue de la nueva versión del Landing Page (`v1.2.0`), la segunda versión de la Frontend Web Application (`v2.0.0`) y la primera versión de los RESTful Web Services (`Trazza.Platform` `v1.0.0`). Las actividades en el repositorio `Trazza-report` se distribuyeron de forma coordinada entre los cinco integrantes:
 
@@ -115,6 +115,16 @@ Durante la elaboración del avance AV2 correspondiente al Sprint 3, el equipo St
 **Network Graph:**
 
 ![GitHub Network Graph Trazza-report - AV2](../../assets/images/av2-report-network-graph.png)
+
+#### Analíticas de colaboración en Trazza-webapp (Contributors y Network Graph)
+
+**Contributors:**
+
+![GitHub Contributors Trazza-webapp - AV2](../../assets/images/av2-webapp-contributors.png)
+
+**Network Graph:**
+
+![GitHub Network Graph Trazza-webapp - AV2](../../assets/images/av2-webapp-network-graph.png)
 
 ### Trabajo Final - TB2
 #### Versión 4.0 (27/11/2026)
