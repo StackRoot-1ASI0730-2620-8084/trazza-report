@@ -19,3 +19,4 @@
 | 3.1 | 13/11/2026 | Ingrid Medina | Incorporación del diseño de entrevistas de validación y de la evaluación heurística de usabilidad, diseño inclusivo y arquitectura de información en la sección 5.3. |
 | 3.2 | 13/11/2026 | Rodrigo Vite | Documentación del registro de entrevistas de validación (sección 5.3.2), sección 5.4 (Video About-the-Product) y actualización de Video About-the-Team. |
 | 3.3 | 13/11/2026 | Gabriel Peñaranda | Elaboración completa del Sprint 3 (sección 5.2.3), documentación OpenAPI/Scalar de los RESTful Web Services (`Trazza.Platform` v1.0.0), evidencias de despliegue en AWS (Amplify, EC2, RDS y CloudFront), actualización del Student Outcome (AV2), Project Report Collaboration Insights, Conclusiones, Bibliografía y Anexos. |
+| 3.4 | 30/11/2026 | Gabriel Peñaranda | Actualización de la sección Video About-the-Team con la versión oficial del video, su pauta de secuencias con timing hh:mm:ss y el cuadro representativo. |
