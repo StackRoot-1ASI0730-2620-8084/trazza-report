@@ -112,7 +112,7 @@ El equipo aplica el modelo de ramificación GitFlow propuesto por Vincent Driess
 | Tipo | Se crea desde | Se integra en | Convención de nombre | Ejemplos |
 | :--- | :--- | :--- | :--- | :--- |
 | Feature | `develop` | `develop` | `feature/<user-story-id>-<short-description>` en kebab-case e inglés. Para tareas sin User Story se usa el nombre del aspecto. | `feature/us03-sign-in`, `feature/us08-publish-return-route`, `feature/i18n-language-switch` |
-| Release | `develop` | `main` y `develop` | `release/v<MAJOR>.<MINOR>.<PATCH>` | `release/v1.1.0`, `release/v0.1.0` |
+| Release | `develop` | `main` y `develop` | `release/v<MAJOR>.<MINOR>.<PATCH>` | `release/v2.0.0` |
 | Hotfix | `main` | `main` y `develop` | `hotfix/v<MAJOR>.<MINOR>.<PATCH>-<short-description>` | `hotfix/v1.1.1-mobile-menu-overflow` |
 
 En el repositorio del informe se aplica la misma estrategia: cada sección del informe se trabaja en una rama `feature/<número-de-sección>-<nombre>` (por ejemplo `feature/44-web-applications-ux-ui-design` o `feature/51-software-configuration-management`) y se integra a `develop` mediante Pull Request.
@@ -125,16 +125,16 @@ Los releases de cada producto se nombran con Semantic Versioning 2.0.0 (`MAJOR.M
 * **MINOR**: nuevas funcionalidades compatibles con la versión anterior.
 * **PATCH**: corrección de errores que no altera la funcionalidad.
 
-Mientras la Web Application y la RESTful API estén en desarrollo inicial se usa la serie `0.y.z`; la versión `1.0.0` se reserva para el primer release completo con los Web Services integrados.
+Cada release se marca con un tag `vX.Y.Z` sobre `main` y se publica como GitHub Release. La siguiente tabla resume los tags existentes en cada repositorio. Las versiones previas del Landing Page (Sprints 1 y 2) y la primera versión de la Web Application sobre el Fake API (Sprint 2) se publicaron desde `main` sin tag.
 
-| Producto | Versión | Entrega | Alcance |
+| Producto | Tag | Fecha | Alcance |
 | :--- | :--- | :--- | :--- |
-| Landing Page | `v1.0.0` | AV1 – Sprint 1 | Primera versión del Landing Page desplegada en AWS Amplify. |
-| Landing Page | `v1.1.0` | TB1 – Sprint 2 | Inglés como idioma por defecto, selector EN / ES funcional, rediseño según el mock-up actualizado y fotografías reales en las secciones para transportistas y comerciantes. |
-| Landing Page | `v1.2.0` | AV2 – Sprint 3 | Actualización de precios de planes y vinculación de todos los CTAs y botones de inicio de sesión / registro por rol hacia la URL en producción de la Frontend Web Application. |
-| Frontend Web Application | `v1.0.0` | TB1 – Sprint 2 | Primera versión desplegada: Sign up / Sign in, dashboards por rol, rutas de retorno, solicitudes de flete, vehículos e historial de envíos sobre el Fake API. |
-| Frontend Web Application | `v2.0.0` | AV2 – Sprint 3 | Segunda versión integrada con los RESTful Web Services reales (`Trazza.Platform`): autenticación JWT con refresh token, verificación KYC (RENIEC), mapas interactivos con Leaflet, sugerencias espaciales por corredor, chat de negociación, GPS en vivo, alertas de desvío, incidencias, planes y suscripciones, liquidaciones de flete, compensaciones por lucro cesante, calificaciones y puntos de fidelidad. |
-| RESTful Web Services (`Trazza.Platform`) | `v1.0.0` | AV2 – Sprint 3 | Primera versión completa de los Web Services en ASP.NET Core (.NET 10, C# 14) y Entity Framework Core sobre MySQL 8 (AWS RDS), con los cinco Bounded Contexts y Shared Kernel, CQRS con Cortex.Mediator, respuestas RFC 9457 `ProblemDetails`, i18n (`en` / `es`) y documentación OpenAPI interactiva en Scalar (`/scalar/v1`). |
+| Landing Page (`trazza-website`) | `v1.0.0` | 27/11/2026 | Versión consolidada del Landing Page: selector EN / ES, precios de los planes, testimonios y enlaces de registro e inicio de sesión por rol hacia la Web Application en producción. |
+| Frontend Web Application (`trazza-webapp`) | `v2.0.0` | 27/11/2026 | Versión integrada con los RESTful Web Services (`Trazza.Platform`): autenticación JWT con refresh token, verificación de identidad (RENIEC simulado), mapas con Leaflet, búsqueda de direcciones con Nominatim, rutas por calles con OSRM, compatibilidad por corredor, chat de negociación, GPS en vivo (teléfono o IoT simulado), alertas de desvío, incidencias, planes y suscripciones, liquidaciones de flete, compensaciones, calificaciones y puntos de fidelidad. |
+| RESTful Web Services (`trazza-platform`) | `v1.0.0` | 13/11/2026 | Primera versión de los Web Services en ASP.NET Core (.NET 10, C# 14) y Entity Framework Core sobre MySQL 8 (AWS RDS), con los cinco Bounded Contexts y Shared Kernel, CQRS con Cortex.Mediator, respuestas RFC 9457 `ProblemDetails`, i18n y documentación OpenAPI en Scalar (`/scalar/v1`). |
+| RESTful Web Services (`trazza-platform`) | `v2.0.0` | 27/11/2026 | Versión en producción: dispositivos IoT simulados sembrados al iniciar, fuente GPS por teléfono o IoT y endpoints que consume la Web Application `v2.0.0`. |
+
+Los cambios integrados en `develop` después de estos tags (Swagger UI, culturas `en-US` / `es-419`, pruebas xUnit, preset Material y pie de página legal) se publicarán en el siguiente release.
 
 #### Conventional Commits
 
@@ -232,56 +232,40 @@ La solución Trazza se compone de tres productos digitales desplegados de forma 
 
 | Producto | Repositorio / rama | Tecnología | Servicio de despliegue | URL pública |
 | :--- | :--- | :--- | :--- | :--- |
-| Landing Page (`v1.2.0`) | `trazza-website` / `main` | HTML5, CSS3, JavaScript | AWS Amplify Hosting | [https://main.d2c543oob0ogxp.amplifyapp.com](https://main.d2c543oob0ogxp.amplifyapp.com) |
+| Landing Page (`v1.0.0`) | `trazza-website` / `main` | HTML5, CSS3, JavaScript | AWS Amplify Hosting | [https://main.d2c543oob0ogxp.amplifyapp.com](https://main.d2c543oob0ogxp.amplifyapp.com) |
 | Frontend Web Application (`v2.0.0`) | `trazza-webapp` / `main` | Vue 3, Vite, PrimeVue, Leaflet, Vue Router, Vue I18n | AWS Amplify Hosting | [https://main.d32sst26l9v5eu.amplifyapp.com](https://main.d32sst26l9v5eu.amplifyapp.com) |
-| RESTful Web Services (`v1.0.0`) | `trazza-platform` / `main` | ASP.NET Core (.NET 10), C# 14, EF Core, Cortex.Mediator | AWS EC2 (Docker) + Amazon CloudFront | [https://d3mwl1okiudzcg.cloudfront.net/api/v1](https://d3mwl1okiudzcg.cloudfront.net/api/v1) |
+| RESTful Web Services (`v2.0.0`) | `trazza-platform` / `main` | ASP.NET Core (.NET 10), C# 14, EF Core, Cortex.Mediator | AWS EC2 (servicio systemd) + Amazon CloudFront | [https://d3mwl1okiudzcg.cloudfront.net/api/v1](https://d3mwl1okiudzcg.cloudfront.net/api/v1) |
 | Documentación OpenAPI / Scalar | `trazza-platform` / `main` | Microsoft.AspNetCore.OpenApi + Scalar.AspNetCore | AWS EC2 + Amazon CloudFront | [https://d3mwl1okiudzcg.cloudfront.net/scalar/v1](https://d3mwl1okiudzcg.cloudfront.net/scalar/v1) |
 | Base de datos relacional | — | MySQL 8 (`trazza_database`) | Amazon RDS for MySQL | Instancia privada vinculada a AWS EC2 |
 
+Las dos aplicaciones de AWS Amplify Hosting no están conectadas a GitHub, por lo que no hay despliegue automático: cada versión etiquetada en `main` se publica manualmente con AWS CLI. Ningún secreto se guarda en los repositorios.
+
 #### Landing Page (AWS Amplify Hosting)
 
-1. Ingresar a la consola de AWS Amplify y seleccionar **Create new app → GitHub**.
-2. Autorizar a AWS Amplify en la organización `StackRoot-1ASI0730-2620-8084` y seleccionar el repositorio `trazza-website` y la rama `main`.
-3. Al ser un sitio estático, no se configura comando de build y el directorio de salida es la raíz del repositorio (`/`).
-4. Guardar y desplegar. Amplify publica el sitio en `https://main.d2c543oob0ogxp.amplifyapp.com` con HTTPS.
-5. Cada merge en `main` dispara automáticamente un nuevo despliegue continuo.
+1. Crear en AWS Amplify la aplicación `trazza-landingpage-webapp` con despliegue manual (sin repositorio conectado) y la rama `main`.
+2. Desde el tag a publicar, generar el paquete del sitio estático con `git archive --format=zip -o site.zip HEAD`. No requiere comando de build.
+3. Ejecutar `aws amplify create-deployment --app-id d2c543oob0ogxp --branch-name main`, subir `site.zip` a la URL firmada que devuelve el comando y ejecutar `aws amplify start-deployment` con el `jobId` recibido.
+4. Amplify publica el sitio en `https://main.d2c543oob0ogxp.amplifyapp.com` con HTTPS.
 
 #### Frontend Web Application (AWS Amplify Hosting)
 
-1. En AWS Amplify, crear una nueva aplicación conectada al repositorio `trazza-webapp`, rama `main`.
-2. Configurar el archivo de construcción `amplify.yml`:
-
-```yaml
-version: 1
-frontend:
-  phases:
-    preBuild:
-      commands:
-        - npm ci
-    build:
-      commands:
-        - npm run build
-  artifacts:
-    baseDirectory: dist
-    files:
-      - '**/*'
-  cache:
-    paths:
-      - node_modules/**/*
-```
-
-3. Configurar en `.env.production` y en las variables de entorno de AWS Amplify la URL pública de los RESTful Web Services (`VITE_TRAZZA_PLATFORM_API_URL="https://d3mwl1okiudzcg.cloudfront.net/api/v1"`) junto con las rutas de cada bounded context (`/authentication`, `/users`, `/vehicles`, `/drivers`, `/saved-addresses`, `/return-routes`, `/shipment-requests`, `/match-proposals`, `/trips`, `/iot-devices`, `/plans`, `/subscriptions`, `/freight-settlements`, `/cancellation-compensations`, `/ratings`, `/loyalty`).
+1. Crear en AWS Amplify la aplicación `trazza-frontend-webapp` con despliegue manual y la rama `main`.
+2. Configurar en `.env.production` la URL pública de los RESTful Web Services (`VITE_TRAZZA_PLATFORM_API_URL="https://d3mwl1okiudzcg.cloudfront.net/api/v1"`), las rutas de cada bounded context y la URL del Landing Page para el pie de página legal (`VITE_LANDING_PAGE_URL`).
+3. Construir la aplicación con `npm ci` y `npx vite build --mode production`, y comprimir el contenido de `dist/` en un archivo `.zip`.
 4. Agregar la regla *Rewrites and redirects* para que Vue Router resuelva cualquier ruta de cliente al recargar:
 
 | Source address | Target address | Type |
 | :--- | :--- | :--- |
 | `</^[^.]+$\|\.(?!(css\|gif\|ico\|jpg\|js\|png\|txt\|svg\|woff\|woff2\|ttf\|map\|json\|webp)$)([^.]+$)/>` | `/index.html` | `200 (Rewrite)` |
 
-5. Guardar y desplegar en `https://main.d32sst26l9v5eu.amplifyapp.com`. Cada merge en `main` genera automáticamente un nuevo build y despliegue.
+5. Publicar el `.zip` con `aws amplify create-deployment` y `aws amplify start-deployment` (app `d32sst26l9v5eu`). La aplicación queda disponible en `https://main.d32sst26l9v5eu.amplifyapp.com`.
 
 #### RESTful Web Services y Base de Datos (AWS EC2 + Amazon RDS + Amazon CloudFront)
 
-1. Aprovisionar una instancia de **Amazon RDS for MySQL 8** con el esquema `trazza_database` (enfoque *database-first*) y configurar su Security Group para permitir tráfico en el puerto `3306` desde la instancia EC2 de la API.
-2. Construir la imagen Docker multi-stage de `Trazza.Platform` definida en el `Dockerfile` del repositorio `trazza-platform` (`mcr.microsoft.com/dotnet/sdk:10.0` para `dotnet publish -c Release` y `mcr.microsoft.com/dotnet/aspnet:10.0` como imagen de ejecución en el puerto `8080`).
-3. Ejecutar el contenedor en la instancia **AWS EC2** inyectando mediante variables de entorno (`DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_SCHEMA`, `TokenSettings__Secret`, `PersonalData__EncryptionKey`, `PersonalData__HashKey`, `Cors__AllowedOrigins__0`) las credenciales de producción, sin almacenar ningún secreto en el repositorio.
-4. Configurar una distribución de **Amazon CloudFront** (`https://d3mwl1okiudzcg.cloudfront.net`) frente a la instancia EC2 para proveer terminación TLS/HTTPS, permitir el consumo seguro desde la Web Application en AWS Amplify y exponer públicamente los endpoints REST (`/api/v1/*`), la especificación OpenAPI (`/openapi/v1.json`) y el portal interactivo Scalar (`/scalar/v1`).
+1. Aprovisionar una instancia de **Amazon RDS for MySQL 8** con el esquema `trazza_database` y configurar su Security Group para permitir tráfico en el puerto `3306` solo desde la instancia EC2 de la API.
+2. Publicar la API como binario autocontenido para Linux: `dotnet publish Trazza.Platform -c Release -r linux-x64 --self-contained`.
+3. Copiar el paquete a la instancia **AWS EC2** (Amazon Linux 2023) en `/opt/trazza-api`, conservando la versión anterior en `/opt/trazza-api.prev` para poder volver atrás.
+4. Ejecutar la API como servicio **systemd** `trazza-api` con el usuario `trazza`, sobre Kestrel en el puerto `8080`. Las credenciales de producción (`DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_SCHEMA`, `TokenSettings__Secret`, `PersonalData__EncryptionKey`, `PersonalData__HashKey`, `Cors__AllowedOrigins__0`) se cargan desde el archivo de entorno `/etc/trazza/api.env` de la instancia, fuera del repositorio.
+5. Configurar una distribución de **Amazon CloudFront** (`https://d3mwl1okiudzcg.cloudfront.net`) frente a la instancia EC2 para proveer HTTPS y exponer los endpoints REST (`/api/v1/*`), la especificación OpenAPI (`/openapi/v1.json`) y la documentación interactiva en Scalar (`/scalar/v1`) y, desde el siguiente release, Swagger UI (`/swagger`).
+
+El repositorio `trazza-platform` también incluye un `Dockerfile` multi-stage para ejecutar la API en un contenedor de forma local, pero el despliegue en producción usa el servicio systemd descrito.
