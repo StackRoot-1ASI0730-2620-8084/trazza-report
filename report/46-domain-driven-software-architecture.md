@@ -12,7 +12,7 @@
 
 A continuación se detallan las entidades principales de Trazza, organizadas por Bounded Context, distinguiendo cuáles actúan como Raíz de Agregado (Aggregate Root) y cuáles son entidades hijas o Value Objects asociados:
 
-### 1. Contexto: IAM & Perfiles (Identity & Profile Management)
+### 1. Contexto: IAM & Profiles (Identity & Profile Management)
 - **User / Usuario (Aggregate Root):** Gestiona las credenciales de acceso (`email`, `passwordHash`, `phone`), el estado de la cuenta, los roles habilitados (`CARRIER`, `MERCHANT`, `ADMIN`) y la rotación de sesiones mediante `RefreshToken`.
 - **PersonIdentity & IdentityVerification (Entidades):** Almacenan la identidad personal cifrada con AES-GCM (DNI/CE) y los registros de verificación de identidad ante el proveedor simulado RENIEC.
 - **CarrierProfile / PerfilTransportista (Aggregate Root):** Representa el perfil operativo del transportista independiente o empresa de transporte y resguarda las invariantes de su flota.
@@ -40,7 +40,9 @@ A continuación se detallan las entidades principales de Trazza, organizadas por
 
 ## 4.6.2. Software Architecture Context Diagram
 
-A continuación se presenta el **Context Diagram** (Nivel 1), el cual ilustra de manera global la interacción de Trazza Platform con sus actores y sistemas externos.
+A continuación se presenta el **Context Diagram** (Nivel 1), el cual ilustra de manera global la interacción de Trazza Platform con sus actores y sistemas externos. Los diagramas C4 de esta sección se elaboraron con Structurizr a partir del archivo `assets/diagram-as-code/diagrams-v2/trazza_workspace.dsl` (Structurizr DSL).
+
+Los actores son el transportista (*Ground Freight Carrier*) y el emprendedor (*Small / Medium Entrepreneur*). Los sistemas externos son los servicios abiertos de OpenStreetMap que la plataforma usa desde el navegador: el servicio de teselas para los mapas, Nominatim para la búsqueda de direcciones y OSRM para el trazado de rutas por calles. La verificación de identidad con RENIEC, el cobro de las suscripciones y los dispositivos IoT están simulados dentro de la propia plataforma, por lo que no aparecen como sistemas externos. Trazza no procesa el pago del flete: el emprendedor lo registra y el transportista lo confirma.
 
 ![C4 Context Diagram](../assets/images/chapter4/domain-drive-architecture/SystemContext.png)
 
@@ -50,7 +52,12 @@ A continuación se presenta el **Context Diagram** (Nivel 1), el cual ilustra de
 
 ## 4.6.3. Software Architecture Container Diagrams
 
-Haciendo un acercamiento, el **Container diagram** (Nivel 2) detalla las aplicaciones principales que conforman el sistema y cómo se comunican entre sí.
+Haciendo un acercamiento, el **Container diagram** (Nivel 2) detalla las aplicaciones principales que conforman el sistema y cómo se comunican entre sí:
+
+- **Landing Page:** sitio estático en HTML5, CSS3 y JavaScript, publicado en AWS Amplify Hosting.
+- **Web Application:** SPA en Vue 3, JavaScript, Vite, PrimeVue (preset Material) y Leaflet, publicada en AWS Amplify Hosting. Consume la API con JSON sobre HTTPS y JWT, y llama desde el navegador a las teselas de OpenStreetMap, a Nominatim y a OSRM.
+- **API Application:** RESTful Web Services en C# 14 con ASP.NET Core (.NET 10) y Entity Framework Core, publicados en Amazon EC2 detrás de Amazon CloudFront y documentados con OpenAPI (Swagger UI y Scalar).
+- **Database:** MySQL 8 en Amazon RDS.
 
 ![C4 Container Diagram](../assets/images/chapter4/domain-drive-architecture/Containers.png)
 
@@ -58,7 +65,7 @@ Haciendo un acercamiento, el **Container diagram** (Nivel 2) detalla las aplicac
 ![C4 Container Diagram - Key](../assets/images/chapter4/domain-drive-architecture/Containers-key.png)
 ## 4.6.4. Software Architecture Components Diagrams
 
-A continuación se detalla la arquitectura interna de los dos contenedores principales de la plataforma Trazza, ilustrando cómo las responsabilidades se distribuyen a nivel de código fuente.
+A continuación se detalla la arquitectura interna de los dos contenedores principales de la plataforma Trazza, ilustrando cómo las responsabilidades se distribuyen a nivel de código fuente. En ambos contenedores hay un componente por bounded context (IAM & Profiles, Matchmaking & Routing, Service Execution & Monitoring, Payment & Billing y Loyalty & Reputation) y un Shared Kernel. En la API, los bounded contexts se comunican entre sí mediante fachadas de capa anticorrupción (ACL).
 
 ### 4.6.4.1. Frontend Web Application Components
 
@@ -66,7 +73,7 @@ A continuación se detalla la arquitectura interna de los dos contenedores princ
 
 **Diagram key**
 ![C4 Component Diagram Frontend](../assets/images/chapter4/domain-drive-architecture/Components-WebApp-key.png)
-### 4.6.4.2. API Application Components (Matchmaking Core)
+### 4.6.4.2. API Application Components
 
 ![C4 Component Diagram API](../assets/images/chapter4/domain-drive-architecture/Components-API.png)
 
