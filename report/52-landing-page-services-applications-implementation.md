@@ -295,7 +295,7 @@ En el Sprint Planning 3 el equipo definió el objetivo del Sprint y seleccionó 
 
 Los aspectos del Sprint 3 corresponden a los bounded contexts de los Web Services y de su integración en la Web Application, más el Shared Kernel y el despliegue. Los líderes se asignaron según la participación registrada en los repositorios `trazza-platform` y `trazza-webapp`.
 
-| Team Member (Last Name, First Name) | GitHub Username | IAM & Fleet (L/C) | Matchmaking & Routing (L/C) | Service Execution & Monitoring (L/C) | Payment & Billing (L/C) | Loyalty & Reputation (L/C) | Shared Kernel & Deployment (L/C) |
+| Team Member (Last Name, First Name) | GitHub Username | IAM & Profiles (L/C) | Matchmaking & Routing (L/C) | Service Execution & Monitoring (L/C) | Payment & Billing (L/C) | Loyalty & Reputation (L/C) | Shared Kernel & Deployment (L/C) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | L | C | C | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | C | C | L | C | C |
@@ -314,7 +314,7 @@ El objetivo del Sprint 3 fue implementar y desplegar los Web Services e integrar
 | **User Story** | | **Work-Item / Task** | | | | | |
 | **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
 | — | Constraint: Shared Kernel | T01 | Shared Kernel de la API | Implementar `AggregateRoot`, `Result<T>`, `Money`, `LimaCalendar`, unit of work, repositorio base, interceptores, convenciones snake_case y kebab-case y `ProblemDetails` localizados. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
-| US06, US07 | Autenticación y registro vía API | T02 | IAM & Fleet en la API | Implementar registro, inicio de sesión con JWT y refresh token, y la gestión de vehículos, conductores y direcciones guardadas. | [Pendiente] | Checalla Apaza, Emanuel Renato | Done |
+| US06, US07 | Autenticación y registro vía API | T02 | IAM & Profiles en la API | Implementar registro, inicio de sesión con JWT y refresh token, y la gestión de vehículos, conductores y direcciones guardadas. | [Pendiente] | Checalla Apaza, Emanuel Renato | Done |
 | US26 | Validación de Identidad (KYC) | T03 | Verificación de identidad simulada | Guardar la identidad cifrada (AES-GCM) y verificarla contra un proveedor RENIEC simulado. | [Pendiente] | Checalla Apaza, Emanuel Renato | Done |
 | US14 | Consulta de Rutas Disponibles vía API | T04 | Matchmaking & Routing en la API | Implementar rutas de retorno, solicitudes de envío, búsqueda, sugerencias por corredor y propuestas de match. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
 | US29 | Mensajería Integrada (Chat) | T05 | Mensajes dentro de la propuesta | Exponer el envío, la lectura y el listado de mensajes de cada propuesta de match. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
@@ -520,7 +520,7 @@ En el Sprint 3 el equipo trabajó en `trazza-platform` y `trazza-webapp` con Git
 
 | Team Member | GitHub Username | Repository | Commits | Pull Requests | Main Contribution |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| Checalla Apaza, Emanuel Renato | Emanuelca135 | trazza-platform | 10 | 1 | Bounded context IAM & Fleet de la API: agregados, servicios, persistencia y controladores. |
+| Checalla Apaza, Emanuel Renato | Emanuelca135 | trazza-platform | 10 | 1 | Bounded context IAM & Profiles de la API: agregados, servicios, persistencia y controladores. |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | trazza-platform, trazza-webapp | 42 | 0 | Bounded context Payment & Billing en la API y en la Web App: planes, suscripciones, liquidaciones y compensaciones. |
 | Medina Merma, Ingrid Melani | grini913 | trazza-platform, trazza-report | 4 | 0 | Bounded context Service Execution & Monitoring de la API y diseño de entrevistas de la sección 5.3. |
 | Peñaranda Caldas, Gabriel Augusto | gapc2024 | trazza-platform, trazza-webapp, trazza-website | 86 | 18 | Shared Kernel, Matchmaking & Routing, simulador GPS, integración de la Web App con la API, release v1.0.0 y despliegue. |
@@ -560,7 +560,7 @@ En esta sección se registra el avance en producto y en trabajo colaborativo del
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
 
-| Team Member (Last Name, First Name) | GitHub Username | IAM & Fleet (L/C) | Matchmaking & Routing (L/C) | Service Execution & Monitoring (L/C) | Payment & Billing (L/C) | Loyalty & Reputation (L/C) | Shared Kernel & Deployment (L/C) |
+| Team Member (Last Name, First Name) | GitHub Username | IAM & Profiles (L/C) | Matchmaking & Routing (L/C) | Service Execution & Monitoring (L/C) | Payment & Billing (L/C) | Loyalty & Reputation (L/C) | Shared Kernel & Deployment (L/C) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | L | C | C | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | C | C | L | C | C |
