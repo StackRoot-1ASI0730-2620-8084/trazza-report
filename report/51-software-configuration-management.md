@@ -69,6 +69,11 @@ A continuación se presentan los productos de software que utiliza el equipo, ag
 | Chrome DevTools | Pruebas de responsive design (Desktop 1280 px / Mobile 390 px), revisión de atributos ARIA y depuración de llamadas HTTP. | Desktop | [https://developer.chrome.com/docs/devtools](https://developer.chrome.com/docs/devtools) |
 | Lighthouse | Auditoría de accesibilidad, rendimiento y SEO del Landing Page y la Web Application. | Desktop | [https://developer.chrome.com/docs/lighthouse](https://developer.chrome.com/docs/lighthouse) |
 
+El proyecto `Trazza.Platform.Tests` agrupa 25 pruebas automatizadas que se ejecutan con `dotnet test`:
+
+* **Pruebas unitarias del dominio**: ciclo de vida de `MatchProposal` (aceptar, rechazar, cancelar) y validación de los value objects (`Dni`, `Ruc`, `EmailAddress`, `LicensePlate`, `Money`, `GeoLocation`, incluida la distancia Haversine).
+* **Pruebas de aceptación de la API**: levantan la aplicación con `WebApplicationFactory` y una base de datos en memoria, y comprueban la publicación de `/openapi/v1.json`, la disponibilidad de Swagger UI y Scalar, la respuesta `401` de un endpoint protegido sin token y los mensajes de error localizados en `en-US` y `es-419`.
+
 #### Software Deployment
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
