@@ -111,19 +111,23 @@ Contiene Plan, Subscription con sus vehículos, SubscriptionPayment, FreightSett
 [Ver diagrama ampliado](https://raw.githubusercontent.com/StackRoot-1ASI0730-2620-8084/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-payment-billing.svg)
 
 ### 4.7.2. Class Dictionary
-A continuación se presenta el diccionario de clases en formato markdown, organizado por bounded context. Para cada clase se indican su capa y estereotipo, sus atributos con sus tipos y sus métodos con una breve descripción. Los constructores no se listan.
+A continuación se presenta el diccionario de clases en formato markdown, organizado por bounded context. Para cada clase se indican su capa y estereotipo, sus atributos con sus tipos y sus métodos con una breve descripción. Los constructores no se listan. Las clases son las de los diagramas de la Web Application de la sección 4.7.1 y coinciden con el código de `trazza-webapp`; los valores de las enumeraciones son los que devuelve la RESTful API.
  
 #### IAM & Profiles Bounded Context
  
 ##### UserRole
  
-*Capa: Domain · Estereotipo: enum*
+*Capa: Domain · Estereotipo: value object*
  
-| Valores | Descripción |
+| Atributos | Tipos |
 |---|---|
-| CARRIER | Transportista de carga terrestre. |
-| MERCHANT | Pequeño o mediano emprendedor. |
-| ADMIN | Administrador del sistema. |
+| CARRIER | string |
+| MERCHANT | string |
+| VALUES | string[] |
+| _value | string |
+| value | string |
+| isCarrier | boolean |
+| isMerchant | boolean |
  
 ##### User
  
@@ -131,35 +135,24 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
+| id | string |
 | email | string |
-| role | UserRole |
- 
-##### CarrierProfile
- 
-*Capa: Domain · Estereotipo: entity*
- 
-| Atributos | Tipos |
-|---|---|
-| id | Number\|null |
-| userId | Number |
+| roles | string[] |
 | fullName | string |
-| dni | string |
-| phone | string |
-| identityValidated | boolean |
+| dniMasked | string |
+| phone | string\|null |
+| kycStatus | string\|null |
+| carrierProfileId | string\|null |
+| merchantProfile | object\|null |
+| createdAt | string\|null |
+| isCarrier | boolean |
+| isMerchant | boolean |
+| hasBothRoles | boolean |
+| isIdentityValidated | boolean |
  
-##### MerchantProfile
- 
-*Capa: Domain · Estereotipo: entity*
- 
-| Atributos | Tipos |
+| Métodos | Descripción |
 |---|---|
-| id | Number\|null |
-| userId | Number |
-| businessName | string |
-| ruc | string |
-| businessType | string |
-| address | string |
+| `hasRole(role): boolean` | Indica si la cuenta tiene el rol indicado. |
  
 ##### Vehicle
  
@@ -167,12 +160,102 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| carrierProfileId | Number |
+| id | string\|null |
 | plate | string |
 | model | string |
-| capacityKg | Number |
-| dimensions | string |
+| maxLoadKg | Number |
+| cargoLengthM | Number |
+| cargoWidthM | Number |
+| cargoHeightM | Number |
+| cargoVolumeM3 | Number |
+| photoS3Key | string\|null |
+| isActive | boolean |
+| label | string |
+ 
+##### Driver
+ 
+*Capa: Domain · Estereotipo: entity*
+ 
+| Atributos | Tipos |
+|---|---|
+| id | string\|null |
+| fullName | string |
+| sex | string\|null |
+| experienceStars | Number |
+| isActive | boolean |
+ 
+##### SavedAddress
+ 
+*Capa: Domain · Estereotipo: entity*
+ 
+| Atributos | Tipos |
+|---|---|
+| id | string\|null |
+| label | string |
+| address | string |
+| district | string\|null |
+| latitude | Number\|null |
+| longitude | Number\|null |
+ 
+##### Email
+ 
+*Capa: Domain · Estereotipo: value object*
+ 
+| Atributos | Tipos |
+|---|---|
+| PATTERN | RegExp |
+| _value | string |
+| value | string |
+ 
+| Métodos | Descripción |
+|---|---|
+| `equals(other): boolean` | Compara dos correos ya normalizados. |
+ 
+##### Phone
+ 
+*Capa: Domain · Estereotipo: value object*
+ 
+| Atributos | Tipos |
+|---|---|
+| PATTERN | RegExp |
+| _value | string |
+| value | string |
+| formatted | string |
+ 
+##### Dni
+ 
+*Capa: Domain · Estereotipo: value object*
+ 
+| Atributos | Tipos |
+|---|---|
+| PATTERN | RegExp |
+| _value | string |
+| value | string |
+ 
+##### Ruc
+ 
+*Capa: Domain · Estereotipo: value object*
+ 
+| Atributos | Tipos |
+|---|---|
+| PATTERN | RegExp |
+| _value | string |
+| value | string |
+| isCompany | boolean |
+ 
+##### LicensePlate
+ 
+*Capa: Domain · Estereotipo: value object*
+ 
+| Atributos | Tipos |
+|---|---|
+| PATTERN | RegExp |
+| _value | string |
+| value | string |
+ 
+| Métodos | Descripción |
+|---|---|
+| `equals(other): boolean` | Compara dos placas ya normalizadas. |
  
 ##### SignInCommand
  
@@ -180,6 +263,8 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
+| _email | Email |
+| _password | string |
 | email | string |
 | password | string |
  
@@ -189,78 +274,39 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| email | string |
-| password | string |
-| role | UserRole |
- 
-##### SignInResource
- 
-*Capa: Infrastructure · Estereotipo: resource*
- 
-| Atributos | Tipos |
-|---|---|
-| id | Number |
-| email | string |
+| MIN_PASSWORD_LENGTH | Number |
+| _role | UserRole |
+| _fullName | string |
+| _businessName | string |
+| _businessType | string |
+| _email | Email |
+| _phone | Phone |
+| _dni | Dni |
+| _ruc | Ruc\|null |
+| _password | string |
 | role | string |
-| token | string |
+| fullName | string |
+| businessName | string |
+| businessType | string |
+| email | string |
+| phone | string |
+| dni | string |
+| ruc | string\|null |
+| password | string |
+| isMerchant | boolean |
  
-##### SignUpResource
- 
-*Capa: Infrastructure · Estereotipo: resource*
- 
-| Atributos | Tipos |
-|---|---|
-| message | string |
- 
-##### UserAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): User` | Convierte un recurso recibido de la API en una entidad de dominio User. |
-| `toEntitiesFromResponse(response): User[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades User. |
- 
-##### CarrierProfileAssembler
+##### IamAssembler
  
 *Capa: Infrastructure · Estereotipo: assembler*
  
 | Métodos | Descripción |
 |---|---|
-| `toEntityFromResource(resource): CarrierProfile` | Convierte un recurso recibido de la API en una entidad de dominio CarrierProfile. |
- 
-##### MerchantProfileAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): MerchantProfile` | Convierte un recurso recibido de la API en una entidad de dominio MerchantProfile. |
- 
-##### VehicleAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): Vehicle` | Convierte un recurso recibido de la API en una entidad de dominio Vehicle. |
-| `toEntitiesFromResponse(response): Vehicle[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades Vehicle. |
- 
-##### SignInAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toResourceFromResponse(response): SignInResource` | Convierte la respuesta de la API en un recurso SignInResource. |
- 
-##### SignUpAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toResourceFromResponse(response): SignUpResource` | Convierte la respuesta de la API en un recurso SignUpResource. |
+| `toUser(resource): User` | Convierte la cuenta que devuelve la API (identidad y perfiles) en un `User`. |
+| `toVehicle(resource): Vehicle` | Convierte un recurso de vehículo en un `Vehicle`. |
+| `toVehicleResource(vehicle): object` | Convierte un `Vehicle` en el cuerpo que espera la API. |
+| `toDriver(resource): Driver` | Convierte un recurso de conductor en un `Driver`. |
+| `toDriverResource(driver): object` | Convierte un `Driver` en el cuerpo que espera la API. |
+| `toSavedAddress(resource): SavedAddress` | Convierte un recurso de dirección en una `SavedAddress`. |
  
 ##### IamApi
  
@@ -268,18 +314,41 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| baseUrl | string |
+| vehicles | BaseEndpoint |
+| drivers | BaseEndpoint |
+| savedAddresses | BaseEndpoint |
  
 | Métodos | Descripción |
 |---|---|
-| `signIn(signInRequest): Promise` | Envía las credenciales al endpoint de inicio de sesión y retorna la respuesta con el token JWT. |
-| `signUp(signUpRequest): Promise` | Envía los datos de registro al endpoint de creación de cuenta. |
-| `getCarrierProfile(userId): Promise` | Obtiene el perfil de transportista asociado a un usuario. |
-| `getMerchantProfile(userId): Promise` | Obtiene el perfil de emprendedor asociado a un usuario. |
-| `updateProfile(resource): Promise` | Actualiza los datos del perfil del usuario. |
-| `getVehicles(carrierProfileId): Promise` | Obtiene los vehículos registrados por un transportista. |
-| `createVehicle(resource): Promise` | Registra un nuevo vehículo en el perfil de un transportista. |
-| `validateIdentity(resource): Promise` | Envía el DNI y el documento del transportista al servicio de validación de identidad (KYC). |
+| `signIn(signInCommand): Promise` | Inicia sesión y obtiene el access token, el refresh token y la cuenta. |
+| `signUp(signUpCommand): Promise` | Registra una cuenta con el rol elegido y, si es emprendedor, su negocio. |
+| `signOut(refreshToken): Promise` | Revoca el refresh token de la sesión. |
+| `getMe(): Promise` | Obtiene la cuenta del usuario autenticado. |
+| `updateIdentity(resource): Promise` | Actualiza el nombre y el teléfono. |
+| `addRole(resource): Promise` | Agrega el rol de transportista o de emprendedor a la cuenta. |
+| `updateMerchantProfile(resource): Promise` | Actualiza los datos del negocio. |
+| `listIdentityVerifications(): Promise` | Obtiene las verificaciones de identidad enviadas. |
+| `submitIdentityVerification(resource): Promise` | Envía la verificación de identidad (RENIEC simulado). |
+ 
+##### sessionStorage
+ 
+*Capa: Infrastructure · Estereotipo: storage*
+ 
+| Atributos | Tipos |
+|---|---|
+| KEYS | object |
+| listeners | Set |
+| accessToken | string\|null |
+| refreshToken | string\|null |
+| user | object\|null |
+| activeRole | string\|null |
+ 
+| Métodos | Descripción |
+|---|---|
+| `save(session)` | Guarda los tokens y la cuenta al iniciar sesión. |
+| `saveUser(user)` | Actualiza la cuenta guardada. |
+| `clear()` | Borra la sesión local. |
+| `onChange(listener)` | Registra una función que se llama cuando cambia la sesión. |
  
 ##### authenticationGuard
  
@@ -287,7 +356,7 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Métodos | Descripción |
 |---|---|
-| `authenticationGuard(to, from): object\|boolean` | Protege las rutas privadas: permite la navegación solo si hay una sesión activa y redirige al inicio de sesión en caso contrario. |
+| `authenticationGuard(to): object\|boolean` | Protege las rutas: exige sesión y que el rol activo esté permitido en la ruta. |
  
 ##### iamInterceptor
  
@@ -295,7 +364,7 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Métodos | Descripción |
 |---|---|
-| `iamInterceptor(config): AxiosRequestConfig` | Adjunta el token JWT de la sesión actual a cada solicitud HTTP saliente. |
+| `iamInterceptor(config): AxiosRequestConfig` | Agrega el token JWT y el idioma (`Accept-Language`) a cada petición. |
  
 ##### IamStore
  
@@ -304,39 +373,115 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
 | Atributos | Tipos |
 |---|---|
 | currentUser | User\|null |
-| carrierProfile | CarrierProfile\|null |
-| merchantProfile | MerchantProfile\|null |
-| vehicles | Vehicle[] |
-| errors | any[] |
-| isSignedIn | boolean |
-| currentToken | computed |
+| activeRole | string\|null |
+| verifications | object[] |
+| errors | Error[] |
+| processing | boolean |
+| isSignedIn | computed |
+| roles | computed |
 | currentRole | computed |
+| currentUserId | computed |
+| isCarrier | computed |
+| isMerchant | computed |
  
 | Métodos | Descripción |
 |---|---|
-| `signIn(signInCommand, router)` | Autentica al usuario, guarda el token y el rol de la sesión y redirige a su pantalla principal. |
-| `signUp(signUpCommand, router)` | Registra una nueva cuenta con su rol y redirige al inicio de sesión. |
-| `signOut()` | Cierra la sesión, elimina el token y limpia los datos del usuario. |
-| `fetchProfile()` | Carga el perfil de transportista o de emprendedor según el rol del usuario. |
-| `updateProfile(profile)` | Actualiza el perfil del usuario y refresca el estado local. |
-| `fetchVehicles()` | Carga la lista de vehículos del transportista autenticado. |
-| `addVehicle(vehicle)` | Registra un nuevo vehículo y lo agrega a la lista local. |
-| `validateIdentity(document)` | Envía el documento de identidad para su validación y actualiza el estado de validación del perfil. |
+| `signIn(signInCommand): Promise` | Inicia sesión y carga la cuenta en el estado. |
+| `signUp(signUpCommand): Promise` | Registra la cuenta e inicia sesión. |
+| `signOut()` | Cierra la sesión en la API y en el navegador. |
+| `refreshAccount(): Promise` | Vuelve a cargar la cuenta desde la API. |
+| `switchRole(role)` | Cambia el rol activo cuando la cuenta tiene los dos roles. |
+| `updateIdentity(identity): Promise` | Actualiza el nombre y el teléfono. |
+| `addRole(role, merchant): Promise` | Agrega un rol y lo deja como rol activo. |
+| `updateMerchantProfile(business): Promise` | Actualiza los datos del negocio. |
+| `fetchVerifications()` | Carga las verificaciones de identidad. |
+| `submitVerification(documentFrontS3Key, documentBackS3Key): Promise` | Envía la verificación de identidad y recarga la cuenta. |
  
-##### AuthenticationSection
+##### FleetStore
+ 
+*Capa: Application · Estereotipo: store*
+ 
+| Atributos | Tipos |
+|---|---|
+| vehicles | Vehicle[] |
+| drivers | Driver[] |
+| savedAddresses | SavedAddress[] |
+| loaded | boolean |
+| activeVehicles | computed |
+| activeDrivers | computed |
+ 
+| Métodos | Descripción |
+|---|---|
+| `fetchFleet()` | Carga los vehículos y conductores del transportista. |
+| `fetchSavedAddresses()` | Carga las direcciones guardadas. |
+| `findVehicle(id): Vehicle\|null` | Busca un vehículo por su id. |
+| `saveVehicle(vehicle): Promise` | Crea o actualiza un vehículo. |
+| `deactivateVehicle(vehicle)` | Desactiva un vehículo. |
+| `saveDriver(driver)` | Crea o actualiza un conductor. |
+| `deactivateDriver(driver)` | Desactiva un conductor. |
+| `createSavedAddress(savedAddress)` | Guarda una dirección elegida en el mapa. |
+| `deleteSavedAddress(savedAddress)` | Elimina una dirección guardada. |
+ 
+##### SignIn
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
+| t | function |
 | router | Router |
-| store | IamStore |
-| isSignedIn | computed |
-| currentRole | computed |
+| iamStore | IamStore |
+| describeError | function |
+| form | object |
+| errorMessage | string |
  
 | Métodos | Descripción |
 |---|---|
-| `performSignOut()` | Cierra la sesión del usuario y redirige a la pantalla de inicio de sesión. |
+| `performSignIn()` | Valida el formulario con `SignInCommand`, inicia sesión y abre el dashboard. |
+ 
+##### SignUp
+ 
+*Capa: Presentation · Estereotipo: component*
+ 
+| Atributos | Tipos |
+|---|---|
+| t | function |
+| router | Router |
+| route | Route |
+| iamStore | IamStore |
+| describeError | function |
+| form | object |
+| roles | object[] |
+| errorMessage | string |
+| isMerchant | computed |
+ 
+| Métodos | Descripción |
+|---|---|
+| `performSignUp()` | Valida el formulario con `SignUpCommand`, registra la cuenta y abre el dashboard. |
+ 
+##### Profile
+ 
+*Capa: Presentation · Estereotipo: component*
+ 
+| Atributos | Tipos |
+|---|---|
+| t | function |
+| locale | Ref |
+| store | IamStore |
+| user | computed |
+| identity | object |
+| business | object |
+| newMerchant | object |
+ 
+| Métodos | Descripción |
+|---|---|
+| `fill()` | Copia los datos de la cuenta en los formularios. |
+| `attempt(action, successKey)` | Ejecuta una acción del perfil y muestra el mensaje de éxito o de error. |
+| `saveIdentity()` | Guarda el nombre y el teléfono. |
+| `saveBusiness()` | Guarda los datos del negocio. |
+| `addCarrierRole()` | Agrega el rol de transportista. |
+| `addMerchantRole()` | Agrega el rol de emprendedor con los datos del negocio. |
+| `verify()` | Envía la verificación de identidad. |
  
 ##### VehicleList
  
@@ -345,95 +490,63 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
 | Atributos | Tipos |
 |---|---|
 | t | function |
-| store | IamStore |
-| vehicles | Vehicle[] |
+| confirm | function |
+| store | FleetStore |
+| dialog | boolean |
+| editing | Vehicle |
  
 | Métodos | Descripción |
 |---|---|
-| `navigateToNew()` | Navega al formulario de registro de un nuevo vehículo. |
+| `open(vehicle)` | Abre el diálogo para crear o editar un vehículo. |
+| `save()` | Guarda el vehículo del diálogo. |
+| `deactivate(vehicle)` | Pide confirmación y desactiva el vehículo. |
  
-##### IdentityValidationForm
+##### DriverList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
-| store | IamStore |
-| document | File\|null |
+| store | FleetStore |
+| dialog | boolean |
+| editing | Driver |
+| sexOptions | object[] |
  
 | Métodos | Descripción |
 |---|---|
-| `submitDocument()` | Envía el documento de identidad seleccionado para su validación. |
+| `open(driver)` | Abre el diálogo para crear o editar un conductor. |
+| `save()` | Guarda el conductor del diálogo. |
+| `deactivate(driver)` | Desactiva el conductor. |
  
-##### SignInForm
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| router | Router |
-| store | IamStore |
-| form | object |
- 
-| Métodos | Descripción |
-|---|---|
-| `performSignIn()` | Valida el formulario y solicita el inicio de sesión al store. |
- 
-##### SignUpForm
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| router | Router |
-| store | IamStore |
-| form | object |
- 
-| Métodos | Descripción |
-|---|---|
-| `performSignUp()` | Valida el formulario y solicita el registro de la cuenta al store. |
- 
-##### ProfileView
+##### SavedAddressList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
-| store | IamStore |
-| profile | CarrierProfile\|MerchantProfile |
- 
-| Métodos | Descripción |
-|---|---|
-| `saveProfile()` | Guarda los cambios realizados en el perfil. |
- 
-##### VehicleForm
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| t | function |
-| store | IamStore |
+| store | FleetStore |
+| dialog | boolean |
 | form | object |
  
 | Métodos | Descripción |
 |---|---|
-| `saveVehicle()` | Valida los datos del vehículo y solicita su registro. |
-| `navigateBack()` | Regresa a la lista de vehículos. |
+| `open()` | Abre el diálogo para agregar una dirección. |
+| `save()` | Guarda la dirección elegida en el mapa. |
+| `remove(address)` | Elimina la dirección. |
  
 #### Matchmaking & Routing Bounded Context
  
-##### Location
+##### Place
  
 *Capa: Domain · Estereotipo: value object*
  
 | Atributos | Tipos |
 |---|---|
 | address | string |
-| latitude | Number |
-| longitude | Number |
+| latitude | Number\|null |
+| longitude | Number\|null |
  
 ##### ReturnRoute
  
@@ -441,14 +554,25 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| carrierProfileId | Number |
-| vehicleId | Number |
-| origin | Location |
-| destination | Location |
-| availableCapacityKg | Number |
-| departureDate | Date |
-| status | string |
+| MAX_SHIPMENTS | Number |
+| id | string |
+| origin | Place |
+| destination | Place |
+| departureAt | string |
+| maxShipments | Number |
+| status | ReturnRouteStatus |
+| vehicle | Vehicle |
+| driverId | string\|null |
+| driverName | string\|null |
+| acceptedShipments | Number |
+| availableWeightKg | Number |
+| availableVolumeM3 | Number |
+| pendingProposals | Number |
+| createdAt | string\|null |
+| label | string |
+| isOpen | boolean |
+| isClosed | boolean |
+| freeSlots | Number |
  
 ##### ShipmentRequest
  
@@ -456,13 +580,22 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| merchantProfileId | Number |
+| id | string |
 | description | string |
 | weightKg | Number |
-| origin | Location |
-| destination | Location |
-| status | string |
+| volumeM3 | Number |
+| pickup | Place |
+| delivery | Place |
+| pickupFrom | string |
+| pickupUntil | string |
+| status | ShipmentRequestStatus |
+| merchantName | string |
+| pendingProposals | Number |
+| cancellationReason | string\|null |
+| cancelledAt | string\|null |
+| createdAt | string\|null |
+| label | string |
+| isOpen | boolean |
  
 ##### MatchProposal
  
@@ -470,11 +603,20 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| shipmentRequestId | Number |
-| returnRouteId | Number |
-| proposedRate | Number |
-| status | string |
+| id | string |
+| offeredRate | Number |
+| currency | string |
+| status | MatchProposalStatus |
+| respondedAt | string\|null |
+| createdAt | string\|null |
+| route | ReturnRoute |
+| shipment | ShipmentRequest |
+| carrier | object\|null |
+| merchant | object\|null |
+| tripId | string\|null |
+| isPending | boolean |
+| isAccepted | boolean |
+| chatOpen | boolean |
  
 ##### Message
  
@@ -482,23 +624,62 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| matchProposalId | Number |
-| senderUserId | Number |
+| id | string |
+| senderId | Number |
+| senderName | string |
+| isMine | boolean |
 | content | string |
-| sentAt | Date |
+| sentAt | string |
+| readAt | string\|null |
  
-##### PublishReturnRouteCommand
+##### ReturnRouteStatus
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| PUBLISHED | Ruta de retorno publicada y disponible para recibir cargas. |
+| FULL | La ruta ya no tiene capacidad disponible. |
+| IN_PROGRESS | El viaje de la ruta está en curso. |
+| COMPLETED | La ruta terminó. |
+| CANCELLED | El transportista canceló la ruta. |
+ 
+##### ShipmentRequestStatus
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| OPEN | Solicitud publicada y en espera de un transportista. |
+| MATCHED | La solicitud tiene una propuesta aceptada. |
+| IN_TRANSIT | La carga está en camino. |
+| DELIVERED | La carga fue entregada. |
+| CANCELLED | El emprendedor canceló la solicitud. |
+ 
+##### MatchProposalStatus
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| PENDING | Oferta enviada, en espera de respuesta. |
+| ACCEPTED | La contraparte aceptó la oferta y se creó el viaje. |
+| REJECTED | La contraparte rechazó la oferta. |
+| EXPIRED | La oferta venció sin respuesta. |
+| CANCELLED | Quien envió la oferta la retiró. |
+ 
+##### CreateReturnRouteCommand
  
 *Capa: Domain · Estereotipo: command*
  
 | Atributos | Tipos |
 |---|---|
-| vehicleId | Number |
-| origin | Location |
-| destination | Location |
-| availableCapacityKg | Number |
-| departureDate | Date |
+| vehicleId | string |
+| driverId | string\|null |
+| origin | object |
+| destination | object |
+| departureAt | string |
+| maxShipments | Number |
  
 ##### CreateShipmentRequestCommand
  
@@ -508,53 +689,36 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
 |---|---|
 | description | string |
 | weightKg | Number |
-| origin | Location |
-| destination | Location |
+| volumeM3 | Number |
+| pickup | object |
+| delivery | object |
+| pickupFrom | string |
+| pickupUntil | string |
  
-##### ProposeRateCommand
+##### CreateMatchProposalCommand
  
 *Capa: Domain · Estereotipo: command*
  
 | Atributos | Tipos |
 |---|---|
-| matchProposalId | Number |
-| proposedRate | Number |
+| shipmentRequestId | string |
+| returnRouteId | string |
+| offeredRate | Number |
+| currency | string |
  
-##### ReturnRouteAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): ReturnRoute` | Convierte un recurso recibido de la API en una entidad de dominio ReturnRoute. |
-| `toEntitiesFromResponse(response): ReturnRoute[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades ReturnRoute. |
- 
-##### ShipmentRequestAssembler
+##### MatchmakingAssembler
  
 *Capa: Infrastructure · Estereotipo: assembler*
  
 | Métodos | Descripción |
 |---|---|
-| `toEntityFromResource(resource): ShipmentRequest` | Convierte un recurso recibido de la API en una entidad de dominio ShipmentRequest. |
-| `toEntitiesFromResponse(response): ShipmentRequest[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades ShipmentRequest. |
- 
-##### MatchProposalAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): MatchProposal` | Convierte un recurso recibido de la API en una entidad de dominio MatchProposal. |
-| `toEntitiesFromResponse(response): MatchProposal[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades MatchProposal. |
- 
-##### MessageAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): Message` | Convierte un recurso recibido de la API en una entidad de dominio Message. |
-| `toEntitiesFromResponse(response): Message[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades Message. |
+| `toRoute(resource, context): ReturnRoute` | Convierte un recurso de ruta en un `ReturnRoute`, con sus propuestas. |
+| `toShipment(resource, pendingProposals): ShipmentRequest` | Convierte un recurso de solicitud en un `ShipmentRequest`, con sus propuestas pendientes. |
+| `toProposal(resource, route, shipment): MatchProposal` | Convierte un recurso de propuesta en un `MatchProposal` con su ruta y su solicitud. |
+| `toMessage(resource, mySenderId): Message` | Convierte un recurso de mensaje en un `Message` e indica si es propio. |
+| `toRouteResource(command): object` | Convierte el comando de ruta en el cuerpo que espera la API. |
+| `toShipmentResource(command): object` | Convierte el comando de solicitud en el cuerpo que espera la API. |
+| `toProposalResource(command): object` | Convierte el comando de oferta en el cuerpo que espera la API. |
  
 ##### MatchmakingApi
  
@@ -562,20 +726,29 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| baseUrl | string |
+| returnRoutesPath | string |
+| shipmentRequestsPath | string |
+| matchProposalsPath | string |
  
 | Métodos | Descripción |
 |---|---|
-| `createReturnRoute(resource): Promise` | Publica una nueva ruta de retorno con su capacidad disponible. |
-| `searchReturnRoutes(origin, destination, date): Promise` | Busca rutas de retorno disponibles por origen, destino y fecha. |
-| `createShipmentRequest(resource): Promise` | Crea una solicitud de envío de mercadería. |
-| `cancelShipmentRequest(id): Promise` | Cancela una solicitud de envío antes del recojo. |
-| `getSuggestedLoads(returnRouteId): Promise` | Obtiene las cargas sugeridas compatibles con una ruta de retorno. |
-| `acceptLoad(shipmentRequestId): Promise` | Registra la aceptación de una carga sugerida por parte del transportista. |
-| `createProposal(resource): Promise` | Envía una propuesta de tarifa para una solicitud en negociación. |
-| `respondToProposal(id, accepted): Promise` | Acepta o rechaza una propuesta de tarifa. |
-| `getMessages(matchProposalId): Promise` | Obtiene los mensajes del chat de una negociación. |
-| `sendMessage(resource): Promise` | Envía un mensaje en el chat de una negociación. |
+| `listMyRoutes(): Promise` | Obtiene las rutas de retorno del transportista. |
+| `getRoute(id): Promise` | Obtiene una ruta de retorno. |
+| `createRoute(resource): Promise` | Publica una ruta de retorno. |
+| `cancelRoute(id): Promise` | Cancela una ruta de retorno. |
+| `suggestShipments(routeId): Promise` | Obtiene las solicitudes compatibles con una ruta (ventana de recojo y distancia). |
+| `listMyShipments(): Promise` | Obtiene las solicitudes del emprendedor. |
+| `listOpenShipments(): Promise` | Obtiene las solicitudes abiertas. |
+| `getShipment(id): Promise` | Obtiene una solicitud de flete. |
+| `createShipment(resource): Promise` | Publica una solicitud de flete. |
+| `cancelShipment(id, reason): Promise` | Cancela una solicitud con un motivo. |
+| `suggestRoutes(shipmentId): Promise` | Obtiene las rutas compatibles con una solicitud. |
+| `listProposals(): Promise` | Obtiene las propuestas del usuario. |
+| `getProposal(id): Promise` | Obtiene una propuesta. |
+| `createProposal(resource): Promise` | Envía una oferta con su tarifa. |
+| `respondProposal(id, action): Promise` | Acepta, rechaza o retira una propuesta. |
+| `listMessages(proposalId): Promise` | Obtiene el chat de una propuesta. |
+| `sendMessage(proposalId, content): Promise` | Envía un mensaje en el chat de una propuesta. |
  
 ##### MatchmakingStore
  
@@ -583,56 +756,55 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| returnRoutes | ReturnRoute[] |
-| shipmentRequests | ShipmentRequest[] |
-| suggestedLoads | ShipmentRequest[] |
-| searchResults | ReturnRoute[] |
+| myRoutes | ReturnRoute[] |
+| myShipments | ShipmentRequest[] |
+| openShipments | ShipmentRequest[] |
 | proposals | MatchProposal[] |
-| messages | Message[] |
-| errors | any[] |
+| loaded | boolean |
+| openRoutes | computed |
+| pendingProposals | computed |
  
 | Métodos | Descripción |
 |---|---|
-| `publishReturnRoute(command)` | Publica una ruta de retorno y la agrega a la lista local. |
-| `searchReturnRoutes(origin, destination, date)` | Busca transportistas con capacidad en la ruta indicada y guarda los resultados. |
-| `createShipmentRequest(command)` | Crea una solicitud de envío y la agrega a la lista local. |
-| `cancelShipmentRequest(request)` | Cancela una solicitud de envío y actualiza su estado local. |
-| `fetchSuggestedLoads(returnRouteId)` | Carga las cargas sugeridas para una ruta de retorno. |
-| `acceptLoad(request)` | Acepta una carga sugerida y cambia la solicitud al estado "En negociación". |
-| `proposeRate(command)` | Envía una propuesta de tarifa al transportista. |
-| `respondToProposal(proposal, accepted)` | Acepta o rechaza una propuesta de tarifa y actualiza su estado. |
-| `fetchMessages(proposalId)` | Carga los mensajes de una negociación. |
-| `sendMessage(message)` | Envía un mensaje y lo agrega a la conversación local. |
+| `fetchAll(role)` | Carga los datos del rol activo. |
+| `fetchCarrierData()` | Carga las rutas del transportista y las solicitudes abiertas. |
+| `fetchMerchantData()` | Carga las solicitudes del emprendedor. |
+| `fetchProposals()` | Carga las propuestas y las rutas y solicitudes que les faltan. |
+| `getRoute(id): ReturnRoute` | Obtiene una ruta y la guarda en el estado. |
+| `createRoute(command): ReturnRoute` | Publica una ruta y la agrega al estado. |
+| `cancelRoute(route)` | Cancela una ruta y actualiza el estado. |
+| `suggestShipments(routeId): ShipmentRequest[]` | Obtiene las solicitudes compatibles con una ruta. |
+| `createShipment(command): ShipmentRequest` | Publica una solicitud y la agrega al estado. |
+| `cancelShipment(shipment, reason)` | Cancela una solicitud y actualiza el estado. |
+| `suggestRoutes(shipmentId): ReturnRoute[]` | Obtiene las rutas compatibles con una solicitud. |
+| `getProposal(id): MatchProposal` | Obtiene una propuesta con su ruta y su solicitud. |
+| `createProposal(command): MatchProposal` | Envía una oferta y la agrega al estado. |
+| `respondProposal(proposal, action): MatchProposal` | Acepta, rechaza o retira una propuesta pendiente. |
+| `listMessages(proposalId): Message[]` | Obtiene los mensajes del chat. |
+| `sendMessage(proposalId, content): Message` | Envía un mensaje en el chat. |
  
-##### SuggestedLoadList
+##### OfferDialog
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
+| emits | update:visible, created |
 | t | function |
+| locale | Ref |
 | store | MatchmakingStore |
-| suggestedLoads | ShipmentRequest[] |
+| visible | boolean |
+| shipment | ShipmentRequest\|null |
+| routes | ReturnRoute[] |
+| routeId | string\|null |
+| selectedRouteId | string\|null |
+| rate | Number\|null |
+| sending | boolean |
+| routeOptions | computed |
  
 | Métodos | Descripción |
 |---|---|
-| `acceptLoad(request)` | Solicita al store aceptar la carga seleccionada. |
- 
-##### ProposalPanel
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| t | function |
-| store | MatchmakingStore |
-| proposal | MatchProposal |
- 
-| Métodos | Descripción |
-|---|---|
-| `sendProposal()` | Envía una propuesta de tarifa. |
-| `accept()` | Acepta la propuesta de tarifa recibida. |
-| `reject()` | Rechaza la propuesta de tarifa recibida. |
+| `submit()` | Valida la oferta y la envía. |
  
 ##### ChatPanel
  
@@ -641,27 +813,36 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
 | Atributos | Tipos |
 |---|---|
 | t | function |
+| locale | Ref |
 | store | MatchmakingStore |
+| proposalId | string |
+| open | boolean |
+| counterpart | string |
+| list | Ref |
 | messages | Message[] |
+| draft | string |
  
 | Métodos | Descripción |
 |---|---|
-| `sendMessage()` | Envía el mensaje escrito al otro participante de la negociación. |
+| `scrollDown()` | Desplaza el chat al último mensaje. |
+| `load()` | Carga los mensajes de la propuesta. |
+| `send()` | Envía el mensaje escrito. |
  
-##### CarrierSearch
+##### ReturnRouteList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
+| locale | Ref |
+| router | Router |
+| confirm | function |
 | store | MatchmakingStore |
-| criteria | object |
-| results | ReturnRoute[] |
  
 | Métodos | Descripción |
 |---|---|
-| `search()` | Busca transportistas disponibles con los criterios de origen, destino y fecha. |
+| `cancel(route)` | Cancela la ruta elegida. |
  
 ##### ReturnRouteForm
  
@@ -671,13 +852,79 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
 |---|---|
 | t | function |
 | router | Router |
+| route | Route |
 | store | MatchmakingStore |
+| fleet | FleetStore |
 | form | object |
+| vehicleOptions | computed |
+| driverOptions | computed |
+| slotOptions | Number[] |
  
 | Métodos | Descripción |
 |---|---|
-| `saveReturnRoute()` | Valida el formulario y publica la ruta de retorno. |
-| `navigateBack()` | Regresa a la pantalla anterior. |
+| `submit()` | Valida el formulario y publica la ruta. |
+ 
+##### RouteSuggestions
+ 
+*Capa: Presentation · Estereotipo: component*
+ 
+| Atributos | Tipos |
+|---|---|
+| t | function |
+| locale | Ref |
+| route | Route |
+| currentRoute | Route |
+| store | MatchmakingStore |
+| suggestions | ShipmentRequest[] |
+| loading | boolean |
+| offerVisible | boolean |
+| selected | ShipmentRequest\|null |
+| stops | computed |
+ 
+| Métodos | Descripción |
+|---|---|
+| `load()` | Carga las solicitudes compatibles con la ruta. |
+| `offer(shipment)` | Abre el diálogo de oferta para una solicitud. |
+ 
+##### OpenShipments
+ 
+*Capa: Presentation · Estereotipo: component*
+ 
+| Atributos | Tipos |
+|---|---|
+| t | function |
+| locale | Ref |
+| store | MatchmakingStore |
+| offerVisible | boolean |
+| selected | ShipmentRequest\|null |
+| loading | boolean |
+ 
+| Métodos | Descripción |
+|---|---|
+| `offer(shipment)` | Abre el diálogo de oferta para una solicitud abierta. |
+ 
+##### ShipmentRequestList
+ 
+*Capa: Presentation · Estereotipo: component*
+ 
+| Atributos | Tipos |
+|---|---|
+| t | function |
+| locale | Ref |
+| router | Router |
+| store | MatchmakingStore |
+| loading | boolean |
+| cancelVisible | boolean |
+| cancelReason | string |
+| target | ShipmentRequest\|null |
+| suggestionsVisible | boolean |
+| suggestions | ReturnRoute[] |
+ 
+| Métodos | Descripción |
+|---|---|
+| `askCancel(shipment)` | Abre el diálogo para cancelar la solicitud. |
+| `cancel()` | Cancela la solicitud con el motivo ingresado. |
+| `showSuggestions(shipment)` | Muestra las rutas compatibles con la solicitud. |
  
 ##### ShipmentRequestForm
  
@@ -688,27 +935,53 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
 | t | function |
 | router | Router |
 | store | MatchmakingStore |
+| fleet | FleetStore |
 | form | object |
  
 | Métodos | Descripción |
 |---|---|
-| `saveShipmentRequest()` | Valida el formulario y crea la solicitud de envío. |
-| `navigateBack()` | Regresa a la pantalla anterior. |
+| `submit()` | Valida el formulario y publica la solicitud. |
  
-##### ShipmentRequestList
+##### ProposalList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
+| locale | Ref |
+| router | Router |
 | store | MatchmakingStore |
-| shipmentRequests | ShipmentRequest[] |
+| iam | IamStore |
+| loading | boolean |
  
 | Métodos | Descripción |
 |---|---|
-| `navigateToNew()` | Navega al formulario de nueva solicitud de envío. |
-| `confirmCancel(request)` | Solicita confirmación y cancela la solicitud seleccionada. |
+| `counterpart(proposal): object` | Devuelve la contraparte de la propuesta según el rol activo. |
+| `open(proposal)` | Abre el detalle de la propuesta. |
+ 
+##### ProposalDetail
+ 
+*Capa: Presentation · Estereotipo: component*
+ 
+| Atributos | Tipos |
+|---|---|
+| t | function |
+| locale | Ref |
+| router | Router |
+| currentRoute | Route |
+| confirm | function |
+| store | MatchmakingStore |
+| iam | IamStore |
+| proposal | MatchProposal |
+| busy | boolean |
+| stops | computed |
+| counterpart | computed |
+ 
+| Métodos | Descripción |
+|---|---|
+| `run(action)` | Responde la propuesta y, si se acepta, abre el viaje creado. |
+| `ask(action, severity)` | Pide confirmación antes de responder la propuesta. |
  
 #### Service Execution & Monitoring Bounded Context
  
@@ -718,10 +991,53 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Valores | Descripción |
 |---|---|
-| AGREED | Tarifa acordada, pendiente de recojo. |
-| IN_TRANSIT | Mercadería recogida y en traslado. |
-| COMPLETED | Entrega confirmada. |
+| SCHEDULED | Viaje creado al aceptar la propuesta, aún sin recojo. |
+| PICKED_UP | El transportista recogió la carga. |
+| IN_TRANSIT | La carga está en camino y se reciben puntos GPS. |
+| DELIVERED | El transportista registró la entrega. |
+| CONFIRMED | El emprendedor confirmó la recepción. |
 | CANCELLED | Viaje cancelado. |
+ 
+##### TrackingSource
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| PHONE | Posición enviada desde el teléfono del conductor. |
+| IOT | Posición enviada por el dispositivo IoT (simulado) del vehículo. |
+ 
+##### IncidentType
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| DAMAGED | Mercadería dañada. |
+| INCOMPLETE | Entrega incompleta. |
+| DELAY | Retraso en el viaje. |
+| OTHER | Otro tipo de incidencia. |
+ 
+##### IncidentStatus
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| OPEN | Incidencia reportada. |
+| IN_REVIEW | Incidencia en revisión. |
+| RESOLVED | Incidencia resuelta con una resolución registrada. |
+ 
+##### IotDeviceStatus
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| AVAILABLE | Dispositivo en stock, sin asignar. |
+| LOANED | Dispositivo prestado a un vehículo por un plan con IoT. |
+| MAINTENANCE | Dispositivo en mantenimiento. |
+| RETIRED | Dispositivo dado de baja. |
  
 ##### Trip
  
@@ -729,22 +1045,61 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| matchProposalId | Number |
+| ACTIVE_STATUSES | string[] |
+| id | string |
 | status | TripStatus |
-| pickedUpAt | Date\|null |
-| deliveredAt | Date\|null |
+| myRole | string |
+| agreedRate | Number |
+| currency | string |
+| matchProposalId | string |
+| returnRouteId | string |
+| shipmentRequestId | string |
+| description | string |
+| weightKg | Number |
+| volumeM3 | Number |
+| origin | object |
+| destination | object |
+| pickup | object |
+| delivery | object |
+| departureAt | string |
+| carrier | object |
+| merchant | object |
+| vehicle | object |
+| driverId | string\|null |
+| driverName | string\|null |
+| lastPoint | TrackingPoint\|null |
+| openAlerts | Number |
+| totalDistanceKm | Number\|null |
+| pickedUpAt | string\|null |
+| deliveredAt | string\|null |
+| confirmedAt | string\|null |
+| cancelledAt | string\|null |
+| cancellationReason | string\|null |
+| createdAt | string |
+| label | string |
+| isCarrier | boolean |
+| isMerchant | boolean |
+| isActive | boolean |
+| isClosed | boolean |
+| canPickUp | boolean |
+| canDeliver | boolean |
+| canConfirm | boolean |
+| canCancel | boolean |
+| canTrack | boolean |
+| counterpart | object |
  
 ##### TrackingPoint
  
-*Capa: Domain · Estereotipo: value object*
+*Capa: Domain · Estereotipo: entity*
  
 | Atributos | Tipos |
 |---|---|
-| tripId | Number |
+| id | string |
 | latitude | Number |
 | longitude | Number |
-| recordedAt | Date |
+| speedKmh | Number\|null |
+| source | TrackingSource |
+| recordedAt | string |
  
 ##### DeviationAlert
  
@@ -752,10 +1107,13 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| tripId | Number |
+| id | string |
+| latitude | Number |
+| longitude | Number |
 | deviationKm | Number |
-| detectedAt | Date |
+| detectedAt | string |
+| acknowledgedAt | string\|null |
+| isOpen | boolean |
  
 ##### Incident
  
@@ -763,187 +1121,131 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| tripId | Number |
+| TYPES | string[] |
+| id | string |
+| type | IncidentType |
 | description | string |
-| status | string |
-| reportedAt | Date |
+| status | IncidentStatus |
+| resolution | string\|null |
+| reportedAt | string |
+| resolvedAt | string\|null |
+| evidences | object[] |
+| isResolved | boolean |
  
-##### ConfirmPickupCommand
+##### IotDevice
  
-*Capa: Domain · Estereotipo: command*
- 
-| Atributos | Tipos |
-|---|---|
-| tripId | Number |
- 
-##### ConfirmDeliveryCommand
- 
-*Capa: Domain · Estereotipo: command*
+*Capa: Domain · Estereotipo: entity*
  
 | Atributos | Tipos |
 |---|---|
-| tripId | Number |
+| id | string |
+| serialNumber | string |
+| status | IotDeviceStatus |
+| vehicleId | string\|null |
+| vehiclePlate | string\|null |
+| loanedAt | string\|null |
  
-##### ReportIncidentCommand
- 
-*Capa: Domain · Estereotipo: command*
- 
-| Atributos | Tipos |
-|---|---|
-| tripId | Number |
-| description | string |
- 
-##### TripAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): Trip` | Convierte un recurso recibido de la API en una entidad de dominio Trip. |
-| `toEntitiesFromResponse(response): Trip[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades Trip. |
- 
-##### TrackingPointAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): TrackingPoint` | Convierte un recurso recibido de la API en una entidad de dominio TrackingPoint. |
- 
-##### DeviationAlertAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntitiesFromResponse(response): DeviationAlert[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades DeviationAlert. |
- 
-##### IncidentAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): Incident` | Convierte un recurso recibido de la API en una entidad de dominio Incident. |
-| `toEntitiesFromResponse(response): Incident[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades Incident. |
- 
-##### MonitoringApi
+##### ExecutionApi
  
 *Capa: Infrastructure*
  
 | Atributos | Tipos |
 |---|---|
-| baseUrl | string |
+| tripsPath | string |
+| iotDevicesPath | string |
  
 | Métodos | Descripción |
 |---|---|
-| `getTrips(): Promise` | Obtiene los viajes del usuario autenticado. |
-| `getTripById(id): Promise` | Obtiene el detalle de un viaje por su identificador. |
-| `confirmPickup(tripId): Promise` | Registra el recojo de la mercadería e inicia el viaje. |
-| `confirmDelivery(tripId): Promise` | Registra la entrega de la mercadería y finaliza el viaje. |
-| `getLastLocation(tripId): Promise` | Obtiene la última ubicación registrada del vehículo. |
-| `sendLocation(resource): Promise` | Envía las coordenadas GPS actuales de un viaje en curso. |
-| `getAlerts(tripId): Promise` | Obtiene las alertas de desvío de un viaje. |
-| `createIncident(resource): Promise` | Registra una incidencia sobre la carga. |
+| `listTrips(): Promise` | Obtiene los viajes del usuario. |
+| `getTrip(id): Promise` | Obtiene un viaje. |
+| `getHistory(id): Promise` | Obtiene el historial de estados del viaje. |
+| `assignDriver(id, driverId): Promise` | Asigna un conductor al viaje. |
+| `runAction(id, action): Promise` | Avanza el viaje (recojo, entrega o confirmación). |
+| `cancel(id, reason): Promise` | Cancela el viaje con un motivo. |
+| `listTrackingPoints(id): Promise` | Obtiene los puntos GPS del viaje. |
+| `recordTrackingPoint(id, point): Promise` | Registra un punto GPS del teléfono o del IoT simulado. |
+| `listAlerts(id): Promise` | Obtiene las alertas de desvío del viaje. |
+| `acknowledgeAlert(id, alertId): Promise` | Marca una alerta de desvío como revisada. |
+| `listIncidents(id): Promise` | Obtiene las incidencias del viaje. |
+| `reportIncident(id, resource): Promise` | Reporta una incidencia. |
+| `addEvidence(id, incidentId, s3Key): Promise` | Agrega una evidencia (enlace) a una incidencia. |
+| `resolveIncident(id, incidentId, resolution): Promise` | Resuelve una incidencia. |
+| `listIotDevices(): Promise` | Obtiene los dispositivos IoT asignados a la flota. |
  
-##### GeolocationService
- 
-*Capa: Infrastructure · Estereotipo: service*
- 
-| Métodos | Descripción |
-|---|---|
-| `getCurrentPosition(): Promise` | Obtiene la ubicación actual del dispositivo mediante la API de geolocalización del navegador. |
-| `watchPosition(callback): Number` | Registra una función que se ejecuta cada vez que cambia la ubicación; retorna el identificador de seguimiento. |
-| `clearWatch(watchId)` | Detiene el seguimiento de ubicación identificado por watchId. |
- 
-##### MonitoringStore
+##### ExecutionStore
  
 *Capa: Application · Estereotipo: store*
  
 | Atributos | Tipos |
 |---|---|
 | trips | Trip[] |
-| currentLocation | TrackingPoint\|null |
-| alerts | DeviationAlert[] |
+| iotDevices | IotDevice[] |
+| loaded | boolean |
+| activeTrips | computed |
+| openAlerts | computed |
+ 
+| Métodos | Descripción |
+|---|---|
+| `fetchTrips()` | Carga los viajes. |
+| `getTrip(id): Trip` | Obtiene un viaje y lo guarda en el estado. |
+| `getHistory(id): object[]` | Obtiene el historial de estados. |
+| `assignDriver(trip, driverId): Trip` | Asigna un conductor al viaje. |
+| `runAction(trip, action): Trip` | Avanza el viaje y actualiza el estado. |
+| `cancelTrip(trip, reason): Trip` | Cancela el viaje y actualiza el estado. |
+| `listTrackingPoints(tripId): TrackingPoint[]` | Obtiene los puntos GPS. |
+| `recordTrackingPoint(tripId, point): object` | Envía una posición y devuelve el punto, la alerta de desvío si se generó y el estado del viaje. |
+| `listAlerts(tripId): DeviationAlert[]` | Obtiene las alertas de desvío. |
+| `acknowledgeAlert(tripId, alertId)` | Marca una alerta como revisada. |
+| `listIncidents(tripId): Incident[]` | Obtiene las incidencias. |
+| `reportIncident(tripId, incident): Incident` | Reporta una incidencia. |
+| `addEvidence(tripId, incidentId, link)` | Agrega un enlace como evidencia (el prototipo no guarda archivos). |
+| `resolveIncident(tripId, incidentId, resolution): Incident` | Resuelve una incidencia. |
+| `fetchIotDevices()` | Carga los dispositivos IoT. |
+ 
+##### IncidentPanel
+ 
+*Capa: Presentation · Estereotipo: component*
+ 
+| Atributos | Tipos |
+|---|---|
+| t | function |
+| locale | Ref |
+| store | ExecutionStore |
+| tripId | string |
+| canReport | boolean |
 | incidents | Incident[] |
-| errors | any[] |
-| completedTrips | computed |
- 
-| Métodos | Descripción |
-|---|---|
-| `fetchTrips()` | Carga la lista de viajes del usuario. |
-| `getTripById(id): Trip` | Retorna el viaje con el identificador indicado. |
-| `confirmPickup(command)` | Confirma el recojo y cambia el viaje a "En tránsito". |
-| `confirmDelivery(command)` | Confirma la entrega y cambia el viaje a "Completado". |
-| `startLocationSharing(tripId)` | Inicia el envío periódico de la ubicación del transportista usando el GPS del navegador. |
-| `stopLocationSharing()` | Detiene el envío de ubicación. |
-| `refreshLocation(tripId)` | Actualiza la última ubicación conocida del vehículo. |
-| `fetchAlerts(tripId)` | Carga las alertas de desvío de un viaje. |
-| `reportIncident(command)` | Registra una incidencia y la agrega a la lista local. |
- 
-##### LiveTripMap
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| t | function |
-| store | MonitoringStore |
-| currentLocation | TrackingPoint |
- 
-| Métodos | Descripción |
-|---|---|
-| `refresh()` | Actualiza la posición del vehículo en el mapa. |
- 
-##### PickupDeliveryPanel
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| t | function |
-| store | MonitoringStore |
-| trip | Trip |
- 
-| Métodos | Descripción |
-|---|---|
-| `confirmPickup()` | Solicita confirmar el recojo de la mercadería. |
-| `confirmDelivery()` | Solicita confirmar la entrega de la mercadería. |
- 
-##### DeviationAlertList
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| t | function |
-| store | MonitoringStore |
-| alerts | DeviationAlert[] |
- 
-##### IncidentForm
- 
-*Capa: Presentation · Estereotipo: component*
- 
-| Atributos | Tipos |
-|---|---|
-| t | function |
-| store | MonitoringStore |
+| reportVisible | boolean |
 | form | object |
+| evidenceKey | object |
+| resolution | object |
+| typeOptions | object[] |
  
 | Métodos | Descripción |
 |---|---|
-| `submitIncident()` | Valida la descripción y envía el reporte de incidencia. |
+| `isLink(value): boolean` | Indica si la evidencia es un enlace. |
+| `load()` | Carga las incidencias del viaje. |
+| `report()` | Reporta la incidencia del formulario. |
+| `addEvidence(incident)` | Agrega un enlace de evidencia a la incidencia. |
+| `resolve(incident)` | Resuelve la incidencia con la resolución ingresada. |
  
-##### MapViewer
+##### TripList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
-| origin | Location |
-| destination | Location |
-| markerPosition | TrackingPoint\|null |
+| t | function |
+| locale | Ref |
+| router | Router |
+| store | ExecutionStore |
+| loading | boolean |
+| filter | string |
+| filters | computed |
+| trips | computed |
+ 
+| Métodos | Descripción |
+|---|---|
+| `open(trip)` | Abre el detalle del viaje. |
  
 ##### TripDetail
  
@@ -952,26 +1254,94 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
 | Atributos | Tipos |
 |---|---|
 | t | function |
-| route | Route |
-| store | MonitoringStore |
+| locale | Ref |
+| currentRoute | Route |
+| confirm | function |
+| store | ExecutionStore |
+| fleet | FleetStore |
+| reputation | ReputationStore |
 | trip | Trip |
+| track | TrackingPoint[] |
+| alerts | DeviationAlert[] |
+| history | object[] |
+| busy | boolean |
+| sharing | boolean |
+| cancelVisible | boolean |
+| cancelReason | string |
+| ratingVisible | boolean |
+| tripId | computed |
+| stops | computed |
+| openAlerts | computed |
+| canRate | computed |
+| driverOptions | computed |
+| lostProfitWarning | computed |
  
-##### TripHistoryList
+| Métodos | Descripción |
+|---|---|
+| `load()` | Carga el viaje, su historial, sus puntos GPS y sus alertas. |
+| `run(action)` | Avanza el viaje y recarga el detalle. |
+| `ask(action)` | Pide confirmación antes de avanzar el viaje. |
+| `cancel()` | Cancela el viaje con el motivo ingresado. |
+| `assignDriver(driverId)` | Asigna el conductor elegido. |
+| `acknowledge(alert)` | Marca una alerta de desvío como revisada. |
+| `toggleSharing()` | Inicia o detiene el envío de la ubicación del teléfono. |
+| `stopSharing()` | Detiene el envío de la ubicación. |
+ 
+##### IotDeviceList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
-| router | Router |
-| store | MonitoringStore |
-| trips | Trip[] |
+| locale | Ref |
+| store | ExecutionStore |
+| loading | boolean |
+ 
+##### GpsSimulator
+ 
+*Capa: Presentation · Estereotipo: component*
+ 
+| Atributos | Tipos |
+|---|---|
+| t | function |
+| store | ExecutionStore |
+| tripId | string\|null |
+| source | string |
+| intervalSeconds | Number |
+| stepsPerLeg | Number |
+| deviate | boolean |
+| running | boolean |
+| track | TrackingPoint[] |
+| alerts | DeviationAlert[] |
+| log | object[] |
+| trips | computed |
+| trip | computed |
+| stops | computed |
+| sourceOptions | computed |
  
 | Métodos | Descripción |
 |---|---|
-| `navigateToDetail(id)` | Navega al detalle del viaje seleccionado. |
+| `interpolate(points, steps): object[]` | Genera puntos intermedios entre los puntos de la ruta. |
+| `addLog(text, isAlert)` | Agrega una línea al registro de la simulación. |
+| `loadTrips()` | Carga los viajes en curso del transportista. |
+| `loadTrack()` | Calcula la ruta por calles (OSRM) del viaje elegido. |
+| `start()` | Inicia el envío periódico de puntos desde el teléfono o el IoT simulado. |
+| `sendNext()` | Envía el siguiente punto de la ruta. |
+| `stop(message)` | Detiene la simulación. |
  
 #### Loyalty & Reputation Bounded Context
+ 
+##### LoyaltyReason
+ 
+*Capa: Domain · Estereotipo: enum*
+ 
+| Valores | Descripción |
+|---|---|
+| TRIP_COMPLETED | Puntos por un viaje completado. |
+| RATING_GIVEN | Puntos por calificar a la contraparte. |
+| REDEMPTION | Canje de puntos (movimiento negativo). |
+| ADJUSTMENT | Ajuste manual del saldo. |
  
 ##### Rating
  
@@ -979,51 +1349,35 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| id | Number\|null |
-| tripId | Number |
-| raterUserId | Number |
-| ratedUserId | Number |
+| MIN_SCORE | Number |
+| MAX_SCORE | Number |
+| id | string |
+| tripId | string |
+| counterpartId | string |
+| counterpartName | string |
 | score | Number |
-| comment | string |
-| createdAt | Date |
+| comment | string\|null |
+| createdAt | string |
  
-##### ReputationSummary
+##### LoyaltyEntry
  
-*Capa: Domain · Estereotipo: value object*
+*Capa: Domain · Estereotipo: entity*
  
 | Atributos | Tipos |
 |---|---|
-| userId | Number |
-| averageScore | Number |
-| ratingsCount | Number |
+| id | string |
+| points | Number |
+| reason | LoyaltyReason |
+| createdAt | string |
  
-##### SubmitRatingCommand
+##### LoyaltyAccount
  
-*Capa: Domain · Estereotipo: command*
+*Capa: Domain · Estereotipo: entity*
  
 | Atributos | Tipos |
 |---|---|
-| tripId | Number |
-| ratedUserId | Number |
-| score | Number |
-| comment | string |
- 
-##### RatingAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): Rating` | Convierte un recurso recibido de la API en una entidad de dominio Rating. |
-| `toEntitiesFromResponse(response): Rating[]` | Convierte la respuesta de la API (lista de recursos) en una lista de entidades Rating. |
- 
-##### ReputationSummaryAssembler
- 
-*Capa: Infrastructure · Estereotipo: assembler*
- 
-| Métodos | Descripción |
-|---|---|
-| `toEntityFromResource(resource): ReputationSummary` | Convierte un recurso recibido de la API en una entidad de dominio ReputationSummary. |
+| balance | Number |
+| entries | LoyaltyEntry[] |
  
 ##### ReputationApi
  
@@ -1031,13 +1385,17 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| baseUrl | string |
+| ratingsPath | string |
+| loyaltyPath | string |
  
 | Métodos | Descripción |
 |---|---|
-| `createRating(resource): Promise` | Registra una calificación entre usuarios. |
-| `getRatingsByUser(userId): Promise` | Obtiene las calificaciones recibidas por un usuario. |
-| `getReputationSummary(userId): Promise` | Obtiene el promedio y la cantidad de calificaciones de un usuario. |
+| `rate(resource): Promise` | Registra una calificación. |
+| `listReceived(): Promise` | Obtiene las calificaciones recibidas. |
+| `listGiven(): Promise` | Obtiene las calificaciones dadas. |
+| `getSummary(userId): Promise` | Obtiene el promedio y la cantidad de calificaciones de un usuario. |
+| `getPoints(): Promise` | Obtiene el saldo y los movimientos de puntos. |
+| `redeem(points): Promise` | Canjea puntos de fidelidad. |
  
 ##### ReputationStore
  
@@ -1045,39 +1403,64 @@ A continuación se presenta el diccionario de clases en formato markdown, organi
  
 | Atributos | Tipos |
 |---|---|
-| ratings | Rating[] |
-| summaries | ReputationSummary[] |
-| errors | any[] |
+| received | Rating[] |
+| given | Rating[] |
+| loyalty | LoyaltyAccount |
+| loaded | boolean |
+| averageScore | computed |
  
 | Métodos | Descripción |
 |---|---|
-| `submitRating(command)` | Envía una calificación y actualiza el estado local. |
-| `fetchRatings(userId)` | Carga las calificaciones de un usuario. |
-| `fetchSummary(userId)` | Carga el resumen de reputación de un usuario. |
+| `fetchRatings()` | Carga las calificaciones recibidas y dadas. |
+| `fetchLoyalty()` | Carga la cuenta de puntos. |
+| `hasRated(tripId): boolean` | Indica si el usuario ya calificó el viaje. |
+| `rateTrip(rating): Rating` | Califica a la contraparte del viaje. |
+| `redeemPoints(points)` | Canjea puntos y recarga la cuenta. |
  
-##### RatingForm
+##### RatingDialog
+ 
+*Capa: Presentation · Estereotipo: component*
+ 
+| Atributos | Tipos |
+|---|---|
+| emits | update:visible, rated |
+| t | function |
+| store | ReputationStore |
+| visible | boolean |
+| tripId | string\|null |
+| counterpartName | string |
+| score | Number |
+| comment | string |
+| sending | boolean |
+ 
+| Métodos | Descripción |
+|---|---|
+| `submit()` | Envía la calificación del viaje. |
+ 
+##### RatingList
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
+| locale | Ref |
 | store | ReputationStore |
-| form | object |
  
-| Métodos | Descripción |
-|---|---|
-| `submitRating()` | Valida el puntaje (1 a 5) y envía la calificación. |
- 
-##### ReputationBadge
+##### LoyaltyPoints
  
 *Capa: Presentation · Estereotipo: component*
  
 | Atributos | Tipos |
 |---|---|
 | t | function |
+| locale | Ref |
 | store | ReputationStore |
-| summary | ReputationSummary |
+| points | Number\|null |
+ 
+| Métodos | Descripción |
+|---|---|
+| `redeem()` | Canjea la cantidad de puntos ingresada. |
  
 #### Payment & Billing Bounded Context
  
