@@ -4,7 +4,7 @@ A partir del análisis de las entrevistas y el modelo de negocio, se identifica 
 
 Para estructurar el desarrollo de esta solución, se han definido grandes iniciativas (*Epics*) que abarcan desde el pilar fundamental de la gestión de identidad y atracción de usuarios (mediante el Landing Page y la API RESTful), hasta el corazón del negocio (publicación de carga y monitoreo).
 
-A continuación se presenta el desglose de User Stories agrupadas por sus respectivas Epics. Se ha priorizado el flujo básico de registro y autenticación (Login/Register), así como requerimientos técnicos para desarrolladores y de marketing para visitantes, utilizando la estructura de criterios de aceptación *Given-When-Then* en tercera persona y sin mención a componentes específicos de interfaz.
+A continuación se presenta el desglose de User Stories agrupadas por sus respectivas Epics. El conjunto incluye User Stories para los dos segmentos objetivo, User Stories del Landing Page con el rol visitante y Technical Stories de la RESTful API con el rol Developer. El orden de implementación no se define en esta sección, sino en el Product Backlog (sección 3.3), según el valor para el negocio. Los criterios de aceptación siguen la estructura *Given-When-Then* en tercera persona y sin mención a componentes específicos de interfaz.
 
 
 ### Epics
