@@ -596,5 +596,14 @@ Al cierre del Sprint 4, la Landing Page, la Web Application y los Web Services q
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 En el Sprint 4 se redespliegan los artefactos finales de Trazza con las correcciones y mejoras del Sprint. La API se ejecuta sobre Kestrel como servicio systemd en Amazon EC2, detrás de Amazon CloudFront, con base de datos MySQL 8 en Amazon RDS; la Web Application y el Landing Page se publican en AWS Amplify Hosting.
 
+El 29/11/2026 se publicaron y desplegaron las siguientes versiones:
+
+| Producto | Versión | Servicio | URL |
+| :--- | :--- | :--- | :--- |
+| Landing Page | `v1.1.0` | AWS Amplify Hosting | https://main.d2c543oob0ogxp.amplifyapp.com |
+| Web Application | `v2.1.0` | AWS Amplify Hosting | https://main.d32sst26l9v5eu.amplifyapp.com |
+| Web Services (Trazza Platform) | `v2.1.0` | Amazon CloudFront + Amazon EC2 (systemd) + Amazon RDS (MySQL 8) | https://d3mwl1okiudzcg.cloudfront.net/api/v1 |
+| Documentación de los Web Services | `v2.1.0` | Amazon CloudFront + Amazon EC2 | https://d3mwl1okiudzcg.cloudfront.net/swagger · https://d3mwl1okiudzcg.cloudfront.net/scalar/v1 |
+
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
