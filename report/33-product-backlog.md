@@ -58,7 +58,10 @@ El Product Backlog reúne 48 User Stories (incluidas 8 del Landing Page y 12 Tec
 | 47 | **US47** | Puntos de Fidelidad vía API (RESTful API) | Como Developer quiero un servicio para consultar y canjear puntos de fidelidad para que la aplicación cliente muestre el saldo y los beneficios del usuario. | 3 |
 | 48 | **US48** | Gestión de Flota vía API (RESTful API) | Como Developer quiero un servicio para registrar, actualizar y desactivar vehículos y conductores para que la aplicación cliente gestione la flota del transportista. | 3 |
 
-![Product Backlog 1](../assets/images/chapter3/product-backlog-1.jpeg)
-![Product Backlog 2](../assets/images/chapter3/product-backlog-2.jpeg)
+![Product Backlog en Jira (1/3)](../assets/images/chapter3/product-backlog-1.png)
 
-> Jira Product Backlog: [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiNGVmMmVmN2MxM2VlNDY4NmI5ODdjZjllY2JlMzY2ZjkiLCJwIjoiaiJ9](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiNGVmMmVmN2MxM2VlNDY4NmI5ODdjZjllY2JlMzY2ZjkiLCJwIjoiaiJ9)
+![Product Backlog en Jira (2/3)](../assets/images/chapter3/product-backlog-2.png)
+
+![Product Backlog en Jira (3/3)](../assets/images/chapter3/product-backlog-3.png)
+
+> Jira Product Backlog: [https://trazza.atlassian.net/jira/software/projects/SCRUM/list](https://trazza.atlassian.net/jira/software/projects/SCRUM/list)
