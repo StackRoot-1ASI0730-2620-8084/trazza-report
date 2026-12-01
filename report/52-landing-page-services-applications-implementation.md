@@ -34,7 +34,7 @@ Los aspectos del Sprint 1 son la implementación del Landing Page, el diseño de
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | L |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Medina Merma, Ingrid Melani | Grini913 | C | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
  
 #### 5.2.1.3. Sprint Backlog 1
@@ -147,7 +147,7 @@ En esta sección se presentan los líderes y colaboradores responsables de los p
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Medina Merma, Ingrid Melani | Grini913 | L | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | C | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | C | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
 
 #### 5.2.2.3. Sprint Backlog 2
@@ -158,19 +158,21 @@ El objetivo del Sprint 2 fue desplegar la primera versión del frontend de la We
 
 ![Sprint Backlog 2 en Trello](../assets/images/chapter5/trello/sprint-backlog-2.png)
 
+Las horas de cada tarea son una estimación a partir de los Story Points de sus User Stories (alrededor de 2 horas por Story Point), más el trabajo técnico de las tareas sin User Story. En total suman 64 horas para 30 Story Points.
+
 | Sprint # | Sprint 2 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **User Story** | | **Work-Item / Task** | | | | | |
 | **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-| US04, US05 | Landing Page: propuesta por segmento | T01 | Traducción y rediseño del Landing Page | Traducir el sitio al inglés, actualizar el diseño y activar el selector de idioma EN / ES. | [Pendiente] | Vite Celis, Rodrigo Matias | Done |
-| US04, US05 | Landing Page: propuesta por segmento | T02 | Fotos reales y limpieza de estilos | Reemplazar imágenes de carriers y merchants por fotos reales y depurar el CSS y el i18n. | [Pendiente] | Lozano Quispe, Fabricio Jofred | Done |
-| US03 | Inicio de Sesión de Usuario | T03 | Enlace del Landing Page a la Web App | Conectar los botones de inicio de sesión del Landing Page con la Web Application desplegada. | [Pendiente] | Vite Celis, Rodrigo Matias | Done |
-| US01, US02, US03 | Registro e inicio de sesión | T04 | Base del frontend e IAM | Crear el proyecto Vue + Vite con shared kernel, layout, router, i18n y las vistas de registro, inicio de sesión, perfil y vehículos. | [Pendiente] | Vite Celis, Rodrigo Matias | Done |
-| US08 a US13 | Matchmaking & Routing | T05 | Vistas de rutas, solicitudes y ofertas | Implementar publicación de rutas de retorno, solicitudes de flete, sugerencias de carga, búsqueda de transportistas y ofertas. | [Pendiente] | Vite Celis, Rodrigo Matias | Done |
-| US15 a US17, US24 | Service Execution & Monitoring | T06 | Vistas de viaje activo y seguimiento | Implementar viaje activo, seguimiento del envío e historiales de viajes y envíos. | [Pendiente] | Vite Celis, Rodrigo Matias | Done |
-| — | Payment & Billing: planes de suscripción | T07 | Bounded context de Billing | Implementar value objects, agregados, API, store, rutas y la vista de planes y facturación. | [Pendiente] | Lozano Quispe, Fabricio Jofred | Done |
-| — | Constraint: API simulada | T08 | Fake API con json-server | Exponer los recursos del frontend con `json-server` y apuntar `.env.production` al endpoint publicado. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
-| — | Constraint: despliegue | T09 | Despliegue del frontend en AWS Amplify | Publicar la rama `main` de `trazza-webapp` en AWS Amplify Hosting. | [Pendiente] | [Pendiente] | Done |
+| US04, US05 | Landing Page: propuesta por segmento | T01 | Traducción y rediseño del Landing Page | Traducir el sitio al inglés, actualizar el diseño y activar el selector de idioma EN / ES. | 6 | Vite Celis, Rodrigo Matias | Done |
+| US04, US05 | Landing Page: propuesta por segmento | T02 | Fotos reales y limpieza de estilos | Reemplazar imágenes de carriers y merchants por fotos reales y depurar el CSS y el i18n. | 4 | Lozano Quispe, Fabricio Jofred | Done |
+| US03 | Inicio de Sesión de Usuario | T03 | Enlace del Landing Page a la Web App | Conectar los botones de inicio de sesión del Landing Page con la Web Application desplegada. | 3 | Vite Celis, Rodrigo Matias | Done |
+| US01, US02, US03 | Registro e inicio de sesión | T04 | Base del frontend e IAM | Crear el proyecto Vue + Vite con shared kernel, layout, router, i18n y las vistas de registro, inicio de sesión, perfil y vehículos. | 10 | Vite Celis, Rodrigo Matias | Done |
+| US08 a US13 | Matchmaking & Routing | T05 | Vistas de rutas, solicitudes y ofertas | Implementar publicación de rutas de retorno, solicitudes de flete, sugerencias de carga, búsqueda de transportistas y ofertas. | 14 | Vite Celis, Rodrigo Matias | Done |
+| US15 a US17, US24 | Service Execution & Monitoring | T06 | Vistas de viaje activo y seguimiento | Implementar viaje activo, seguimiento del envío e historiales de viajes y envíos. | 10 | Vite Celis, Rodrigo Matias | Done |
+| — | Payment & Billing: planes de suscripción | T07 | Bounded context de Billing | Implementar value objects, agregados, API, store, rutas y la vista de planes y facturación. | 8 | Lozano Quispe, Fabricio Jofred | Done |
+| — | Constraint: API simulada | T08 | Fake API con json-server | Exponer los recursos del frontend con `json-server` y apuntar `.env.production` al endpoint publicado. | 5 | Peñaranda Caldas, Gabriel Augusto | Done |
+| — | Constraint: despliegue | T09 | Despliegue del frontend en AWS Amplify | Publicar la rama `main` de `trazza-webapp` en AWS Amplify Hosting. | 4 | [Pendiente] | Done |
 
 #### 5.2.2.4. Development Evidence for Sprint Review
 
@@ -315,25 +317,27 @@ El objetivo del Sprint 3 fue implementar y desplegar los Web Services e integrar
 
 ![Sprint Backlog 3 en Trello](../assets/images/chapter5/trello/sprint-backlog-3.png)
 
+Las horas de cada tarea son una estimación a partir de los Story Points de sus User Stories (alrededor de 2 horas por Story Point), más el trabajo técnico de las tareas sin User Story. En total suman 140 horas para 65 Story Points.
+
 | Sprint # | Sprint 3 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **User Story** | | **Work-Item / Task** | | | | | |
 | **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-| — | Constraint: Shared Kernel | T01 | Shared Kernel de la API | Implementar `AggregateRoot`, `Result<T>`, `Money`, `LimaCalendar`, unit of work, repositorio base, interceptores, convenciones snake_case y kebab-case y `ProblemDetails` localizados. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
-| US06, US07 | Autenticación y registro vía API | T02 | IAM & Profiles en la API | Implementar registro, inicio de sesión con JWT y refresh token, y la gestión de vehículos, conductores y direcciones guardadas. | [Pendiente] | Checalla Apaza, Emanuel Renato | Done |
-| US26 | Validación de Identidad (KYC) | T03 | Verificación de identidad simulada | Guardar la identidad cifrada (AES-GCM) y verificarla contra un proveedor RENIEC simulado. | [Pendiente] | Checalla Apaza, Emanuel Renato | Done |
-| US14 | Consulta de Rutas Disponibles vía API | T04 | Matchmaking & Routing en la API | Implementar rutas de retorno, solicitudes de envío, búsqueda, sugerencias por corredor y propuestas de match. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
-| US29 | Mensajería Integrada (Chat) | T05 | Mensajes dentro de la propuesta | Exponer el envío, la lectura y el listado de mensajes de cada propuesta de match. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
-| US18 | Registro de Ubicación GPS vía API | T06 | Service Execution & Monitoring en la API | Implementar el ciclo de vida del viaje, los puntos de tracking, las incidencias y el listado de dispositivos IoT. | [Pendiente] | Medina Merma, Ingrid Melani | Done |
-| US30 | Alerta de Desvío en Ruta | T07 | Alertas de desvío y simulador GPS | Generar alertas cuando el vehículo sale del corredor de la ruta y añadir un simulador GPS para probar el seguimiento. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
-| US28, US31 | Lucro cesante y confirmación de pago | T08 | Payment & Billing en la API | Implementar planes, suscripciones con pago simulado, liquidaciones de flete y compensaciones por cancelación. | [Pendiente] | Lozano Quispe, Fabricio Jofred | Done |
-| US22 | Registro de Calificaciones vía API | T09 | Loyalty & Reputation en la API | Implementar calificaciones mutuas, resumen de reputación y puntos de fidelidad con canjes. | [Pendiente] | Vite Celis, Rodrigo Matias | Done |
-| US06, US07 | Autenticación y registro vía API | T10 | Integración de IAM en la Web App | Reemplazar `json-server` por la API, autenticar con JWT, refrescar la sesión ante un 401 y completar perfil, conductores y direcciones. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
-| US14, US29 | Matchmaking en la Web App | T11 | Integración de Matchmaking | Consumir los endpoints de rutas, solicitudes y propuestas desde la Web App. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
-| US18, US30 | Seguimiento en la Web App | T12 | Viajes y mapas en vivo | Añadir mapas con Leaflet, la vista de viajes y el seguimiento en vivo. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
-| US28, US31 | Billing en la Web App | T13 | Integración de Billing | Añadir las vistas de planes, suscripciones y liquidaciones conectadas a la API. | [Pendiente] | Lozano Quispe, Fabricio Jofred | Done |
-| US22 | Reputación en la Web App | T14 | Integración de Loyalty & Reputation | Rehacer el store, la API, el diálogo de calificación y añadir la vista de puntos de fidelidad. | [Pendiente] | Vite Celis, Rodrigo Matias | Done |
-| — | Constraint: despliegue | T15 | Despliegue de la API y la Web App | Publicar la API detrás de Amazon CloudFront con base de datos MySQL en Amazon RDS, y la Web App en AWS Amplify. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done |
+| — | Constraint: Shared Kernel | T01 | Shared Kernel de la API | Implementar `AggregateRoot`, `Result<T>`, `Money`, `LimaCalendar`, unit of work, repositorio base, interceptores, convenciones snake_case y kebab-case y `ProblemDetails` localizados. | 10 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US06, US07 | Autenticación y registro vía API | T02 | IAM & Profiles en la API | Implementar registro, inicio de sesión con JWT y refresh token, y la gestión de vehículos, conductores y direcciones guardadas. | 10 | Checalla Apaza, Emanuel Renato | Done |
+| US26 | Validación de Identidad (KYC) | T03 | Verificación de identidad simulada | Guardar la identidad cifrada (AES-GCM) y verificarla contra un proveedor RENIEC simulado. | 8 | Checalla Apaza, Emanuel Renato | Done |
+| US14 | Consulta de Rutas Disponibles vía API | T04 | Matchmaking & Routing en la API | Implementar rutas de retorno, solicitudes de envío, búsqueda, sugerencias por corredor y propuestas de match. | 14 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US29 | Mensajería Integrada (Chat) | T05 | Mensajes dentro de la propuesta | Exponer el envío, la lectura y el listado de mensajes de cada propuesta de match. | 6 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US18 | Registro de Ubicación GPS vía API | T06 | Service Execution & Monitoring en la API | Implementar el ciclo de vida del viaje, los puntos de tracking, las incidencias y el listado de dispositivos IoT. | 12 | Medina Merma, Ingrid Melani | Done |
+| US30 | Alerta de Desvío en Ruta | T07 | Alertas de desvío y simulador GPS | Generar alertas cuando el vehículo sale del corredor de la ruta y añadir un simulador GPS para probar el seguimiento. | 10 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US28, US31 | Lucro cesante y confirmación de pago | T08 | Payment & Billing en la API | Implementar planes, suscripciones con pago simulado, liquidaciones de flete y compensaciones por cancelación. | 12 | Lozano Quispe, Fabricio Jofred | Done |
+| US22 | Registro de Calificaciones vía API | T09 | Loyalty & Reputation en la API | Implementar calificaciones mutuas, resumen de reputación y puntos de fidelidad con canjes. | 8 | Vite Celis, Rodrigo Matias | Done |
+| US06, US07 | Autenticación y registro vía API | T10 | Integración de IAM en la Web App | Reemplazar `json-server` por la API, autenticar con JWT, refrescar la sesión ante un 401 y completar perfil, conductores y direcciones. | 8 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US14, US29 | Matchmaking en la Web App | T11 | Integración de Matchmaking | Consumir los endpoints de rutas, solicitudes y propuestas desde la Web App. | 10 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US18, US30 | Seguimiento en la Web App | T12 | Viajes y mapas en vivo | Añadir mapas con Leaflet, la vista de viajes y el seguimiento en vivo. | 10 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US28, US31 | Billing en la Web App | T13 | Integración de Billing | Añadir las vistas de planes, suscripciones y liquidaciones conectadas a la API. | 8 | Lozano Quispe, Fabricio Jofred | Done |
+| US22 | Reputación en la Web App | T14 | Integración de Loyalty & Reputation | Rehacer el store, la API, el diálogo de calificación y añadir la vista de puntos de fidelidad. | 6 | Vite Celis, Rodrigo Matias | Done |
+| — | Constraint: despliegue | T15 | Despliegue de la API y la Web App | Publicar la API detrás de Amazon CloudFront con base de datos MySQL en Amazon RDS, y la Web App en AWS Amplify. | 8 | Peñaranda Caldas, Gabriel Augusto | Done |
 
 #### 5.2.3.4. Development Evidence for Sprint Review
 
