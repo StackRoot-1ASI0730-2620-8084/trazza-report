@@ -19,7 +19,7 @@ A continuación, se listan progresivamente los enlaces a las exposiciones corres
 | **AV1** | Exposición Sprint Review AV1 | https://tinyurl.com/mrxzz2yd |
 | **TB1** | Exposición Sprint Review TB1 | https://tinyurl.com/457ck4x6 |
 | **AV2** | Exposición Sprint Review AV2 | https://tinyurl.com/2e76c6n3 |
-| **TB2** | Exposición Release Review TB2 |  |
+| **TB2** | Exposición Release Review TB2 | [upc-pre-202620-1asi0730-8084-StackRoot-expo-tb2.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBGadibirvQSY2QcjjY_jZ2AcA6jHfHPPKHhAb6oGzJysE?e=IL16Cc&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 
 ## Anexo D. Formato para Evaluación de User Experience según Heurísticas
 
