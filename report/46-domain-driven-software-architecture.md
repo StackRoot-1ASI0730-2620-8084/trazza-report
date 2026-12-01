@@ -2,7 +2,7 @@
 
 ### 4.6.1. Design-Level Event Storming
 
-El Design-Level Event Storming parte del Big Picture Event Storming (sección 2.4) y lo profundiza desde la perspectiva de Domain-Driven Design, modelando cómo operará el negocio con la plataforma Trazza en funcionamiento (To-Be). Para cada fase (Onboarding, Emparejamiento, Ejecución y monitoreo, y Cierre), el equipo tradujo los puntos de dolor del As-Is en comandos, eventos, políticas, read models y sistemas externos, para luego agrupar comandos y eventos en agregados y delimitar los Bounded Contexts. La sesión se realizó en FigJam, con [completar: número] integrantes, durante [completar: duración], el [completar: fecha].
+El Design-Level Event Storming parte del Big Picture Event Storming (sección 2.4) y lo profundiza desde la perspectiva de Domain-Driven Design, modelando cómo operará el negocio con la plataforma Trazza en funcionamiento (To-Be). Para cada fase (Onboarding, Emparejamiento, Ejecución y monitoreo, y Cierre), el equipo tradujo los puntos de dolor del As-Is en comandos, eventos, políticas, read models y sistemas externos, para luego agrupar comandos y eventos en agregados y delimitar los Bounded Contexts. La sesión se realizó de forma colaborativa en FigJam con la participación de los integrantes del equipo StackRoot.
 
 ![Design-Level Event Storming 1](../assets/images/chapter4/domain-drive-architecture/design-level-event-storming-1.png)
 <p align="center"><em>Figura 4.6.1.1. Fases de Onboarding y Emparejamiento. Fuente: elaboración propia.</em></p>
