@@ -1,0 +1,101 @@
+@startuml Trazza_Database_Diagram_Payment_Billing_Bounded_Context
+title Trazza - Database Diagram - Payment & Billing Bounded Context
+hide circle
+hide methods
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 6
+skinparam dpi 150
+skinparam ArrowColor #444444
+
+entity "plans" as plans #D9E4EC ##306B99 {
+  * id : smallint <<PK>>
+  --
+  * code : varchar(30) <<UQ>>
+  * name : varchar(100)
+  * monitoring_type : varchar(20)
+  * pricing_unit : varchar(20)
+  * price : decimal(10,2)
+  * currency : char(3)
+  * billing_period : varchar(20)
+  * min_vehicles : tinyint
+    max_vehicles : tinyint
+  * is_active : boolean
+}
+
+entity "subscriptions" as subscriptions #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * plan_id : smallint <<FK>>
+  * status : varchar(20)
+  * current_period_start : timestamp
+  * current_period_end : timestamp
+    gateway_subscription_id : varchar(100)
+    cancelled_at : timestamp
+  * created_at : timestamp
+}
+
+entity "subscription_vehicles" as subscription_vehicles #D9E4EC ##306B99 {
+  * subscription_id : bigint <<PK,FK>>
+  * vehicle_id : bigint <<PK,FK>>
+  --
+  * added_at : timestamp
+}
+
+entity "subscription_payments" as subscription_payments #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * subscription_id : bigint <<FK>>
+  * amount : decimal(10,2)
+  * currency : char(3)
+  * status : varchar(20)
+    gateway_payment_id : varchar(100)
+    paid_at : timestamp
+  * created_at : timestamp
+}
+
+entity "freight_settlements" as freight_settlements #D9E4EC ##306B99 {
+  * trip_id : bigint <<PK,FK>>
+  --
+  * amount : decimal(10,2)
+  * currency : char(3)
+    merchant_marked_paid_at : timestamp
+    carrier_confirmed_at : timestamp
+    external_reference : varchar(100)
+}
+
+entity "cancellation_compensations" as cancellation_compensations #D9E4EC ##306B99 {
+  * trip_id : bigint <<PK,FK>>
+  --
+  * amount : decimal(10,2)
+  * currency : char(3)
+  * status : varchar(20)
+  * created_at : timestamp
+    settled_at : timestamp
+}
+
+entity "trips" as trips #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "users" as users #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "vehicles" as vehicles #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+users ||--o{ subscriptions : user_id
+plans ||--o{ subscriptions : plan_id
+subscriptions ||--o{ subscription_vehicles : subscription_id
+vehicles ||--o{ subscription_vehicles : vehicle_id
+subscriptions ||--o{ subscription_payments : subscription_id
+trips ||--o| freight_settlements : trip_id
+trips ||--o| cancellation_compensations : trip_id
+@enduml

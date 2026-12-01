@@ -5,156 +5,135 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (StackRoot): conne
         # ---------------------------------------------------------------
         # People
         # ---------------------------------------------------------------
-        carrier = person "Ground Freight Carrier" "Independent driver or owner of a small fleet. Publishes return routes and available capacity, accepts loads, negotiates the rate and receives payment." "Person"
-        entrepreneur = person "Small / Medium Entrepreneur" "Owner of an MSME who posts shipment requests, looks for reliable carriers, tracks their goods, pays for the service and rates it." "Person"
+        carrier = person "Ground Freight Carrier" "Independent driver or owner of a small fleet. Publishes return routes, receives compatible loads, negotiates the rate, shares the vehicle location and confirms the freight payment." "Person"
+        entrepreneur = person "Small / Medium Entrepreneur" "Owner of an MSME who posts shipment requests, reviews compatible carriers, tracks the goods, registers the freight payment and rates the service." "Person"
 
         # ---------------------------------------------------------------
-        # External systems
+        # External systems (all called from the user's browser)
         # ---------------------------------------------------------------
-        maps = softwareSystem "Google Maps Platform" "Provides maps, geocoding and traffic data to plan and display routes." "External"
-        kyc = softwareSystem "Identity Validation Service (KYC)" "Validates carriers' national ID (DNI) during registration." "External"
-        notifications = softwareSystem "Email and Notification Service" "Sends emails and push notifications to users." "External"
-        paymentGw = softwareSystem "Payment Gateway" "Processes card and digital wallet payments and confirms their status to the platform." "External"
-        invoicing = softwareSystem "Electronic Invoicing Service (OSE/SUNAT)" "Validates and registers electronic receipts issued by the platform (future scope)." "External,Future"
-        gps = softwareSystem "GPS / IoT Devices" "Hardware installed in the vehicle that reports location and cargo status, even with intermittent connectivity (future scope)." "External,Future"
+        osmTiles = softwareSystem "OpenStreetMap Tile Service" "Provides the map tiles rendered by Leaflet." "External"
+        nominatim = softwareSystem "Nominatim (OpenStreetMap)" "Geocodes addresses and reverse-geocodes points in Lima." "External"
+        osrm = softwareSystem "OSRM" "Calculates the street route drawn between two points." "External"
 
         # ---------------------------------------------------------------
         # Software system: Trazza Platform
         # ---------------------------------------------------------------
-        trazza = softwareSystem "Trazza Platform" "Platform that matches carriers' idle capacity with entrepreneurs' shipments, optimizes routes, enables real-time cargo tracking and handles payments and receipts through an external payment gateway." {
+        trazza = softwareSystem "Trazza Platform" "Matches carriers' return trips with entrepreneurs' shipments by corridor and distance, tracks trips in real time with deviation alerts, and records freight settlements, subscriptions and ratings. It does not process the freight payment." {
 
-            landing = container "Landing Page" "Static website presenting the value proposition for each segment (carrier and entrepreneur), testimonials, and links to sign up and log in." "HTML, CSS, JavaScript (deployed on AWS Amplify)" "Static Site"
+            landing = container "Landing Page" "Static website with the value proposition for each segment, plans, testimonials, legal pages and links to sign up and sign in. English (en-US) by default, Spanish (es-419) optional." "HTML5, CSS3, JavaScript (AWS Amplify Hosting)" "Static Site"
 
-            webapp = container "Web Application" "Single-Page Application that runs in the user's browser and delivers all of Trazza's functionality." "Vue.js, JavaScript (deployed on AWS Amplify)" "Web Browser" {
+            webapp = container "Web Application" "Single-Page Application with all of Trazza's functionality for carriers and merchants. English (en-US) by default, Spanish (es-419) optional." "Vue 3, JavaScript, Vite, PrimeVue (Material), Leaflet (AWS Amplify Hosting)" "Web Browser" {
 
-                webIam = component "IAM & Profiles (Frontend)" "Sign up, login, carrier and entrepreneur profiles, fleet management and identity validation." "Vue.js Bounded Context Module"
-                webMatch = component "Matchmaking & Routing (Frontend)" "Return route publishing, shipment requests, load suggestions, search, negotiation and chat." "Vue.js Bounded Context Module"
-                webMonitor = component "Service Execution & Monitoring (Frontend)" "Pickup and delivery confirmation, live map, browser geolocation sharing, route deviation alerts, trip history and incident reporting." "Vue.js Bounded Context Module"
-                webPayment = component "Payment & Billing (Frontend)" "Payment of the agreed rate, payment status, payment history and receipts." "Vue.js Bounded Context Module"
-                webReputation = component "Loyalty & Reputation (Frontend)" "Carrier and entrepreneur ratings and reputation display." "Vue.js Bounded Context Module"
+                webIam = component "IAM & Profiles (Frontend)" "Sign up, sign in with JWT and refresh token, profile, identity verification, vehicles, drivers and saved addresses." "Vue Bounded Context Module"
+                webMatch = component "Matchmaking & Routing (Frontend)" "Return routes, shipment requests, compatible loads and routes, offers and chat." "Vue Bounded Context Module"
+                webMonitor = component "Service Execution & Monitoring (Frontend)" "Trips, live map, GPS simulator (phone or IoT), deviation alerts, incidents and IoT devices." "Vue Bounded Context Module"
+                webBilling = component "Payment & Billing (Frontend)" "Plans and subscriptions, freight settlements and cancellation compensations." "Vue Bounded Context Module"
+                webReputation = component "Loyalty & Reputation (Frontend)" "Ratings after each trip and loyalty points." "Vue Bounded Context Module"
+                webShared = component "Shared Kernel (Frontend)" "Layout, i18n, HTTP client (BaseApi with JWT and Accept-Language), map components, Nominatim geocoding and OSRM routing adapters." "Vue Shared Module"
             }
 
-            api = container "API Application" "RESTful backend service that exposes Trazza's business logic, secures routes with JWT, and runs the matching engine and routing algorithms." "C#, ASP.NET Core (deployed on AWS EC2)" "API" {
+            api = container "API Application" "RESTful Web Services organized by DDD bounded contexts with CQRS. Secured with JWT, localized in en-US and es-419, documented with OpenAPI (Swagger UI and Scalar)." "C# 14, ASP.NET Core (.NET 10), Entity Framework Core (AWS EC2 behind Amazon CloudFront)" "API" {
 
-                apiIam = component "IAM & Profiles" "Registration, JWT authentication, password hashing, profiles, vehicles and identity validation (KYC)." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiMatch = component "Matchmaking & Routing" "Core Domain: manages return routes and shipment requests, runs the AI matching engine, computes routes (Dijkstra, TSP, Backtracking, BFS) and handles negotiation and chat." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiMonitor = component "Service Execution & Monitoring" "Manages the trip lifecycle, receives location coordinates (browser geolocation now, GPS/IoT devices in the future), detects route deviations and records cargo incidents." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiPayment = component "Payment & Billing" "Registers payment transactions for completed trips, integrates with the payment gateway and issues receipts." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiReputation = component "Loyalty & Reputation" "Records ratings between users and maintains each user's reputation summary." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiNotif = component "Notifications" "Generates and sends notifications for business events (matches, proposals, status changes, payments, alerts)." "ASP.NET Core Cross-cutting Service"
+                apiIam = component "IAM & Profiles" "Registration, JWT and refresh tokens, BCrypt password hashing, encrypted personal data, simulated RENIEC identity verification, carrier and merchant profiles, vehicles, drivers and saved addresses." "ASP.NET Core Bounded Context"
+                apiMatch = component "Matchmaking & Routing" "Core domain: return routes, shipment requests, compatibility by pickup window and distance (25 km by default), match proposals and chat messages." "ASP.NET Core Bounded Context"
+                apiMonitor = component "Service Execution & Monitoring" "Trip lifecycle, GPS tracking points from the phone or a simulated IoT device, deviation alerts beyond 2 km from the corridor, incidents and the IoT device stock." "ASP.NET Core Bounded Context"
+                apiBilling = component "Payment & Billing" "Plans, subscriptions with simulated payment, freight settlements registered by the merchant and confirmed by the carrier, and cancellation compensations." "ASP.NET Core Bounded Context"
+                apiReputation = component "Loyalty & Reputation" "Mutual ratings after a completed trip, reputation summary and loyalty points ledger." "ASP.NET Core Bounded Context"
+                apiShared = component "Shared Kernel" "Value objects, unit of work, mediator pipeline (Cortex.Mediator), RFC 9457 ProblemDetails, localization and OpenAPI." "ASP.NET Core Shared Kernel"
             }
 
-            db = container "Database" "Stores users, profiles, vehicles, return routes, requests, negotiations, trips, incidents, payments, receipts and ratings." "MySQL (AWS RDS)" "Database"
+            db = container "Database" "Stores users, profiles, fleet, routes, shipment requests, proposals, messages, trips, tracking points, alerts, incidents, plans, subscriptions, settlements, compensations, ratings and loyalty points." "MySQL 8 (Amazon RDS)" "Database"
         }
 
         # ---------------------------------------------------------------
         # Relationships: Context
         # ---------------------------------------------------------------
-        carrier -> trazza "Publishes return routes, receives suggested loads, negotiates rates, confirms pickup and delivery and receives payment"
-        entrepreneur -> trazza "Requests shipments, searches for carriers, tracks goods, pays for the service and rates it"
-
-        trazza -> maps "Retrieves maps, geocoding and traffic" "HTTPS/JSON"
-        trazza -> kyc "Validates carriers' national ID" "HTTPS/JSON"
-        trazza -> notifications "Requests emails and notifications to be sent" "HTTPS/JSON"
-        trazza -> paymentGw "Requests charges and receives payment confirmations" "HTTPS/JSON"
-        trazza -> invoicing "Sends electronic receipts for validation (future)" "HTTPS/JSON"
-        gps -> trazza "Reports location and cargo status" "HTTPS/JSON"
-        notifications -> carrier "Sends emails and notifications"
-        notifications -> entrepreneur "Sends emails and notifications"
+        carrier -> trazza "Publishes return routes, negotiates loads, shares location and confirms payments"
+        entrepreneur -> trazza "Publishes shipment requests, negotiates, tracks goods, registers payments and rates the service"
+        trazza -> osmTiles "Loads map tiles" "HTTPS"
+        trazza -> nominatim "Geocodes addresses" "HTTPS/JSON"
+        trazza -> osrm "Requests street routes" "HTTPS/JSON"
 
         # ---------------------------------------------------------------
         # Relationships: Containers
         # ---------------------------------------------------------------
-        carrier -> landing "Learns about the platform's benefits" "HTTPS"
-        entrepreneur -> landing "Learns about the platform's benefits" "HTTPS"
-        carrier -> webapp "Manages routes, loads, trips and payments" "HTTPS"
-        entrepreneur -> webapp "Manages shipments, tracks goods and pays" "HTTPS"
-
-        landing -> webapp "Redirects to sign up and login" "HTTPS"
-        webapp -> api "Consumes business services" "JSON/HTTPS (REST + JWT)"
-        api -> db "Reads and writes data" "SQL/TCP (EF Core)"
-        webapp -> maps "Renders maps and routes in the browser" "HTTPS/JavaScript"
-        webapp -> paymentGw "Tokenizes payment data in the browser" "HTTPS/JavaScript"
-        api -> maps "Retrieves distances, times and geocoding" "HTTPS/JSON"
-        api -> kyc "Validates carriers' national ID" "HTTPS/JSON"
-        api -> notifications "Requests notifications to be sent" "HTTPS/JSON"
-        api -> paymentGw "Creates charges and queries payment status" "HTTPS/JSON"
-        paymentGw -> api "Confirms payment status (webhook)" "HTTPS/JSON"
-        api -> invoicing "Sends electronic receipts for validation (future)" "HTTPS/JSON"
-        gps -> api "Reports GPS coordinates and cargo status" "HTTPS/JSON"
+        carrier -> landing "Learns about the benefits and plans" "HTTPS"
+        entrepreneur -> landing "Learns about the benefits" "HTTPS"
+        carrier -> webapp "Manages routes, offers, trips and plans" "HTTPS"
+        entrepreneur -> webapp "Manages shipments, offers, trips and settlements" "HTTPS"
+        landing -> webapp "Redirects to sign up and sign in" "HTTPS"
+        webapp -> landing "Links to the Terms & Conditions and Privacy Policy" "HTTPS"
+        webapp -> api "Consumes the RESTful Web Services" "JSON/HTTPS (REST + JWT)"
+        api -> db "Reads and writes data" "MySQL protocol (EF Core)"
+        webapp -> osmTiles "Loads map tiles with Leaflet" "HTTPS"
+        webapp -> nominatim "Geocodes addresses" "HTTPS/JSON"
+        webapp -> osrm "Requests street routes" "HTTPS/JSON"
 
         # ---------------------------------------------------------------
-        # Relationships: Web Application components (frontend)
+        # Relationships: Web Application components
         # ---------------------------------------------------------------
-        webIam -> api "Sign up, login, profiles and fleet" "JSON/HTTPS (REST + JWT)"
-        webMatch -> api "Routes, requests, suggestions, negotiation and chat" "JSON/HTTPS (REST + JWT)"
-        webMonitor -> api "Trip status, browser geolocation, alerts and incidents" "JSON/HTTPS (REST + JWT)"
-        webPayment -> api "Payments and receipts" "JSON/HTTPS (REST + JWT)"
-        webReputation -> api "Ratings and reputation" "JSON/HTTPS (REST + JWT)"
-        webMatch -> maps "Displays routes and pickup and delivery points" "HTTPS/JavaScript"
-        webMonitor -> maps "Displays the vehicle's location on the map" "HTTPS/JavaScript"
-        webPayment -> paymentGw "Tokenizes payment data in the browser" "HTTPS/JavaScript"
-
-        # Session dependency: the consumer modules read the session from IAM
-        webMatch -> webIam "Reads the authenticated user's session and role"
-        webMonitor -> webIam "Reads the authenticated user's session and role"
-        webPayment -> webIam "Reads the authenticated user's session and role"
-        webReputation -> webIam "Reads the authenticated user's session and role"
-
-        # Business flow between modules
-        webMatch -> webMonitor "Starts tracking once the rate is agreed"
-        webMonitor -> webPayment "Enables payment when delivery is confirmed"
-        webMonitor -> webReputation "Enables rating when the trip is completed"
+        webIam -> api "Authentication, users and fleet" "JSON/HTTPS (REST + JWT)"
+        webMatch -> api "Routes, requests, proposals and messages" "JSON/HTTPS (REST + JWT)"
+        webMonitor -> api "Trips, tracking points, alerts, incidents and IoT devices" "JSON/HTTPS (REST + JWT)"
+        webBilling -> api "Plans, subscriptions, settlements and compensations" "JSON/HTTPS (REST + JWT)"
+        webReputation -> api "Ratings and loyalty points" "JSON/HTTPS (REST + JWT)"
+        webMatch -> webShared "Uses map components and geocoding"
+        webMonitor -> webShared "Uses the live map and street routes"
+        webMatch -> webIam "Reads the session and the active role"
+        webMonitor -> webIam "Reads the session and the active role"
+        webBilling -> webIam "Reads the session and the fleet"
+        webReputation -> webIam "Reads the session"
+        webShared -> osmTiles "Loads map tiles" "HTTPS"
+        webShared -> nominatim "Geocodes addresses" "HTTPS/JSON"
+        webShared -> osrm "Requests street routes" "HTTPS/JSON"
 
         # ---------------------------------------------------------------
-        # Relationships: API Application components (backend)
+        # Relationships: API Application components
         # ---------------------------------------------------------------
-        webapp -> apiIam "Registration, authentication and profiles" "JSON/HTTPS (REST + JWT)"
-        webapp -> apiMatch "Routes, requests, negotiation and chat" "JSON/HTTPS (REST + JWT)"
-        webapp -> apiMonitor "Trip tracking, geolocation and incidents" "JSON/HTTPS (REST + JWT)"
-        webapp -> apiPayment "Payments and receipts" "JSON/HTTPS (REST + JWT)"
-        webapp -> apiReputation "Ratings and reputation" "JSON/HTTPS (REST + JWT)"
-        gps -> apiMonitor "Reports GPS coordinates and cargo status" "HTTPS/JSON"
-        paymentGw -> apiPayment "Confirms payment status (webhook)" "HTTPS/JSON"
+        webapp -> apiIam "Authentication, users and fleet" "JSON/HTTPS (REST + JWT)"
+        webapp -> apiMatch "Routes, requests, proposals and messages" "JSON/HTTPS (REST + JWT)"
+        webapp -> apiMonitor "Trips, tracking points, alerts and incidents" "JSON/HTTPS (REST + JWT)"
+        webapp -> apiBilling "Plans, subscriptions, settlements and compensations" "JSON/HTTPS (REST + JWT)"
+        webapp -> apiReputation "Ratings and loyalty points" "JSON/HTTPS (REST + JWT)"
 
-        apiIam -> db "Reads and writes users, profiles and vehicles" "SQL/TCP (EF Core)"
-        apiMatch -> db "Reads and writes routes, requests and negotiations" "SQL/TCP (EF Core)"
-        apiMonitor -> db "Reads and writes trips, locations and incidents" "SQL/TCP (EF Core)"
-        apiPayment -> db "Reads and writes payment transactions and receipts" "SQL/TCP (EF Core)"
-        apiReputation -> db "Reads and writes ratings and reputation summaries" "SQL/TCP (EF Core)"
+        apiIam -> db "Users, identities, profiles, fleet and addresses" "EF Core"
+        apiMatch -> db "Routes, requests, proposals and messages" "EF Core"
+        apiMonitor -> db "Trips, tracking points, alerts, incidents and IoT devices" "EF Core"
+        apiBilling -> db "Plans, subscriptions, payments, settlements and compensations" "EF Core"
+        apiReputation -> db "Ratings and loyalty point entries" "EF Core"
 
-        apiIam -> kyc "Validates the carrier's national ID" "HTTPS/JSON"
-        apiMatch -> maps "Retrieves distances and times for the cost matrix" "HTTPS/JSON"
-        apiMonitor -> maps "Compares location against the planned route" "HTTPS/JSON"
-        apiPayment -> paymentGw "Creates charges and queries payment status" "HTTPS/JSON"
-        apiPayment -> invoicing "Sends electronic receipts for validation (future)" "HTTPS/JSON"
-
-        apiMatch -> apiIam "Queries profiles and vehicles (capacity)"
-        apiMonitor -> apiMatch "Queries the trip's agreement and route"
-        apiPayment -> apiMonitor "Verifies the trip is delivered and gets the agreed trip"
-        apiReputation -> apiMonitor "Verifies the trip is completed"
-
-        apiMatch -> apiNotif "Notifies matches and proposals"
-        apiMonitor -> apiNotif "Notifies status changes and deviation alerts"
-        apiPayment -> apiNotif "Notifies payment results and receipts"
-        apiIam -> apiNotif "Notifies identity validation result"
-        apiNotif -> notifications "Sends emails and notifications" "HTTPS/JSON"
+        apiMatch -> apiIam "Queries profiles and vehicles (ACL facade)"
+        apiMatch -> apiMonitor "Starts the trip when a proposal is accepted (ACL facade)"
+        apiMonitor -> apiMatch "Queries the agreed route and shipment (ACL facade)"
+        apiMonitor -> apiBilling "Checks the plan and IoT monitoring (ACL facade)"
+        apiMonitor -> apiReputation "Grants loyalty points for completed trips (ACL facade)"
+        apiBilling -> apiMonitor "Queries trips for settlements and compensations (ACL facade)"
+        apiReputation -> apiMonitor "Verifies the trip is completed (ACL facade)"
+        apiIam -> apiShared "Uses"
+        apiMatch -> apiShared "Uses"
+        apiMonitor -> apiShared "Uses"
+        apiBilling -> apiShared "Uses"
+        apiReputation -> apiShared "Uses"
 
         # ---------------------------------------------------------------
         # Deployment
         # ---------------------------------------------------------------
         production = deploymentEnvironment "Production" {
 
-            deploymentNode "AWS Amplify" "Static hosting and CI/CD" "AWS Amplify Hosting" {
+            deploymentNode "AWS Amplify Hosting" "Static hosting, deployed manually from a build archive" "AWS Amplify" {
                 containerInstance landing
                 containerInstance webapp
             }
 
-            deploymentNode "AWS EC2" "Application server" "Amazon EC2 (Linux)" {
-                containerInstance api
+            deploymentNode "Amazon CloudFront" "HTTPS distribution in front of the API" "Amazon CloudFront" {
+                deploymentNode "Amazon EC2" "Application server" "Amazon Linux 2023" {
+                    deploymentNode "systemd service" "Self-contained .NET 10 build running on Kestrel" "systemd" {
+                        containerInstance api
+                    }
+                }
             }
 
-            deploymentNode "AWS RDS" "Managed relational database" "Amazon RDS" {
+            deploymentNode "Amazon RDS" "Managed relational database" "Amazon RDS for MySQL 8" {
                 containerInstance db
             }
         }
@@ -202,9 +181,6 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (StackRoot): conne
             element "External" {
                 color #c0111f
                 stroke #c0111f
-            }
-            element "Future" {
-                border dashed
             }
             element "Static Site" {
                 shape folder

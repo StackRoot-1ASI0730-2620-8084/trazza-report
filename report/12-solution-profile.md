@@ -55,13 +55,13 @@ Los transportistas y empresarios de flotas en el departamento de Lima enfrentan 
 
 **Propuesta Tecnológica (Trazza)**
 
-Para hacer frente a esta problemática, StackRoot presenta **Trazza**, una plataforma logística inteligente estructurada sobre una arquitectura en la nube de AWS. El sistema está desarrollado con un backend robusto en Java, Spring Boot, y un frontend web dinámico en TypeScript con el framework Angular.
+Para hacer frente a esta problemática, StackRoot presenta **Trazza**, una plataforma logística web desplegada en la nube de AWS. La solución se compone de un Landing Page estático (HTML5, CSS3 y JavaScript), una Frontend Web Application desarrollada con Vue 3, JavaScript, Vite y la biblioteca de componentes PrimeVue sobre Material Design, y unos RESTful Web Services desarrollados con ASP.NET Core (.NET 10) en C# 14 y Entity Framework Core, que persisten la información en una base de datos relacional MySQL 8.
 
-El núcleo logístico de Trazza se potencia mediante algoritmos computacionales de optimización como Backtracking, Dijkstra, TSP y BFS, para evaluar capacidades de peso, trazar rutas eficientes y generar matrices de costos.
+El núcleo logístico de Trazza es el emparejamiento (*matchmaking*) entre rutas de retorno y solicitudes de envío. Una ruta publicada es compatible con una solicitud abierta cuando su hora de salida cae dentro de la ventana de recojo y cuando el origen de la ruta queda cerca del punto de recojo y su destino cerca del punto de entrega (por defecto, a 25 km o menos, medidos en línea recta con la fórmula de Haversine). Las sugerencias se ordenan por la suma de ambas distancias. Durante el viaje, la plataforma compara cada posición GPS con el corredor de la ruta y genera una alerta cuando el vehículo se aleja más de 2 km. Los mapas usan Leaflet con teselas de OpenStreetMap, la búsqueda de direcciones usa Nominatim y el trazado de rutas por calles usa OSRM.
 
-A nivel de escalabilidad, el producto integrará motores de Inteligencia Artificial avanzada para automatizar el emparejamiento (*matchmaking*) entre compradores y vendedores, analizando variables históricas y de proximidad para asignar la carga ideal al camión adecuado sin esfuerzo manual.
+Como visión a futuro, el producto contempla incorporar algoritmos de optimización de ruteo (por ejemplo, Dijkstra o variantes del TSP) y modelos de inteligencia artificial que aprendan de variables históricas y de proximidad para afinar el emparejamiento. Estas capacidades no forman parte de la versión actual.
 
-Y también, Trazza contempla la integración de ecosistemas IoT en las flotas para monitorear el estado físico de la carga en tránsito junto a un sistema de seguimiento GPS por hardware que garantiza la trazabilidad continua del vehículo y la mercancía, incluso en trayectos donde la conexión a internet sea intermitente.
+La plataforma ya permite registrar la ubicación del vehículo desde el teléfono del conductor o desde un dispositivo IoT, que en esta versión se simula. La integración con hardware GPS/IoT real en las flotas, capaz de operar con conectividad intermitente, queda como evolución del producto.
 
 ### 1.2.2. Lean UX Process
 
