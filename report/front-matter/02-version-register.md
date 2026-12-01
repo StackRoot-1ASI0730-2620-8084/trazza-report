@@ -26,3 +26,5 @@
 | 4.3 | 30/11/2026 | Emanuel Checalla | Actualización de los Event Storming y de algunas reglas de negocio. |
 | 4.4 | 30/11/2026 | Gabriel Peñaranda | Actualización del despliegue en AWS, solución de problemas del front matter e integración de OpenStreetMap al proyecto. |
 | 4.5 | 30/11/2026 | Gabriel Peñaranda | Actualización de la sección Video About-the-Team con la versión oficial del video, su pauta de secuencias con timing hh:mm:ss y el cuadro representativo. |
+| 4.6 | 30/11/2026 | Gabriel Peñaranda | Revisión del Capítulo 3 frente al statement y al código, imágenes de Collaboration Insights TB2, alineación de la mención a Jira, completado de los registros del Sprint 4, estimación de horas de los Sprints 2 y 3 y enlace del video de exposición TB2 en el Anexo C. |
+| 4.7 | 30/11/2026 | Gabriel Peñaranda | Registro de las entrevistas de validación (sección 5.3.2) con resúmenes, resultados por flujo y capturas, y corrección de marcadores pendientes en las secciones 4.6 y 5.2. |

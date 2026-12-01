@@ -214,7 +214,6 @@ Al cierre del Sprint 2, la Web Application quedó publicada con sus vistas princ
 | Landing Page v2 | Sitio traducido EN / ES con fotos reales y botones enlazados a la Web App. | US04, US05, US25 | Done |
 
 
-<!-- Pendiente: capturas de la Web Application del Sprint 2 en assets/images/chapter5/ -->
 
 <div align="center">
 
@@ -265,7 +264,6 @@ En el Sprint 2 el equipo trabajó en tres repositorios. En `trazza-webapp` el bo
 Los conteos consideran commits sin merges con fecha entre el 19 de septiembre y el 6 de octubre de 2026. Los Pull Requests de `trazza-report` (#7 a #12) y de `trazza-webapp` (#1) figuran a nombre de quien los abrió.
 
 
-<!-- Pendiente: capturas de GitHub Insights (Contributors) de trazza-webapp y trazza-website en el Sprint 2 -->
 <div align="center">
 
 ![Foto](../assets/images/chapter5/Sprint2/contribution.jpeg)
@@ -404,7 +402,6 @@ Al cierre del Sprint 3, la Web Application quedó integrada con los Web Services
 | Calificaciones y fidelidad | Calificación mutua tras el viaje, resumen de reputación y puntos de fidelidad. | US22 | Done |
 
 
-<!-- Pendiente: capturas de la Web Application del Sprint 3 en assets/images/chapter5/ -->
 <div align="center">
 
 ![Foto](../assets/images/chapter5/Sprint3/WebApp/1.png)
@@ -483,7 +480,6 @@ Los Web Services se documentaron con OpenAPI y se publican de forma interactiva 
 | `/api/v1/health` | GET | Estado de la API y de la conexión con la base de datos. | Scalar · tag Health |
 
 
-<!-- Pendiente: capturas de Scalar (listado de endpoints y una petición de ejemplo) en assets/images/chapter5/ -->
 
 <div align="center">
 
@@ -547,7 +543,6 @@ En el Sprint 3 el equipo trabajó en `trazza-platform` y `trazza-webapp` con Git
 Los conteos consideran commits sin merges con fecha entre el 7 de octubre y el 13 de noviembre de 2026. Los Pull Requests figuran a nombre de quien los abrió.
 
 
-<!-- Pendiente: capturas de GitHub Insights (Contributors y Network) de trazza-platform y trazza-webapp en el Sprint 3 -->
 
 <div align="center">
 

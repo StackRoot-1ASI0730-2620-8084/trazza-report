@@ -87,54 +87,62 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
 
 ### 5.3.2. Registro de Entrevistas. 
 
-En esta sección se registran las entrevistas de validación realizadas con usuarios de cada segmento objetivo, siguiendo el guion de la sección 5.3.1. Cada entrevistado recorrió el Landing Page y la Web Application desplegada (sección 5.2.3.7) mientras pensaba en voz alta.
+En esta sección se registran las entrevistas de validación realizadas con usuarios de cada segmento objetivo, siguiendo el guion de la sección 5.3.1. Cada entrevistado revisó el Landing Page y la Web Application desplegada y luego respondió las preguntas del guion. Las cinco sesiones se encuentran en un único video publicado en Microsoft Stream; las columnas Inicio y Duración indican el tramo de cada entrevista dentro de ese video.
+
+**Video de las entrevistas de validación:** [upc-pre-202620-1asi0730-8084-StackRoot-validation-interviews.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQCVZBrnSovDQKnHuKnuxwg4AceYP86IepQadklEuBnUThI?e=uX2Y0b)
 
 **Segmento 1: Transportistas de carga terrestre (Carrier)**
 
-| # | Nombres y Apellidos | Edad | Distrito | Screenshot | URL del video (Microsoft Stream) | Inicio | Duración |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente: captura] | [Pendiente: URL] | [Pendiente] | [Pendiente] |
-| 2 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente: captura] | [Pendiente: URL] | [Pendiente] | [Pendiente] |
-| 3 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente: captura] | [Pendiente: URL] | [Pendiente] | [Pendiente] |
+| # | Nombres y Apellidos | Perfil | Entrevistador | Inicio | Duración |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Bruno Villena | Transportista independiente; tiene un camión junto con su padre desde hace dos años. | Peñaranda Caldas, Gabriel Augusto | 00:00 | 05:00 |
+| 2 | Luis Jordan López Calle | Transportista que opera en Lima. | Peñaranda Caldas, Gabriel Augusto | 05:00 | 05:20 |
+| 3 | Renzo Calvo Yalan | Conductor de 25 años de San Martín de Porres que trabaja para una empresa de transporte. | Medina Merma, Ingrid Melani | 10:20 | 04:20 |
+
+![Entrevista de validación con Bruno Villena](../assets/images/chapter5/validation-interviews/entrevista-1.jpg)
+
+![Entrevista de validación con Luis Jordan López Calle](../assets/images/chapter5/validation-interviews/entrevista-2.jpg)
+
+![Entrevista de validación con Renzo Calvo Yalan](../assets/images/chapter5/validation-interviews/entrevista-3.jpg)
 
 **Segmento 2: Pequeños y medianos emprendedores (Merchant)**
 
-| # | Nombres y Apellidos | Edad | Distrito | Screenshot | URL del video (Microsoft Stream) | Inicio | Duración |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente: captura] | [Pendiente: URL] | [Pendiente] | [Pendiente] |
-| 2 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente: captura] | [Pendiente: URL] | [Pendiente] | [Pendiente] |
-| 3 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente: captura] | [Pendiente: URL] | [Pendiente] | [Pendiente] |
+| # | Nombres y Apellidos | Perfil | Entrevistador | Inicio | Duración |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Almendra Lucía Lavi Cuyubamba | Encargada de operaciones en una empresa de tecnología que envía laptops a sus clientes; participó también en las entrevistas de needfinding. | Peñaranda Caldas, Gabriel Augusto | 14:40 | 08:15 |
+| 2 | Evelyn Caldas | Emprendedora que comercializa joyas, bisutería y cremas, con clientes que le piden pedidos de volumen. | Peñaranda Caldas, Gabriel Augusto | 22:55 | 05:05 |
+
+![Entrevista de validación con Almendra Lucía Lavi Cuyubamba](../assets/images/chapter5/validation-interviews/entrevista-4.jpg)
+
+![Entrevista de validación con Evelyn Caldas](../assets/images/chapter5/validation-interviews/entrevista-5.jpg)
 
 **Resúmenes de Entrevistas**
 
-*Resumen de entrevista 1 (Segmento 1):* [Pendiente: perfil del entrevistado, respuestas a las 8 preguntas, dónde dudó o se equivocó y qué valoró.]
+*Resumen de entrevista 1 (Segmento 1), Bruno Villena:* Bruno consigue sus servicios publicando en Marketplace, lo que no siempre le genera trabajo. Al elegir un cliente valora por igual el precio y que la persona sea confiable. Calificó la facilidad de uso de Trazza con 5 de 5: la información le pareció muy bien organizada y destacó el mapa con los puntos de recojo y entrega; estimó que en una o dos horas dominaría toda la aplicación. Recomendó agregar filtros de cargas por tipo de camión, peso y zona, y mostrar cuánto ganaría frente al gasto estimado en combustible y peajes. Afirmó que la aplicación le gustó bastante, que la recomendaría a otros transportistas y que empezaría con el plan de monitoreo de 50 USD para luego evaluar un plan mayor.
 
-*Resumen de entrevista 2 (Segmento 1):* [Pendiente]
+*Resumen de entrevista 2 (Segmento 1), Luis Jordan López Calle:* Luis explicó con sus propias palabras que Trazza conecta a transportistas que regresan vacíos con emprendedores que necesitan enviar carga en Lima, sin cobrar comisión por flete, lo que confirma que la propuesta de valor del Landing Page se entiende. Lo que más le llamó la atención fue la ausencia de comisión y las cargas compatibles con su ruta. Encontró claros los campos de la ruta de retorno y sugirió autocompletado de direcciones y ventanas de horario flexibles. Para decidir sobre una carga pidió ver distancia o desvío real, peso o volumen, horario, monto, fotos de la carga y la calificación del emprendedor. Le pareció aceptable compartir su ubicación solo durante el viaje y afirmó que usaría Trazza para llenar sus retornos, valorando que centralice el mapa, el seguimiento y el historial en lugar de depender de grupos o contactos.
 
-*Resumen de entrevista 3 (Segmento 1):* [Pendiente]
+*Resumen de entrevista 3 (Segmento 1), Renzo Calvo Yalan:* Renzo entendió que Trazza está dirigida a los transportistas. Le motivó que hoy no exista una plataforma así, entendió el registro por completo y consideró que los campos para publicar una ruta de retorno son muy claros y puntuales. Sugirió mostrar el peso de cada carga sugerida. Entendió los botones del viaje y le pareció útil compartir su ubicación. Para confiar en un emprendedor valoraría comunicarse con él dentro de la plataforma y ver su cuenta verificada y su historial con otros transportistas. Señaló que hoy trabaja para una empresa que le asigna las rutas, por lo que vería Trazza como una forma de tomar trabajos independientes.
 
-*Resumen de entrevista 1 (Segmento 2):* [Pendiente]
+*Resumen de entrevista 1 (Segmento 2), Almendra Lucía Lavi Cuyubamba:* Almendra envía laptops con vehículos propios o con motorizados de aplicaciones, y sus principales problemas son la disponibilidad de vehículos y la confiabilidad de los repartidores. Entendió de qué trata Trazza desde la primera página y destacó que el diseño es amigable y moderno frente a otros sistemas que había usado. Le pareció muy dinámico marcar el punto exacto de recojo y entrega en el mapa y poder enviar mensajes. Para elegir una oferta valora la tarifa, la reputación y la experiencia del transportista, y seguir la ruta en el mapa le da tranquilidad para coordinar con su cliente. Calificó la facilidad de uso con 5 de 5, entendió todos los textos y botones y no encontró errores. Sugirió agregar un tutorial de bienvenida paso a paso. Afirmó que le encantó lo sencilla que es y que incluso reemplazaría su servicio interno de transporte por Trazza.
 
-*Resumen de entrevista 2 (Segmento 2):* [Pendiente]
-
-*Resumen de entrevista 3 (Segmento 2):* [Pendiente]
+*Resumen de entrevista 2 (Segmento 2), Evelyn Caldas:* Evelyn completó el flujo completo: indicó qué necesitaba enviar y en qué rango de horario, el transportista llegó, confirmó la entrega y siguió el recorrido en el mapa, lo que la sorprendió gratamente. Consideró la aplicación sencilla, amigable y fácil de aprender en poco tiempo. Valoró especialmente la seguridad: saber quién recoge el producto evita el miedo a ser estafada. Indicó que el rastreo de un vehículo cubre su necesidad actual y que el monitoreo de varios vehículos le convendría si su negocio creciera. Dijo que recomendaría Trazza a otras personas que envían mercancía, que no tiene observaciones y que seguirá usándola.
 
 **Resultados por flujo**
 
-| Segmento | Flujo | Entrevistados que lo completaron sin ayuda | Principales dudas o errores | Cambio propuesto |
-| :--- | :--- | :---: | :--- | :--- |
-| Carrier | Registro e inicio de sesión | [Pendiente] / 3 | [Pendiente] | [Pendiente] |
-| Carrier | Publicar ruta de retorno | [Pendiente] / 3 | [Pendiente] | [Pendiente] |
-| Carrier | Cargas sugeridas y oferta | [Pendiente] / 3 | [Pendiente] | [Pendiente] |
-| Carrier | Viaje: recojo y entrega | [Pendiente] / 3 | [Pendiente] | [Pendiente] |
-| Merchant | Registro con RUC | [Pendiente] / 3 | [Pendiente] | [Pendiente] |
-| Merchant | Solicitar flete | [Pendiente] / 3 | [Pendiente] | [Pendiente] |
-| Merchant | Elegir transportista y confirmar match | [Pendiente] / 3 | [Pendiente] | [Pendiente] |
-| Merchant | Seguimiento y confirmación de entrega | [Pendiente] / 3 | [Pendiente] | [Pendiente] |
+| Segmento | Flujo | Resultado | Principales observaciones | Cambio propuesto |
+| :--- | :--- | :--- | :--- | :--- |
+| Carrier | Landing Page y propuesta de valor | Los 3 entrevistados entendieron para quién es Trazza; 2 de 3 explicaron la propuesta completa. | Atrae la ausencia de comisión por flete y las cargas compatibles con la ruta. | Mantener el mensaje de "sin comisión" en el hero. |
+| Carrier | Registro e inicio de sesión | Completado y comprendido. | Se pide explicar por qué se solicitan los documentos del vehículo y de identidad. | Agregar textos de ayuda en los pasos de verificación. |
+| Carrier | Publicar ruta de retorno | Campos claros para los 3 entrevistados. | Se sugiere autocompletado de direcciones y horarios flexibles. | Autocompletado de zonas de Lima y ventanas de horario. |
+| Carrier | Cargas sugeridas y oferta | Información suficiente para decidir, con sugerencias. | Ver peso o volumen, desvío real, fotos y ganancia neta estimada; filtros por tipo de camión, peso y zona. | Filtros de cargas y estimación de ganancia frente a combustible y peajes. |
+| Carrier | Viaje: recojo y entrega | Botones y pasos entendidos. | Compartir la ubicación es aceptable si solo ocurre durante el viaje. | Indicar claramente cuándo se comparte la ubicación. |
+| Merchant | Landing Page y propuesta de valor | Las 2 entrevistadas entendieron la propuesta desde la primera página. | Diseño amigable y moderno. | Ninguno. |
+| Merchant | Solicitar flete | Completado sin dificultad. | Marcar el punto exacto en el mapa evita confusiones. | Ninguno. |
+| Merchant | Elegir transportista y confirmar match | Completado. | Se decide por tarifa, reputación y experiencia del transportista. | Destacar la reputación en la tarjeta de la oferta. |
+| Merchant | Seguimiento y confirmación de entrega | Completado; ambas valoraron el seguimiento en el mapa. | El seguimiento genera seguridad y permite coordinar con el cliente final. | Tutorial de bienvenida paso a paso para nuevos usuarios. |
 
-**Conclusiones del registro:** [Pendiente: hallazgos comunes a ambos segmentos y cambios que se llevan al Product Backlog.]
-
-
+**Conclusiones del registro:** las cinco personas entrevistadas recibieron Trazza de forma muy positiva. En ambos segmentos se entendió la propuesta de valor desde el Landing Page, los flujos principales se completaron sin ayuda y quienes calificaron la facilidad de uso le dieron 5 de 5. Los transportistas valoran que no se cobre comisión y que las cargas coincidan con su ruta, y los emprendedores valoran la sencillez, la reputación de los transportistas y la seguridad que da el seguimiento en el mapa. Todos manifestaron que usarían o recomendarían la plataforma. Las mejoras sugeridas (filtros de cargas, estimación de ganancia neta, autocompletado de direcciones, ayudas en la verificación y un tutorial de bienvenida) se llevan al Product Backlog para siguientes iteraciones.
 
 
 ### 5.3.3. Evaluaciones según heurísticas
