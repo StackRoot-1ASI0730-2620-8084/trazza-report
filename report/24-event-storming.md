@@ -2,6 +2,7 @@
 
 El Big Picture Event Storming es un taller de diseño colaborativo orientado a explorar y comprender el dominio del negocio en su estado actual (As-Is). En esta sesión, el equipo exploró el landscape general del transporte de carga terrestre y la logística para pymes en Lima, identificando los eventos de negocio más representativos, los actores participantes, las herramientas y canales que se utilizan actualmente y, fundamentalmente, los puntos de dolor (pain points) y cuellos de botella operativos que existen antes de la intervención de una plataforma digital.
 
+L El equipo siguió el procedimiento del Big Picture Event Storming: exploración de eventos de dominio en pasado, ordenamiento en una línea de tiempo, identificación de los actores y de las acciones manuales que los desencadenan, registro de las herramientas y reglas informales que se usan hoy, y marcación de los puntos de dolor. El resultado se organizó en cuatro fases: Onboarding, Emparejamiento, Ejecución y monitoreo, y Cierre. Al tratarse de un modelado As-Is, el tablero no incluye ningún sistema de Trazza; los eventos, herramientas y puntos de dolor se sustentan en las entrevistas (2.2.2) y su análisis (2.2.3).
 El equipo siguió el procedimiento del Big Picture Event Storming: exploración de eventos de dominio en pasado, ordenamiento en una línea de tiempo, identificación de los actores y de las acciones manuales que los desencadenan, registro de las herramientas y reglas informales que se usan hoy, y marcación de los puntos de dolor. El resultado se organizó en cuatro fases: Onboarding, Emparejamiento, Ejecución y monitoreo, y Cierre. Al tratarse de un modelado As-Is, el tablero no incluye ningún sistema de Trazza; los eventos, herramientas y puntos de dolor se sustentan en las entrevistas (2.2.2) y su análisis (2.2.3).
 
 A continuación, se presenta el esquema visual del Big Picture Event Storming. En el tablero, los post-its amarillos representan actores; los azules, comandos; los naranjas, eventos de dominio; los verdes, herramientas o canales actuales; los morados, reglas informales; y los rojos, puntos de dolor.
@@ -21,6 +22,7 @@ A continuación, se presenta el esquema visual del Big Picture Event Storming. E
 ![Big Picture Event Storming As-Is - Fase de Cierre](../assets/images/chapter2/big-picture-event-storming/as-is-cierre.png)
 <p align="center"><em>Figura 2.4.4. Fase de Cierre. Fuente: elaboración propia en FigJam.</em></p>
 
+> Big Picture Event Storming (As-Is): https://www.figma.com/board/BvAITEgpN7W3CHoXmjdnHA/AS-IS?node-id=0-1&p=f&t=z44Swmzm1nfj6CPB-0
 > Big Picture Event Storming (As-Is): https://www.figma.com/board/BvAITEgpN7W3CHoXmjdnHA/Untitled?node-id=0-1&p=f&t=MVElIq2OVrxnrD82-0
 
 ### Narrativas de Negocio (As-Is)
