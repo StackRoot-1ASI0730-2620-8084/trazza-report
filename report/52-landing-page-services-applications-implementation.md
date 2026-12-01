@@ -546,9 +546,9 @@ En esta sección se registra el avance en producto y en trabajo colaborativo del
 | Sprint # | Sprint 4 |
 | :--- | :--- |
 | **Sprint Planning Background** | |
-| Date | 30/11/2026|
-| Time | [Pendiente: hora] |
-| Location | Modalidad Remota a través de la plataforma Discord |
+| Date | 29/11/2026 |
+| Time | 7:00 p. m. |
+| Location | Modalidad Remota a través de la plataforma Zoom |
 | Prepared By | Peñaranda Caldas, Gabriel Augusto |
 | Attendees (to planning meeting) | Checalla Apaza, Emanuel Renato / Lozano Quispe, Fabricio Jofred / Medina Merma, Ingrid Melani / Peñaranda Caldas, Gabriel Augusto / Vite Celis, Rodrigo Matias |
 | Sprint 3 Review Summary | Durante el Sprint 3 se logró implementar y desplegar los Web Services de Trazza e integrarlos con la Web Application, permitiendo a los transportistas independientes y comerciantes MYPE registrarse, publicar rutas o solicitudes de envío, concretar acuerdos de transporte, realizar el seguimiento de los viajes, confirmar entregas, revisar liquidaciones y calificarse mutuamente. Asimismo, se actualizó la Landing Page y se desarrolló la evaluación heurística de la experiencia de usuario. Como oportunidad de mejora, se identificó la necesidad de consolidar las funcionalidades desarrolladas, corregir posibles inconsistencias y optimizar la experiencia de ambos segmentos para la presentación final del producto.|
@@ -557,6 +557,8 @@ En esta sección se registra el avance en producto y en trabajo colaborativo del
 | Sprint 4 Goal |**Nuestro enfoque está en** ofrecer a los transportistas independientes y comerciantes MYPE de Lima una experiencia integral, intuitiva y confiable en Trazza, consolidando y mejorando las funcionalidades que les permiten conocer los beneficios del servicio, establecer acuerdos de transporte y completar sus operaciones. **Creemos que esto entrega** a los transportistas independientes una forma más eficiente y confiable de aprovechar sus viajes de retorno vacíos y gestionar sus servicios de transporte, y a los comerciantes MYPE una alternativa más sencilla y segura para concretar sus envíos y realizar el seguimiento de su mercadería, brindando a ambos segmentos mayor confianza y satisfacción durante toda la experiencia. **Esto se confirmará cuando** los usuarios de ambos segmentos puedan conocer la propuesta de valor de Trazza, registrarse, gestionar sus perfiles, publicar rutas o solicitudes de envío, concretar acuerdos de transporte, realizar el seguimiento del viaje, confirmar la entrega, gestionar la liquidación, calificarse mutuamente y consultar su historial de operaciones, sin errores que impidan completar el servicio y con las mejoras identificadas durante las iteraciones anteriores incorporadas.|
 | Sprint 4 Velocity |  |
 | Sum of Story Points |  |
+
+![Sprint Planning 4 en Zoom con los cinco integrantes](../assets/images/chapter5/sprint4/sprint-planning-4.png)
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
 
@@ -573,11 +575,24 @@ El objetivo del Sprint 4 es consolidar, corregir y optimizar lo desarrollado en 
 
 **URL público del Board:** [URL del Board del Sprint 4](https://trello.com/b/L5cqmf6J/sprint-backlog-4)
 
+Las tareas del Sprint 4 se iniciaron el miércoles 25/11/2026 y se completaron entre el 29/11/2026 y el 30/11/2026; las horas de cierre indicadas en la columna Status son aproximadas (hora de Lima).
+
 | Sprint # | Sprint 4 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **User Story** | | **Work-Item / Task** | | | | | |
 | **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-|  |   |    |     |   |     |     |      |
+| — | Documentación: Project Report | T01 | Análisis de entrevistas | Actualizar el análisis de las entrevistas con los hallazgos de las transcripciones. | [Pendiente] | Checalla Apaza, Emanuel Renato | Done (30/11/2026, 9:00 a. m.) |
+| — | Documentación: Project Report | T02 | Event Storming Big Picture | Corregir el Event Storming *Big Picture* (escenario *As-Is*) y diferenciarlo del *Design Level*. | [Pendiente] | Checalla Apaza, Emanuel Renato | Done (30/11/2026, 9:00 a. m.) |
+| — | Documentación: Project Report | T03 | Diagrama de clases | Actualizar el diagrama de clases al estado actual del código. | [Pendiente] | Lozano Quispe, Fabricio Jofred | Done (29/11/2026, 11:00 p. m.) |
+| — | Documentación: Project Report | T04 | Diagrama Entidad-Relación | Actualizar el DER al estado actual de la base de datos. | [Pendiente] | Lozano Quispe, Fabricio Jofred | Done (29/11/2026, 11:00 p. m.) |
+| — | Documentación: Project Report | T05 | Registros de sprints anteriores | Completar las casillas y registros pendientes de los Sprints 1 a 3. | [Pendiente] | Medina Merma, Ingrid Melani | Done (29/11/2026, 12:00 p. m.) |
+| — | Documentación: Project Report | T06 | Registro del Sprint 4 | Actualizar la sección del Sprint 4 en el informe. | [Pendiente] | Medina Merma, Ingrid Melani | Done (29/11/2026, 12:00 p. m.) |
+| — | Landing Page | T07 | Sección About-the-Product | Incorporar la sección *About-the-Product* en la Landing Page. | [Pendiente] | Vite Celis, Rodrigo Matias | Done (30/11/2026, 3:00 p. m.) |
+| — | Landing Page | T08 | Publicación del video About-the-Team | Editar el video *About-the-Team* y publicarlo en la Landing Page. | [Pendiente] | Vite Celis, Rodrigo Matias | Done (30/11/2026, 3:00 p. m.) |
+| — | Web Application y Web Services | T09 | Integración con OpenStreetMap | Conectar la Web Application y los Web Services a la API de OpenStreetMap (OSM). | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done (30/11/2026, 8:00 p. m.) |
+| — | Documentación: Project Report | T10 | Product Backlog | Completar el Product Backlog del informe. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done (30/11/2026, 8:00 p. m.) |
+| — | Video About-the-Team | T11 | Contenido del video About-the-Team | Mejorar el video con imágenes de las reuniones del equipo, la experiencia personal de cada integrante en el curso y en el equipo, y observaciones basadas en el *Student Outcome 3* (comunicación efectiva). | [Pendiente] | Todos los integrantes | Done |
+| — | Exposición TB2 | T12 | Video de exposición | Grabar el video final de exposición. | [Pendiente] | Todos los integrantes | Done |
 
 
 #### 5.2.4.4. Development Evidence for Sprint Review
