@@ -1,0 +1,133 @@
+@startuml
+title Trazza - Class Diagram (Web Application, Loyalty & Reputation)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+left to right direction
+
+package "Loyalty & Reputation Bounded Context" as reputation {
+
+    package "Domain" as rep_domain {
+
+        enum LoyaltyReason {
+            TRIP_COMPLETED
+            RATING_GIVEN
+            REDEMPTION
+            ADJUSTMENT
+        }
+
+        class Rating <<entity>> {
+            + {static} MIN_SCORE: Number
+            + {static} MAX_SCORE: Number
+            - id: string
+            - tripId: string
+            - counterpartId: string
+            - counterpartName: string
+            - score: Number
+            - comment: string|null
+            - createdAt: string
+            + constructor(params)
+        }
+
+        class LoyaltyEntry <<entity>> {
+            - id: string
+            - points: Number
+            - reason: LoyaltyReason
+            - createdAt: string
+            + constructor(params)
+        }
+
+        class LoyaltyAccount <<entity>> {
+            - balance: Number
+            - entries: LoyaltyEntry[]
+            + constructor(params)
+        }
+
+        LoyaltyEntry "1" --> "1" LoyaltyReason : reason
+        LoyaltyAccount "1" *-- "0..*" LoyaltyEntry : entries
+    }
+
+    package "Infrastructure" as rep_infrastructure {
+
+        class ReputationApi {
+            - ratingsPath: string
+            - loyaltyPath: string
+            + rate(resource): Promise
+            + listReceived(): Promise
+            + listGiven(): Promise
+            + getSummary(userId): Promise
+            + getPoints(): Promise
+            + redeem(points): Promise
+        }
+    }
+
+    package "Application" as rep_application {
+
+        class ReputationStore <<store>> {
+            - received: Rating[]
+            - given: Rating[]
+            - loyalty: LoyaltyAccount
+            - loaded: boolean
+            + averageScore: computed
+            + fetchRatings()
+            + fetchLoyalty()
+            + hasRated(tripId): boolean
+            + rateTrip(rating): Rating
+            + redeemPoints(points)
+        }
+    }
+
+    package "Presentation" as rep_presentation {
+
+        package "Components" as rep_components {
+
+            class RatingDialog <<component>> {
+                + emits: update:visible, rated
+                - t: function
+                - store: ReputationStore
+                - visible: boolean
+                - tripId: string|null
+                - counterpartName: string
+                - score: Number
+                - comment: string
+                - sending: boolean
+                + submit()
+            }
+        }
+
+        package "Views" as rep_views {
+
+            class RatingList <<component>> {
+                - t: function
+                - locale: Ref
+                - store: ReputationStore
+            }
+
+            class LoyaltyPoints <<component>> {
+                - t: function
+                - locale: Ref
+                - store: ReputationStore
+                - points: Number|null
+                + redeem()
+            }
+        }
+    }
+}
+
+' ---- Classes of other bounded contexts, shown only to resolve relationships ----
+package "External references" as external #F5F5F5 {
+    class Trip <<entity>> #EEEEEE
+    class TripDetail <<component>> #EEEEEE
+}
+
+' ---- Relationships ----
+TripDetail "1" --> "1" ReputationStore : uses
+TripDetail "1" --> "0..*" RatingDialog : renders
+ReputationStore "1" --> "1" ReputationApi : calls
+ReputationStore "1" ..> "0..*" Rating : manages
+ReputationStore "1" ..> "0..*" LoyaltyAccount : manages
+RatingDialog "1" --> "1" ReputationStore : uses
+RatingList "1" --> "1" ReputationStore : uses
+LoyaltyPoints "1" --> "1" ReputationStore : uses
+Rating "0..*" ..> "1" Trip : rates
+
+@enduml

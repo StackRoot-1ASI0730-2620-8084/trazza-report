@@ -1,0 +1,338 @@
+@startuml
+title Trazza - Class Diagram (Web Application, Service Execution & Monitoring)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+left to right direction
+
+package "Service Execution & Monitoring Bounded Context" as monitoring {
+
+    package "Domain" as mon_domain {
+
+        enum TripStatus {
+            SCHEDULED
+            PICKED_UP
+            IN_TRANSIT
+            DELIVERED
+            CONFIRMED
+            CANCELLED
+        }
+
+        enum TrackingSource {
+            PHONE
+            IOT
+        }
+
+        enum IncidentType {
+            DAMAGED
+            INCOMPLETE
+            DELAY
+            OTHER
+        }
+
+        enum IncidentStatus {
+            OPEN
+            IN_REVIEW
+            RESOLVED
+        }
+
+        enum IotDeviceStatus {
+            AVAILABLE
+            LOANED
+            MAINTENANCE
+            RETIRED
+        }
+
+        class Trip <<entity>> {
+            + {static} ACTIVE_STATUSES: string[]
+            - id: string
+            - status: TripStatus
+            - myRole: string
+            - agreedRate: Number
+            - currency: string
+            - matchProposalId: string
+            - returnRouteId: string
+            - shipmentRequestId: string
+            - description: string
+            - weightKg: Number
+            - volumeM3: Number
+            - origin: object
+            - destination: object
+            - pickup: object
+            - delivery: object
+            - departureAt: string
+            - carrier: object
+            - merchant: object
+            - vehicle: object
+            - driverId: string|null
+            - driverName: string|null
+            - lastPoint: TrackingPoint|null
+            - openAlerts: Number
+            - totalDistanceKm: Number|null
+            - pickedUpAt: string|null
+            - deliveredAt: string|null
+            - confirmedAt: string|null
+            - cancelledAt: string|null
+            - cancellationReason: string|null
+            - createdAt: string
+            + label: string
+            + isCarrier: boolean
+            + isMerchant: boolean
+            + isActive: boolean
+            + isClosed: boolean
+            + canPickUp: boolean
+            + canDeliver: boolean
+            + canConfirm: boolean
+            + canCancel: boolean
+            + canTrack: boolean
+            + counterpart: object
+            + constructor(resource)
+        }
+
+        class TrackingPoint <<entity>> {
+            - id: string
+            - latitude: Number
+            - longitude: Number
+            - speedKmh: Number|null
+            - source: TrackingSource
+            - recordedAt: string
+            + constructor(params)
+        }
+
+        class DeviationAlert <<entity>> {
+            - id: string
+            - latitude: Number
+            - longitude: Number
+            - deviationKm: Number
+            - detectedAt: string
+            - acknowledgedAt: string|null
+            + isOpen: boolean
+            + constructor(params)
+        }
+
+        class Incident <<entity>> {
+            + {static} TYPES: string[]
+            - id: string
+            - type: IncidentType
+            - description: string
+            - status: IncidentStatus
+            - resolution: string|null
+            - reportedAt: string
+            - resolvedAt: string|null
+            - evidences: object[]
+            + isResolved: boolean
+            + constructor(params)
+        }
+
+        class IotDevice <<entity>> {
+            - id: string
+            - serialNumber: string
+            - status: IotDeviceStatus
+            - vehicleId: string|null
+            - vehiclePlate: string|null
+            - loanedAt: string|null
+            + constructor(params)
+        }
+
+        Trip "1" --> "1" TripStatus : status
+        TrackingPoint "1" --> "1" TrackingSource : source
+        Incident "1" --> "1" IncidentType : type
+        Incident "1" --> "1" IncidentStatus : status
+        IotDevice "1" --> "1" IotDeviceStatus : status
+        Trip "1" *-- "0..*" TrackingPoint : tracks
+        Trip "1" *-- "0..*" DeviationAlert : triggers
+        Trip "1" *-- "0..*" Incident : reports
+    }
+
+    package "Infrastructure" as mon_infrastructure {
+
+        class ExecutionApi {
+            - tripsPath: string
+            - iotDevicesPath: string
+            + listTrips(): Promise
+            + getTrip(id): Promise
+            + getHistory(id): Promise
+            + assignDriver(id, driverId): Promise
+            + runAction(id, action): Promise
+            + cancel(id, reason): Promise
+            + listTrackingPoints(id): Promise
+            + recordTrackingPoint(id, point): Promise
+            + listAlerts(id): Promise
+            + acknowledgeAlert(id, alertId): Promise
+            + listIncidents(id): Promise
+            + reportIncident(id, resource): Promise
+            + addEvidence(id, incidentId, s3Key): Promise
+            + resolveIncident(id, incidentId, resolution): Promise
+            + listIotDevices(): Promise
+        }
+    }
+
+    package "Application" as mon_application {
+
+        class ExecutionStore <<store>> {
+            - trips: Trip[]
+            - iotDevices: IotDevice[]
+            - loaded: boolean
+            + activeTrips: computed
+            + openAlerts: computed
+            + fetchTrips()
+            + getTrip(id): Trip
+            + getHistory(id): object[]
+            + assignDriver(trip, driverId): Trip
+            + runAction(trip, action): Trip
+            + cancelTrip(trip, reason): Trip
+            + listTrackingPoints(tripId): TrackingPoint[]
+            + recordTrackingPoint(tripId, point): object
+            + listAlerts(tripId): DeviationAlert[]
+            + acknowledgeAlert(tripId, alertId)
+            + listIncidents(tripId): Incident[]
+            + reportIncident(tripId, incident): Incident
+            + addEvidence(tripId, incidentId, link)
+            + resolveIncident(tripId, incidentId, resolution): Incident
+            + fetchIotDevices()
+        }
+    }
+
+    package "Presentation" as mon_presentation {
+
+        package "Components" as mon_components {
+
+            class IncidentPanel <<component>> {
+                - t: function
+                - locale: Ref
+                - store: ExecutionStore
+                - tripId: string
+                - canReport: boolean
+                - incidents: Incident[]
+                - reportVisible: boolean
+                - form: object
+                - evidenceKey: object
+                - resolution: object
+                - typeOptions: object[]
+                + isLink(value): boolean
+                + load()
+                + report()
+                + addEvidence(incident)
+                + resolve(incident)
+            }
+        }
+
+        package "Views" as mon_views {
+
+            class TripList <<component>> {
+                - t: function
+                - locale: Ref
+                - router: Router
+                - store: ExecutionStore
+                - loading: boolean
+                - filter: string
+                - filters: computed
+                - trips: computed
+                + open(trip)
+            }
+
+            class TripDetail <<component>> {
+                - t: function
+                - locale: Ref
+                - currentRoute: Route
+                - confirm: function
+                - store: ExecutionStore
+                - fleet: FleetStore
+                - reputation: ReputationStore
+                - trip: Trip
+                - track: TrackingPoint[]
+                - alerts: DeviationAlert[]
+                - history: object[]
+                - busy: boolean
+                - sharing: boolean
+                - cancelVisible: boolean
+                - cancelReason: string
+                - ratingVisible: boolean
+                - tripId: computed
+                - stops: computed
+                - openAlerts: computed
+                - canRate: computed
+                - driverOptions: computed
+                - lostProfitWarning: computed
+                + load()
+                + run(action)
+                + ask(action)
+                + cancel()
+                + assignDriver(driverId)
+                + acknowledge(alert)
+                + toggleSharing()
+                + stopSharing()
+            }
+
+            class IotDeviceList <<component>> {
+                - t: function
+                - locale: Ref
+                - store: ExecutionStore
+                - loading: boolean
+            }
+
+            class GpsSimulator <<component>> {
+                - t: function
+                - store: ExecutionStore
+                - tripId: string|null
+                - source: string
+                - intervalSeconds: Number
+                - stepsPerLeg: Number
+                - deviate: boolean
+                - running: boolean
+                - track: TrackingPoint[]
+                - alerts: DeviationAlert[]
+                - log: object[]
+                - trips: computed
+                - trip: computed
+                - stops: computed
+                - sourceOptions: computed
+                + interpolate(points, steps): object[]
+                + addLog(text, isAlert)
+                + loadTrips()
+                + loadTrack()
+                + start()
+                + sendNext()
+                + stop(message)
+            }
+        }
+    }
+}
+
+' ---- Classes of other bounded contexts, shown only to resolve relationships ----
+package "External references" as external #F5F5F5 {
+    class CancellationCompensation <<entity>> #EEEEEE
+    class Driver <<entity>> #EEEEEE
+    class FleetStore <<store>> #EEEEEE
+    class FreightSettlement <<entity>> #EEEEEE
+    class MatchProposal <<entity>> #EEEEEE
+    class Rating <<entity>> #EEEEEE
+    class RatingDialog <<component>> #EEEEEE
+    class ReputationStore <<store>> #EEEEEE
+    class Vehicle <<entity>> #EEEEEE
+}
+
+' ---- Relationships ----
+ExecutionStore "1" --> "1" ExecutionApi : calls
+ExecutionStore "1" ..> "0..*" Trip : manages
+ExecutionStore "1" ..> "0..*" TrackingPoint : manages
+ExecutionStore "1" ..> "0..*" DeviationAlert : manages
+ExecutionStore "1" ..> "0..*" Incident : manages
+ExecutionStore "1" ..> "0..*" IotDevice : manages
+IncidentPanel "1" --> "1" ExecutionStore : uses
+TripList "1" --> "1" ExecutionStore : uses
+TripDetail "1" --> "1" ExecutionStore : uses
+TripDetail "1" --> "1" FleetStore : uses
+TripDetail "1" --> "1" ReputationStore : uses
+TripDetail "1" --> "0..*" IncidentPanel : renders
+TripDetail "1" --> "0..*" RatingDialog : renders
+IotDeviceList "1" --> "1" ExecutionStore : uses
+GpsSimulator "1" --> "1" ExecutionStore : uses
+MatchProposal "1" ..> "0..1" Trip : generates trip
+Trip "0..*" ..> "1" Vehicle : vehicle
+Trip "0..*" ..> "0..1" Driver : driver
+IotDevice "0..*" ..> "0..1" Vehicle : assigned to
+Rating "0..*" ..> "1" Trip : rates
+FreightSettlement "0..1" ..> "1" Trip : settles
+CancellationCompensation "0..1" ..> "1" Trip : compensates
+
+@enduml

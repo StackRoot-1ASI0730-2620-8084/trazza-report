@@ -1,0 +1,495 @@
+@startuml
+title Trazza - Class Diagram (Web Service, Matchmaking & Routing)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "Matchmaking & Routing Bounded Context" as bc2 {
+  package "Domain" as bc2_Domain {
+    package "Aggregates" as bc2_Domain_Aggregates {
+      class MatchProposal <<aggregate root>> {
+          + Id: MatchProposalId
+          + PublicId: Guid
+          + ShipmentRequestId: ShipmentRequestId
+          + ReturnRouteId: ReturnRouteId
+          + OfferedRate: Money
+          + Status: EMatchProposalStatus
+          + RespondedAt: DateTimeOffset?
+          + IsPending: bool
+          + IsAccepted: bool
+          + CreatedAt: DateTimeOffset?
+          + UpdatedAt: DateTimeOffset?
+
+          + MatchProposal()
+          + MatchProposal(shipmentRequestId: ShipmentRequestId, returnRouteId: ReturnRouteId, offeredRate: Money)
+          + RaiseSubmitted(): void
+          + Accept(now: DateTimeOffset): Error
+          + Reject(now: DateTimeOffset): Error
+          + Expire(): Error
+          + Cancel(now: DateTimeOffset): Error
+      }
+
+      class Message <<aggregate root>> {
+          + {static} MaxContentLength: int
+          + Id: MessageId
+          + MatchProposalId: MatchProposalId
+          + SenderUserId: UserId
+          + Content: string
+          + SentAt: DateTimeOffset
+          + ReadAt: DateTimeOffset?
+          + IsRead: bool
+
+          + Message()
+          + Message(matchProposalId: MatchProposalId, senderUserId: UserId, content: string, sentAt: DateTimeOffset)
+          + RaiseSent(): void
+          + MarkAsRead(now: DateTimeOffset): void
+          + {static} IsValidContent(content: string?): bool
+      }
+
+      class ReturnRoute <<aggregate root>> {
+          + {static} DefaultMaxShipments: byte
+          + Id: ReturnRouteId
+          + PublicId: Guid
+          + CarrierProfileId: CarrierProfileId
+          + VehicleId: VehicleId
+          + DriverId: DriverId?
+          + Origin: AddressPoint
+          + Destination: AddressPoint
+          + DepartureAt: DateTimeOffset
+          + MaxShipments: byte
+          + Status: EReturnRouteStatus
+          + IsPublished: bool
+          + CreatedAt: DateTimeOffset?
+          + UpdatedAt: DateTimeOffset?
+
+          + ReturnRoute()
+          + ReturnRoute(carrierProfileId: CarrierProfileId, vehicleId: VehicleId, driverId: DriverId?, origin: AddressPoint, destination: AddressPoint, departureAt: DateTimeOffset, maxShipments: byte)
+          + RaisePublished(): void
+          + EnsureCanTakeShipment(acceptedShipments: int, acceptedWeightKg: decimal, cargo: Cargo, vehicleMaxLoadKg: decimal): Error
+          + RegisterAcceptedShipment(acceptedShipmentsAfter: int): Error
+          + MarkFull(): Error
+          + Reopen(): Error
+          + Start(): Error
+          + Complete(): Error
+          + Cancel(): Error
+          ~ AssignGeneratedId(id: ReturnRouteId): void
+          ~ ApplyLocations(origin: GeoLocation, destination: GeoLocation): void
+      }
+
+      class ShipmentRequest <<aggregate root>> {
+          + {static} MaxDescriptionLength: int
+          + {static} MaxCancellationReasonLength: int
+          + Id: ShipmentRequestId
+          + PublicId: Guid
+          + MerchantProfileId: MerchantProfileId
+          + Description: string
+          + Cargo: Cargo
+          + Pickup: AddressPoint
+          + Delivery: AddressPoint
+          + PickupWindow: TimeWindow
+          + Status: EShipmentRequestStatus
+          + CancelledAt: DateTimeOffset?
+          + CancellationReason: string?
+          + IsOpen: bool
+          + CreatedAt: DateTimeOffset?
+          + UpdatedAt: DateTimeOffset?
+
+          + ShipmentRequest()
+          + ShipmentRequest(merchantProfileId: MerchantProfileId, description: string, cargo: Cargo, pickup: AddressPoint, delivery: AddressPoint, pickupWindow: TimeWindow)
+          + RaiseCreated(): void
+          + MarkMatched(): Error
+          + Reopen(): Error
+          + MarkInTransit(): Error
+          + MarkDelivered(): Error
+          + Cancel(reason: string?, now: DateTimeOffset): Error
+          ~ AssignGeneratedId(id: ShipmentRequestId): void
+          ~ ApplyLocations(pickup: GeoLocation, delivery: GeoLocation): void
+      }
+
+    }
+    package "Repositories" as bc2_Domain_Repositories {
+      interface IMatchProposalRepository <<repository>> {
+          + FindByShipmentRequestIdAsNoTrackingAsync(shipmentRequestId: ShipmentRequestId, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + FindByReturnRouteIdAsNoTrackingAsync(returnRouteId: ReturnRouteId, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + ExistsAsync(shipmentRequestId: ShipmentRequestId, returnRouteId: ReturnRouteId, cancellationToken: CancellationToken): Task<bool>
+          + ListPendingByShipmentRequestIdAsync(shipmentRequestId: ShipmentRequestId, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + GetAcceptedLoadAsync(returnRouteId: ReturnRouteId, cancellationToken: CancellationToken): Task<(int Shipments, decimal WeightKg)>
+          + FindIdByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<MatchProposalId?>
+          + FindPublicIdsAsync(ids: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<IReadOnlyDictionary<ulong, Guid>>
+          + FindByReturnRouteIdsAsNoTrackingAsync(ids: IReadOnlyCollection<ReturnRouteId>, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + FindByShipmentRequestIdsAsNoTrackingAsync(ids: IReadOnlyCollection<ShipmentRequestId>, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+      }
+
+      interface IMessageRepository <<repository>> {
+          + FindByMatchProposalIdAsNoTrackingAsync(matchProposalId: MatchProposalId, cancellationToken: CancellationToken): Task<IEnumerable<Message>>
+          + DeleteByMatchProposalIdAsync(matchProposalId: MatchProposalId, cancellationToken: CancellationToken): Task<int>
+          + ListUnreadSentByOthersAsync(matchProposalId: MatchProposalId, reader: UserId, cancellationToken: CancellationToken): Task<IEnumerable<Message>>
+      }
+
+      interface IReturnRouteRepository <<repository>> {
+          + FindByCarrierProfileIdAsNoTrackingAsync(carrierProfileId: CarrierProfileId, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRoute>>
+          + FindByIdForUpdateAsync(returnRouteId: ReturnRouteId, cancellationToken: CancellationToken): Task<ReturnRoute?>
+          + SearchPublishedAsNoTrackingAsync(pickup: GeoLocation, delivery: GeoLocation, pickupWindow: TimeWindow, maxDistanceKm: double, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRoute>>
+          + FindIdByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ReturnRouteId?>
+          + FindPublicIdsAsync(ids: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<IReadOnlyDictionary<ulong, Guid>>
+      }
+
+      interface IShipmentRequestRepository <<repository>> {
+          + FindByMerchantProfileIdAsNoTrackingAsync(merchantProfileId: MerchantProfileId, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + SearchOpenAsNoTrackingAsync(origin: GeoLocation, destination: GeoLocation, departureAt: DateTimeOffset, maxDistanceKm: double, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + FindIdByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ShipmentRequestId?>
+          + FindPublicIdsAsync(ids: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<IReadOnlyDictionary<ulong, Guid>>
+          + ListOpenAsNoTrackingAsync(now: DateTimeOffset, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+      }
+
+    }
+    package "Services" as bc2_Domain_Services {
+      interface IRouteMatchingService {
+          + IsCompatible(route: ReturnRoute, request: ShipmentRequest, maxDistanceKm: double): bool
+          + DistanceScoreKm(route: ReturnRoute, request: ShipmentRequest): double
+      }
+
+    }
+    package "Value Objects" as bc2_Domain_ValueObjects {
+      class AddressPoint <<value object>> {
+          + Address: string
+          + Location: GeoLocation
+          + {static} MaxAddressLength: int
+          + IsValid: bool
+
+          + AddressPoint()
+      }
+
+      class Cargo <<value object>> {
+          + WeightKg: decimal
+          + VolumeM3: decimal
+          + IsValid: bool
+
+          + Cargo()
+          + Cargo(weightKg: decimal, volumeM3: decimal)
+      }
+
+      class CarrierProfileId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: CarrierProfileId): implicit operator
+          + {static} CarrierProfileId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class DriverId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: DriverId): implicit operator
+          + {static} DriverId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      enum EMatchProposalStatus {
+          Pending
+          Accepted
+          Rejected
+          Expired
+          Cancelled
+      }
+
+      enum EReturnRouteStatus {
+          Published
+          Full
+          InProgress
+          Completed
+          Cancelled
+      }
+
+      enum EShipmentRequestStatus {
+          Open
+          Matched
+          InTransit
+          Delivered
+          Cancelled
+      }
+
+      class GeoLocation <<value object>> {
+          + Latitude: double
+          + Longitude: double
+          - {static} EarthRadiusKm: double
+          + IsValid: bool
+
+          + GeoLocation()
+          + DistanceKmTo(other: GeoLocation): double
+          - {static} ToRadians(degrees: double): double
+      }
+
+      class MatchProposalId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: MatchProposalId): implicit operator
+          + {static} MatchProposalId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class MerchantProfileId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: MerchantProfileId): implicit operator
+          + {static} MerchantProfileId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class MessageId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: MessageId): implicit operator
+          + {static} MessageId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class ReturnRouteId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: ReturnRouteId): implicit operator
+          + {static} ReturnRouteId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class ShipmentRequestId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: ShipmentRequestId): implicit operator
+          + {static} ShipmentRequestId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class TimeWindow <<value object>> {
+          + From: DateTimeOffset
+          + Until: DateTimeOffset
+          + IsValid: bool
+
+          + TimeWindow()
+          + Contains(moment: DateTimeOffset): bool
+      }
+
+      class UserId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: UserId): implicit operator
+          + {static} UserId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class VehicleId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: VehicleId): implicit operator
+          + {static} VehicleId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+    }
+  }
+  package "Application" as bc2_Application {
+    package "Command Services" as bc2_Application_CommandServices {
+      interface IMatchProposalCommandService <<command service>> {
+          + Handle(command: SubmitMatchProposalCommand, cancellationToken: CancellationToken): Task<Result<MatchProposal>>
+          + Handle(command: AcceptMatchProposalCommand, cancellationToken: CancellationToken): Task<Result<MatchProposal>>
+          + Handle(command: RejectMatchProposalCommand, cancellationToken: CancellationToken): Task<Result<MatchProposal>>
+          + Handle(command: CancelMatchProposalCommand, cancellationToken: CancellationToken): Task<Result<MatchProposal>>
+      }
+
+      interface IMessageCommandService <<command service>> {
+          + Handle(command: SendMessageCommand, cancellationToken: CancellationToken): Task<Result<Message>>
+          + Handle(command: MarkMessagesAsReadCommand, cancellationToken: CancellationToken): Task<Result<int>>
+      }
+
+      interface IReturnRouteCommandService <<command service>> {
+          + Handle(command: PublishReturnRouteCommand, cancellationToken: CancellationToken): Task<Result<ReturnRoute>>
+          + Handle(command: CancelReturnRouteCommand, cancellationToken: CancellationToken): Task<Result<ReturnRoute>>
+      }
+
+      interface IShipmentRequestCommandService <<command service>> {
+          + Handle(command: CreateShipmentRequestCommand, cancellationToken: CancellationToken): Task<Result<ShipmentRequest>>
+          + Handle(command: CancelShipmentRequestCommand, cancellationToken: CancellationToken): Task<Result<ShipmentRequest>>
+      }
+
+    }
+    package "Query Services" as bc2_Application_QueryServices {
+      interface IMatchProposalQueryService <<query service>> {
+          + Handle(query: GetMatchProposalByIdQuery, cancellationToken: CancellationToken): Task<MatchProposal?>
+          + Handle(query: GetProposalsByRouteQuery, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + Handle(query: GetProposalsByShipmentQuery, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + Handle(query: GetProposalsByUserQuery, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+      }
+
+      interface IMessageQueryService <<query service>> {
+          + Handle(query: GetMessagesByProposalQuery, cancellationToken: CancellationToken): Task<Result<IEnumerable<Message>>>
+      }
+
+      interface IPublicIdQueryService <<query service>> {
+          + FindReturnRouteIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ReturnRouteId?>
+          + FindShipmentRequestIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ShipmentRequestId?>
+          + FindMatchProposalIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<MatchProposalId?>
+          + FetchProposalPublicIdsAsync(proposals: IEnumerable<MatchProposal>, cancellationToken: CancellationToken): Task<ProposalPublicIds>
+      }
+
+      interface IReturnRouteQueryService <<query service>> {
+          + Handle(query: GetReturnRouteByIdQuery, cancellationToken: CancellationToken): Task<ReturnRoute?>
+          + Handle(query: SearchReturnRoutesQuery, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRoute>>
+          + Handle(query: GetReturnRoutesByCarrierQuery, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRoute>>
+          + Handle(query: GetSuggestedReturnRoutesQuery, cancellationToken: CancellationToken): Task<Result<IEnumerable<ReturnRoute>>>
+      }
+
+      interface IShipmentRequestQueryService <<query service>> {
+          + Handle(query: GetShipmentRequestByIdQuery, cancellationToken: CancellationToken): Task<ShipmentRequest?>
+          + Handle(query: GetShipmentRequestsByMerchantQuery, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + Handle(query: SearchOpenShipmentRequestsQuery, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + Handle(query: GetOpenShipmentRequestsQuery, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + Handle(query: GetSuggestedShipmentRequestsQuery, cancellationToken: CancellationToken): Task<Result<IEnumerable<ShipmentRequest>>>
+      }
+
+    }
+  }
+  package "Interfaces" as bc2_Interfaces {
+    package "Controllers" as bc2_Interfaces_Controllers {
+      class MatchProposalsController <<controller>> {
+          - matchProposalCommandService: IMatchProposalCommandService
+          - matchProposalQueryService: IMatchProposalQueryService
+          - executionContextFacade: IExecutionContextFacade
+          - publicIdQueryService: IPublicIdQueryService
+          - problemDetailsFactory: ProblemDetailsFactory
+
+          + SubmitMatchProposal(resource: SubmitMatchProposalResource, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetMatchProposals(cancellationToken: CancellationToken): Task<IActionResult>
+          + GetMatchProposalById(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + AcceptMatchProposal(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          - FindTripIdAsync(matchProposalId: ulong, cancellationToken: CancellationToken): Task<Guid?>
+          - FindIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<MatchProposalId>
+          - FetchPublicIds(proposal: MatchProposal?, cancellationToken: CancellationToken): Task<ProposalPublicIds>
+          + RejectMatchProposal(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + CancelMatchProposal(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+      }
+
+      class MessagesController <<controller>> {
+          - messageCommandService: IMessageCommandService
+          - messageQueryService: IMessageQueryService
+          - publicIdQueryService: IPublicIdQueryService
+          - problemDetailsFactory: ProblemDetailsFactory
+
+          + GetMessages(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + SendMessage(matchProposalId: Guid, resource: SendMessageResource, cancellationToken: CancellationToken): Task<IActionResult>
+          + MarkMessagesAsRead(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          - FindIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<MatchProposalId>
+      }
+
+      class ReturnRoutesController <<controller>> {
+          - returnRouteCommandService: IReturnRouteCommandService
+          - returnRouteQueryService: IReturnRouteQueryService
+          - matchProposalQueryService: IMatchProposalQueryService
+          - shipmentRequestQueryService: IShipmentRequestQueryService
+          - executionContextFacade: IExecutionContextFacade
+          - publicIdQueryService: IPublicIdQueryService
+          - profilesService: IProfilesService
+          - problemDetailsFactory: ProblemDetailsFactory
+
+          + PublishReturnRoute(resource: PublishReturnRouteResource, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetReturnRouteById(returnRouteId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetReturnRoutes(cancellationToken: CancellationToken): Task<IActionResult>
+          + GetMyReturnRoutes(cancellationToken: CancellationToken): Task<IActionResult>
+          + SearchReturnRoutes(pickupLatitude: double, pickupLongitude: double, deliveryLatitude: double, deliveryLongitude: double, pickupFrom: DateTimeOffset, pickupUntil: DateTimeOffset, maxDistanceKm: double?, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetProposalsByReturnRoute(returnRouteId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetSuggestedShipmentRequests(returnRouteId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + CancelReturnRoute(returnRouteId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          - FindIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ReturnRouteId>
+          - FetchVehiclePublicIds(routes: IEnumerable<ReturnRoute>, cancellationToken: CancellationToken): Task<IReadOnlyDictionary<VehicleId, Guid>>
+          - ToResources(routes: IEnumerable<ReturnRoute>, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRouteResource>>
+      }
+
+      class ShipmentRequestsController <<controller>> {
+          - shipmentRequestCommandService: IShipmentRequestCommandService
+          - shipmentRequestQueryService: IShipmentRequestQueryService
+          - matchProposalQueryService: IMatchProposalQueryService
+          - returnRouteQueryService: IReturnRouteQueryService
+          - profilesService: IProfilesService
+          - executionContextFacade: IExecutionContextFacade
+          - publicIdQueryService: IPublicIdQueryService
+          - problemDetailsFactory: ProblemDetailsFactory
+
+          + CreateShipmentRequest(resource: CreateShipmentRequestResource, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetShipmentRequestById(shipmentRequestId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetShipmentRequests(cancellationToken: CancellationToken): Task<IActionResult>
+          + GetOpenShipmentRequests(cancellationToken: CancellationToken): Task<IActionResult>
+          + GetMyShipmentRequests(cancellationToken: CancellationToken): Task<IActionResult>
+          + SearchOpenShipmentRequests(originLatitude: double, originLongitude: double, destinationLatitude: double, destinationLongitude: double, departureAt: DateTimeOffset, maxDistanceKm: double?, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetProposalsByShipmentRequest(shipmentRequestId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetSuggestedReturnRoutes(shipmentRequestId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + CancelShipmentRequest(shipmentRequestId: Guid, reason: string?, cancellationToken: CancellationToken): Task<IActionResult>
+          - FindIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ShipmentRequestId>
+      }
+
+    }
+  }
+}
+
+MatchProposal "1" --> "1" MatchProposalId : id
+MatchProposal "1" --> "1" ShipmentRequestId : shipmentRequestId
+MatchProposal "1" --> "1" ReturnRouteId : returnRouteId
+MatchProposal "1" --> "1" EMatchProposalStatus : status
+Message "1" --> "1" MessageId : id
+Message "1" --> "1" MatchProposalId : matchProposalId
+Message "1" --> "1" UserId : senderUserId
+ReturnRoute "1" --> "1" ReturnRouteId : id
+ReturnRoute "1" --> "1" CarrierProfileId : carrierProfileId
+ReturnRoute "1" --> "1" VehicleId : vehicleId
+ReturnRoute "1" --> "0..1" DriverId : driverId
+ReturnRoute "1" --> "2" AddressPoint : origin / destination
+ReturnRoute "1" --> "1" EReturnRouteStatus : status
+ShipmentRequest "1" --> "1" ShipmentRequestId : id
+ShipmentRequest "1" --> "1" MerchantProfileId : merchantProfileId
+ShipmentRequest "1" --> "1" Cargo : cargo
+ShipmentRequest "1" --> "2" AddressPoint : pickup / delivery
+ShipmentRequest "1" --> "1" TimeWindow : pickupWindow
+ShipmentRequest "1" --> "1" EShipmentRequestStatus : status
+AddressPoint "1" --> "1" GeoLocation : location
+MatchProposalsController "1" --> "1" IMatchProposalCommandService : matchProposalCommandService
+MatchProposalsController "1" --> "1" IMatchProposalQueryService : matchProposalQueryService
+MatchProposalsController "1" --> "1" IPublicIdQueryService : publicIdQueryService
+MessagesController "1" --> "1" IMessageCommandService : messageCommandService
+MessagesController "1" --> "1" IMessageQueryService : messageQueryService
+MessagesController "1" --> "1" IPublicIdQueryService : publicIdQueryService
+ReturnRoutesController "1" --> "1" IReturnRouteCommandService : returnRouteCommandService
+ReturnRoutesController "1" --> "1" IReturnRouteQueryService : returnRouteQueryService
+ReturnRoutesController "1" --> "1" IMatchProposalQueryService : matchProposalQueryService
+ReturnRoutesController "1" --> "1" IShipmentRequestQueryService : shipmentRequestQueryService
+ReturnRoutesController "1" --> "1" IPublicIdQueryService : publicIdQueryService
+ShipmentRequestsController "1" --> "1" IShipmentRequestCommandService : shipmentRequestCommandService
+ShipmentRequestsController "1" --> "1" IShipmentRequestQueryService : shipmentRequestQueryService
+ShipmentRequestsController "1" --> "1" IMatchProposalQueryService : matchProposalQueryService
+ShipmentRequestsController "1" --> "1" IReturnRouteQueryService : returnRouteQueryService
+ShipmentRequestsController "1" --> "1" IPublicIdQueryService : publicIdQueryService
+IMatchProposalCommandService ..> MatchProposal : returns
+IMessageCommandService ..> Message : returns
+IReturnRouteCommandService ..> ReturnRoute : returns
+IShipmentRequestCommandService ..> ShipmentRequest : returns
+IMatchProposalQueryService ..> MatchProposal : returns
+IMessageQueryService ..> Message : returns
+IPublicIdQueryService ..> MatchProposal : uses
+IReturnRouteQueryService ..> ReturnRoute : returns
+IShipmentRequestQueryService ..> ShipmentRequest : returns
+ReturnRoute ..> Cargo : uses
+ReturnRoute ..> GeoLocation : uses
+ShipmentRequest ..> GeoLocation : uses
+IMatchProposalRepository ..> MatchProposal : manages
+IMessageRepository ..> Message : manages
+IReturnRouteRepository ..> ReturnRoute : manages
+IReturnRouteRepository ..> GeoLocation : uses
+IReturnRouteRepository ..> TimeWindow : uses
+IShipmentRequestRepository ..> ShipmentRequest : manages
+IShipmentRequestRepository ..> GeoLocation : uses
+IRouteMatchingService ..> ReturnRoute : uses
+IRouteMatchingService ..> ShipmentRequest : uses
+MatchProposalsController ..> MatchProposal : uses
+ReturnRoutesController ..> GeoLocation : creates
+ReturnRoutesController ..> TimeWindow : creates
+ReturnRoutesController ..> ReturnRoute : uses
+ShipmentRequestsController ..> GeoLocation : creates
+@enduml

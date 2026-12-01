@@ -1,0 +1,53 @@
+# Anexos
+
+## Anexo A. Estructura para la sección Objetivo del Estudiante (Student Outcome)
+
+Esta sección ya fue abordada y completada detalladamente en la sección introductoria (ver `front-matter/05-student-outcome.md`).
+
+
+## Anexo B. Estructura para el Informe de participación
+
+El *Final Project Individual Member Performance Report (by Team Leader)* será adjuntado como documento Word independiente en las entregas oficiales correspondientes por el líder del equipo, siguiendo el formato establecido.
+
+
+## Anexo C. Videos de Exposiciones
+
+A continuación, se listan progresivamente los enlaces a las exposiciones correspondientes a cada hito de evaluación del proyecto.
+
+| Hito | Título del Video | Enlace Microsoft Stream |
+| :--- | :--- | :--- |
+| **AV1** | Exposición Sprint Review AV1 | https://tinyurl.com/mrxzz2yd |
+| **TB1** | Exposición Sprint Review TB1 | https://tinyurl.com/457ck4x6 |
+| **AV2** | Exposición Sprint Review AV2 | https://tinyurl.com/2e76c6n3 |
+| **TB2** | Exposición Release Review TB2 |  |
+
+## Anexo D. Formato para Evaluación de User Experience según Heurísticas
+
+Las sesiones de validación aplicaron las tablas de heurísticas solicitadas, evidenciando las violaciones de principios, severidad (del 1 al 4) y las recomendaciones en la sección de Validation Interviews de este reporte (Capítulo 5).
+
+
+## Anexo E. Errores típicos en la traducción y uso de términos para Ingeniería de Software
+
+Se ha prestado atención minuciosa para evitar la transliteración y uso de Spanglish en términos técnicos como *deploy* o *test*, manteniendo el lenguaje oficial y la nomenclatura técnica estandarizada.
+
+
+
+# Anexo F. Event Storming Completo (Big Picture + Design Level)
+
+Este anexo contiene el tablero completo de Event Storming realizado para el proyecto Trazza, que incluye tanto el **Big Picture Event Storming** (sección 2.4) como el **Design-Level Event Storming** (sección 4.6.1).
+
+**Enlace al tablero interactivo en Figma:**  https://tinyurl.com/mt994x4d
+
+> El tablero permite explorar de forma interactiva todos los eventos, comandos, actores, políticas, agregados y bounded contexts identificados durante los talleres.
+
+
+## Anexo G. Diagrama de Base de Datos Completo (ERD)
+
+Este anexo contiene el diagrama entidad-relación completo de la base de datos de Trazza, organizado según los Bounded Contexts definidos mediante Domain-Driven Design.
+
+**Fuente del diagrama (PlantUML):** [`assets/diagram-as-code/trazza-er-diagram.puml`](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-report/blob/develop/assets/diagram-as-code/trazza-er-diagram.puml)
+
+![Diagrama Entidad-Relación completo - Trazza](../assets/images/chapter4/database-design/trazza-er-diagram.png)
+
+> El diagrama incluye las 29 tablas, con sus claves primarias, foráneas y restricciones de unicidad, de los Bounded Contexts IAM & Profiles, Matchmaking & Routing, Service Execution & Monitoring, Payment & Billing y Loyalty & Reputation.
+

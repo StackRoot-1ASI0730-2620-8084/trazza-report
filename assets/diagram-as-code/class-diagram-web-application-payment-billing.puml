@@ -1,0 +1,222 @@
+@startuml
+title Trazza - Class Diagram (Web Application, Payment & Billing)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+left to right direction
+
+package "Payment & Billing Bounded Context" as payment {
+
+    package "Domain" as pay_domain {
+
+        enum MonitoringType {
+            ROUTE
+            IOT_CARGO
+            FULL
+        }
+
+        enum PricingUnit {
+            PER_VEHICLE
+            PACKAGE
+        }
+
+        enum BillingPeriod {
+            MONTHLY
+        }
+
+        enum SubscriptionStatus {
+            ACTIVE
+            PAST_DUE
+            CANCELLED
+        }
+
+        enum SettlementStatus {
+            PENDING
+            MARKED_PAID
+            SETTLED
+        }
+
+        enum CompensationStatus {
+            PENDING
+            PAID_EXTERNALLY
+            WAIVED
+            DISPUTED
+        }
+
+        class Plan <<entity>> {
+            - code: string
+            - name: string
+            - monitoringType: MonitoringType
+            - pricingUnit: PricingUnit
+            - price: Number
+            - currency: string
+            - billingPeriod: BillingPeriod
+            - minVehicles: Number
+            - maxVehicles: Number|null
+            - includesIotDevice: boolean
+            + isPackage: boolean
+            + constructor(params)
+            + acceptsVehicleCount(count): boolean
+            + priceFor(count): Number
+        }
+
+        class Subscription <<entity>> {
+            - id: string
+            - plan: Plan
+            - status: SubscriptionStatus
+            - currentPeriodStart: string
+            - currentPeriodEnd: string
+            - monthlyAmount: Number
+            - vehicles: object[]
+            - payments: object[]
+            - cancelledAt: string|null
+            - createdAt: string
+            + isCancelled: boolean
+            + constructor(params)
+        }
+
+        class FreightSettlement <<entity>> {
+            - trip: object
+            - myRole: string
+            - amount: Number
+            - currency: string
+            - status: SettlementStatus
+            - merchantMarkedPaidAt: string|null
+            - carrierConfirmedAt: string|null
+            - externalReference: string|null
+            + canMarkPaid: boolean
+            + canConfirm: boolean
+            + constructor(params)
+        }
+
+        class CancellationCompensation <<entity>> {
+            - trip: object
+            - myRole: string
+            - amount: Number
+            - currency: string
+            - status: CompensationStatus
+            - createdAt: string
+            - settledAt: string|null
+            + isOpen: boolean
+            + canSettle: boolean
+            + canDispute: boolean
+            + constructor(params)
+        }
+
+        Plan "1" --> "1" MonitoringType : monitoringType
+        Plan "1" --> "1" PricingUnit : pricingUnit
+        Plan "1" --> "1" BillingPeriod : billingPeriod
+        Subscription "1" --> "1" SubscriptionStatus : status
+        FreightSettlement "1" --> "1" SettlementStatus : status
+        CancellationCompensation "1" --> "1" CompensationStatus : status
+        Subscription "0..*" --> "1" Plan : subscribes to
+    }
+
+    package "Infrastructure" as pay_infrastructure {
+
+        class BillingApi {
+            - plansPath: string
+            - subscriptionsPath: string
+            - settlementsPath: string
+            - compensationsPath: string
+            + listPlans(): Promise
+            + listSubscriptions(): Promise
+            + subscribe(planCode, vehicleIds): Promise
+            + renew(id): Promise
+            + cancelSubscription(id): Promise
+            + listSettlements(): Promise
+            + markPaid(tripId, externalReference): Promise
+            + confirmSettlement(tripId): Promise
+            + listCompensations(): Promise
+            + updateCompensation(tripId, action): Promise
+        }
+    }
+
+    package "Application" as pay_application {
+
+        class BillingStore <<store>> {
+            - plans: Plan[]
+            - subscriptions: Subscription[]
+            - settlements: FreightSettlement[]
+            - compensations: CancellationCompensation[]
+            + fetchPlans()
+            + fetchSubscriptions()
+            + subscribe(plan, vehicleIds): Subscription
+            + renew(subscription)
+            + cancelSubscription(subscription)
+            + fetchSettlements()
+            + markPaid(settlement, externalReference)
+            + confirmSettlement(settlement)
+            + updateCompensation(compensation, action)
+        }
+    }
+
+    package "Presentation" as pay_presentation {
+
+        package "Views" as pay_views {
+
+            class PlanList <<component>> {
+                - t: function
+                - router: Router
+                - store: BillingStore
+                - fleet: FleetStore
+                - dialogVisible: boolean
+                - plan: Plan|null
+                - vehicleIds: string[]
+                - sending: boolean
+                - vehicleOptions: computed
+                - total: computed
+                - validCount: computed
+                + rangeText(plan): string
+                + choose(selected)
+                + subscribe()
+            }
+
+            class SubscriptionList <<component>> {
+                - t: function
+                - locale: Ref
+                - confirm: function
+                - store: BillingStore
+                + renew(subscription)
+                + cancel(subscription)
+            }
+
+            class SettlementList <<component>> {
+                - t: function
+                - locale: Ref
+                - router: Router
+                - store: BillingStore
+                - payVisible: boolean
+                - reference: string
+                - target: FreightSettlement|null
+                + askPaid(settlement)
+                + markPaid()
+                + confirmReceived(settlement)
+                + compensate(compensation, action)
+                + openTrip(trip)
+            }
+        }
+    }
+}
+
+' ---- Classes of other bounded contexts, shown only to resolve relationships ----
+package "External references" as external #F5F5F5 {
+    class FleetStore <<store>> #EEEEEE
+    class Trip <<entity>> #EEEEEE
+    class Vehicle <<entity>> #EEEEEE
+}
+
+' ---- Relationships ----
+BillingStore "1" --> "1" BillingApi : calls
+BillingStore "1" ..> "0..*" Plan : manages
+BillingStore "1" ..> "0..*" Subscription : manages
+BillingStore "1" ..> "0..*" FreightSettlement : manages
+BillingStore "1" ..> "0..*" CancellationCompensation : manages
+PlanList "1" --> "1" BillingStore : uses
+PlanList "1" --> "1" FleetStore : uses
+SubscriptionList "1" --> "1" BillingStore : uses
+SettlementList "1" --> "1" BillingStore : uses
+FreightSettlement "0..1" ..> "1" Trip : settles
+CancellationCompensation "0..1" ..> "1" Trip : compensates
+Subscription "0..*" ..> "1..*" Vehicle : covers
+
+@enduml

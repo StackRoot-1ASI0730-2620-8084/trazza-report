@@ -1,0 +1,125 @@
+@startuml Trazza_Database_Diagram_Service_Execution_Monitoring_Bounded_Context
+title Trazza - Database Diagram - Service Execution & Monitoring Bounded Context
+hide circle
+hide methods
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 6
+skinparam dpi 150
+skinparam ArrowColor #444444
+
+entity "trips" as trips #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * public_id : binary(16) <<UQ>>
+  * match_proposal_id : bigint <<FK,UQ>>
+    driver_id : bigint <<FK>>
+  * agreed_rate : decimal(10,2)
+  * currency : char(3)
+  * status : varchar(20)
+    picked_up_at : timestamp
+    delivered_at : timestamp
+    confirmed_at : timestamp
+    cancelled_at : timestamp
+    cancelled_by_user_id : bigint <<FK>>
+    cancellation_reason : varchar(255)
+    total_distance_km : decimal(8,2)
+  * created_at : timestamp
+  * updated_at : timestamp
+}
+
+entity "trip_status_history" as trip_status_history #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+    from_status : varchar(20)
+  * to_status : varchar(20)
+    changed_by_user_id : bigint <<FK>>
+  * changed_at : timestamp
+}
+
+entity "tracking_points" as tracking_points #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+  * location : point
+    speed_kmh : decimal(6,2)
+  * source : varchar(10)
+  * recorded_at : timestamp
+}
+
+entity "deviation_alerts" as deviation_alerts #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+  * location : point
+  * deviation_km : decimal(8,2)
+  * detected_at : timestamp
+    notified_at : timestamp
+    acknowledged_at : timestamp
+}
+
+entity "incidents" as incidents #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+  * reported_by_user_id : bigint <<FK>>
+  * type : varchar(20)
+  * description : varchar(1000)
+  * status : varchar(20)
+    resolution : varchar(1000)
+  * reported_at : timestamp
+    resolved_at : timestamp
+}
+
+entity "incident_evidences" as incident_evidences #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * incident_id : bigint <<FK>>
+  * s3_key : varchar(512)
+  * uploaded_at : timestamp
+}
+
+entity "iot_devices" as iot_devices #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * serial_number : varchar(60) <<UQ>>
+  * status : varchar(20)
+    assigned_vehicle_id : bigint <<FK>>
+    loaned_at : timestamp
+  * created_at : timestamp
+}
+
+entity "drivers" as drivers #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "match_proposals" as match_proposals #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "users" as users #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "vehicles" as vehicles #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+match_proposals ||--o| trips : match_proposal_id
+drivers |o--o{ trips : driver_id
+users |o--o{ trips : cancelled_by_user_id
+trips ||--o{ trip_status_history : trip_id
+users |o--o{ trip_status_history : changed_by_user_id
+trips ||--o{ tracking_points : trip_id
+trips ||--o{ deviation_alerts : trip_id
+trips ||--o{ incidents : trip_id
+users ||--o{ incidents : reported_by_user_id
+incidents ||--o{ incident_evidences : incident_id
+vehicles |o--o{ iot_devices : assigned_vehicle_id
+@enduml
