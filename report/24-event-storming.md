@@ -21,7 +21,7 @@ A continuación, se presenta el esquema visual del Big Picture Event Storming. E
 ![Big Picture Event Storming As-Is - Fase de Cierre](../assets/images/chapter2/big-picture-event-storming/as-is-cierre.png)
 <p align="center"><em>Figura 2.4.4. Fase de Cierre. Fuente: elaboración propia en FigJam.</em></p>
 
-> Big Picture Event Storming (As-Is): [completar: enlace del FigJam As-Is]
+> Big Picture Event Storming (As-Is): https://www.figma.com/board/BvAITEgpN7W3CHoXmjdnHA/Untitled?node-id=0-1&p=f&t=MVElIq2OVrxnrD82-0
 
 ### Narrativas de Negocio (As-Is)
 
