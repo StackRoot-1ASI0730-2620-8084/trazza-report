@@ -522,7 +522,9 @@ Para revisar la Web Application desplegada se crearon dos cuentas de prueba, una
 El endpoint `GET /api/v1/health` de la API desplegada responde `{"status":"healthy","database":"connected"}`, lo que confirma la conexión con la base de datos.
 
 
-<!-- Pendiente: capturas de AWS Amplify, CloudFront y RDS en assets/images/chapter5/ -->
+La base de datos MySQL 8 se ejecuta en la instancia `trazza-mysql` de Amazon RDS (us-east-1).
+
+![Instancia trazza-mysql de Amazon RDS en estado Disponible](../assets/images/chapter5/sprint4/rds-trazza-mysql.png)
 
 
 
@@ -701,6 +703,10 @@ En AWS Amplify, la aplicación `trazza-landingpage-webapp` registra el despliegu
 La aplicación `trazza-frontend-webapp` registra el despliegue de la Web Application `v2.1.0` del 29/11/2026 a las 22:06 (hora de Lima), con la rama `main`.
 
 ![Historial de despliegues de la Web Application en AWS Amplify](../assets/images/chapter5/sprint4/amplify-webapp-deployments.png)
+
+La instancia `trazza-mysql` de Amazon RDS (MySQL 8) se mantiene disponible como base de datos de los Web Services.
+
+![Instancia trazza-mysql de Amazon RDS en estado Disponible](../assets/images/chapter5/sprint4/rds-trazza-mysql.png)
 
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
