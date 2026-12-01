@@ -10,8 +10,7 @@ A continuación se presentan los productos de software que utiliza el equipo, ag
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
 | :--- | :--- | :--- | :--- |
-| JetBrains YouTrack | Tablero ágil del Sprint 1 (To-do / In-Process / To-Review / Done) y seguimiento de las tareas asignadas a cada integrante. | SaaS | [https://trazza.youtrack.cloud](https://trazza.youtrack.cloud/agiles/204-1/current) |
-| Trello | Tablero ágil de los Sprints 2, 3 y 4 (To-do / In-Process / To-Review / Done) y seguimiento de las tareas de cada integrante. | SaaS | [https://trello.com](https://trello.com) |
+| Trello | Tablero ágil de los Sprints 1, 2, 3 y 4 (Sprint Goal / Stories / To-Do / In-Process / To-Review / To-Fix / Done) y seguimiento de las tareas de cada integrante. | SaaS | [https://trello.com](https://trello.com/b/L5cqmf6J/sprint-backlog-4) |
 | GitHub (Organization) | Organización `StackRoot-1ASI0730-2620-8084`, que agrupa los repositorios del proyecto y la gestión de Pull Requests y revisiones de código. | SaaS | [https://github.com/StackRoot-1ASI0730-2620-8084](https://github.com/StackRoot-1ASI0730-2620-8084) |
 | Microsoft Teams | Reuniones de Sprint Planning, Review y Retrospective del Sprint 1. | SaaS / Desktop | [https://teams.microsoft.com](https://teams.microsoft.com) |
 | Discord · Google Meet | Reuniones de Sprint Planning, Review y Retrospective y coordinación diaria del equipo desde el Sprint 2. | SaaS / Desktop | [https://discord.com](https://discord.com) · [https://meet.google.com](https://meet.google.com) |

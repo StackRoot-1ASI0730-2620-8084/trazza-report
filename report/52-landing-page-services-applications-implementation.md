@@ -42,7 +42,9 @@ Los aspectos del Sprint 1 son la implementación del Landing Page, el diseño de
 El objetivo del Sprint 1 fue publicar la primera versión del Landing Page. Las User Stories se descompusieron en tareas de 4 a 8 horas.
  
  
-**URL público del Board:** [https://trazza.youtrack.cloud/agiles/204-1/current](https://trazza.youtrack.cloud/agiles/204-1/current)
+**URL público del Board:** [https://trello.com/b/sFNeWdAk/sprint-backlog-1](https://trello.com/b/sFNeWdAk/sprint-backlog-1)
+
+![Sprint Backlog 1 en Trello](../assets/images/chapter5/trello/sprint-backlog-1.png)
  
 | Sprint # | Sprint 1 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -152,7 +154,9 @@ En esta sección se presentan los líderes y colaboradores responsables de los p
 
 El objetivo del Sprint 2 fue desplegar la primera versión del frontend de la Web Application. Las tareas se agruparon por bounded context y se trabajaron en el repositorio `trazza-webapp`. En paralelo se publicó una nueva versión del Landing Page en `trazza-website`.
 
-**URL público del Board:** [URL del Board del Sprint 2](https://trello.com/b/qQGOPUTO/sprint-backlog-2)
+**URL público del Board:** [https://trello.com/b/qQGOPUTO/sprint-backlog-2](https://trello.com/b/qQGOPUTO/sprint-backlog-2)
+
+![Sprint Backlog 2 en Trello](../assets/images/chapter5/trello/sprint-backlog-2.png)
 
 | Sprint # | Sprint 2 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -307,7 +311,9 @@ Los aspectos del Sprint 3 corresponden a los bounded contexts de los Web Service
 
 El objetivo del Sprint 3 fue implementar y desplegar los Web Services e integrar la Web Application. Cada bounded context se trabajó en su rama `feature/*` de `trazza-platform` y `trazza-webapp`, y se integró a `develop` mediante Pull Requests.
 
-**URL público del Board:** [URL del Board del Sprint 3](https://trello.com/b/W5B0Tjhs/sprint-backlog-3)
+**URL público del Board:** [https://trello.com/b/W5B0Tjhs/sprint-backlog-3](https://trello.com/b/W5B0Tjhs/sprint-backlog-3)
+
+![Sprint Backlog 3 en Trello](../assets/images/chapter5/trello/sprint-backlog-3.png)
 
 | Sprint # | Sprint 3 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -573,7 +579,9 @@ En esta sección se registra el avance en producto y en trabajo colaborativo del
 #### 5.2.4.3. Sprint Backlog 4
 El objetivo del Sprint 4 es consolidar, corregir y optimizar lo desarrollado en los Sprints 2 y 3 para la presentación final. Cada responsable trabaja su bounded context en ramas feature/* (mejoras) y fix/* (correcciones) de los repositorios trazza-platform, trazza-webapp y trazza-website, y los integra a develop mediante Pull Requests.
 
-**URL público del Board:** [URL del Board del Sprint 4](https://trello.com/b/L5cqmf6J/sprint-backlog-4)
+**URL público del Board:** [https://trello.com/b/L5cqmf6J/sprint-backlog-4](https://trello.com/b/L5cqmf6J/sprint-backlog-4)
+
+![Sprint Backlog 4 en Trello](../assets/images/chapter5/trello/sprint-backlog-4.png)
 
 Las tareas del Sprint 4 se iniciaron el miércoles 25/11/2026 y se completaron entre el 29/11/2026 y el 30/11/2026; las horas de cierre indicadas en la columna Status son aproximadas (hora de Lima).
 
