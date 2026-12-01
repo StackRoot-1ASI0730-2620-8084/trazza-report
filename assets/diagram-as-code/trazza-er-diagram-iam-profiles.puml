@@ -1,0 +1,140 @@
+@startuml Trazza_Database_Diagram_IAM_Profiles_Bounded_Context
+title Trazza - Database Diagram - IAM & Profiles Bounded Context
+hide circle
+hide methods
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 6
+skinparam dpi 150
+skinparam ArrowColor #444444
+
+entity "users" as users #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * public_id : binary(16) <<UQ>>
+  * email : varchar(255) <<UQ>>
+  * password_hash : varchar(255)
+  * is_active : boolean
+  * failed_login_count : smallint
+    locked_until : timestamp
+    last_login_at : timestamp
+  * created_at : timestamp
+  * updated_at : timestamp
+    deleted_at : timestamp
+}
+
+entity "user_roles" as user_roles #D9E4EC ##306B99 {
+  * user_id : bigint <<PK,FK>>
+  * role : varchar(20) <<PK>>
+  --
+  * granted_at : timestamp
+}
+
+entity "person_identities" as person_identities #D9E4EC ##306B99 {
+  * user_id : bigint <<PK,FK>>
+  --
+  * full_name : varchar(200)
+  * dni_encrypted : varbinary
+  * dni_hash : varbinary <<UQ>>
+  * dni_last3 : char(3)
+  * phone_encrypted : varbinary
+  * kyc_status : varchar(20)
+  * created_at : timestamp
+  * updated_at : timestamp
+}
+
+entity "identity_verifications" as identity_verifications #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * provider : varchar(30)
+  * status : varchar(20)
+    external_reference : varchar(100)
+    rejection_reason : varchar(255)
+    document_front_s3_key : varchar(512)
+    document_back_s3_key : varchar(512)
+  * submitted_at : timestamp
+    reviewed_at : timestamp
+}
+
+entity "refresh_tokens" as refresh_tokens #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * token_hash : varbinary
+  * expires_at : timestamp
+    revoked_at : timestamp
+  * created_at : timestamp
+}
+
+entity "carrier_profiles" as carrier_profiles #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK,UQ>>
+  * created_at : timestamp
+  * updated_at : timestamp
+}
+
+entity "merchant_profiles" as merchant_profiles #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK,UQ>>
+  * business_name : varchar(255)
+  * ruc : varchar(11) <<UQ>>
+  * business_type : varchar(100)
+  * created_at : timestamp
+  * updated_at : timestamp
+}
+
+entity "drivers" as drivers #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * carrier_profile_id : bigint <<FK>>
+  * full_name : varchar(200)
+    sex : char(1)
+  * experience_stars : tinyint
+  * is_active : boolean
+  * created_at : timestamp
+  * updated_at : timestamp
+}
+
+entity "vehicles" as vehicles #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * public_id : binary(16) <<UQ>>
+  * carrier_profile_id : bigint <<FK>>
+  * plate : varchar(10) <<UQ>>
+  * model : varchar(100)
+  * max_load_kg : decimal(10,2)
+  * cargo_length_m : decimal(5,2)
+  * cargo_width_m : decimal(5,2)
+  * cargo_height_m : decimal(5,2)
+  * cargo_volume_m3 : decimal(7,2)
+    photo_s3_key : varchar(512)
+  * is_active : boolean
+  * created_at : timestamp
+  * updated_at : timestamp
+}
+
+entity "saved_addresses" as saved_addresses #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * label : varchar(100)
+  * address : varchar(255)
+    district : varchar(100)
+  * location : point
+  * created_at : timestamp
+}
+
+users ||--o{ user_roles : user_id
+users ||--o| person_identities : user_id
+users ||--o{ identity_verifications : user_id
+users ||--o{ refresh_tokens : user_id
+users ||--o| carrier_profiles : user_id
+users ||--o| merchant_profiles : user_id
+carrier_profiles ||--o{ drivers : carrier_profile_id
+carrier_profiles ||--o{ vehicles : carrier_profile_id
+users ||--o{ saved_addresses : user_id
+@enduml

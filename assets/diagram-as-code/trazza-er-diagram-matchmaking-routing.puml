@@ -1,0 +1,108 @@
+@startuml Trazza_Database_Diagram_Matchmaking_Routing_Bounded_Context
+title Trazza - Database Diagram - Matchmaking & Routing Bounded Context
+hide circle
+hide methods
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 6
+skinparam dpi 150
+skinparam ArrowColor #444444
+
+entity "return_routes" as return_routes #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * public_id : binary(16) <<UQ>>
+  * carrier_profile_id : bigint <<FK>>
+  * vehicle_id : bigint <<FK>>
+    driver_id : bigint <<FK>>
+  * origin_address : varchar(255)
+  * origin_location : point
+  * destination_address : varchar(255)
+  * destination_location : point
+  * departure_at : timestamp
+  * max_shipments : tinyint
+  * status : varchar(20)
+  * created_at : timestamp
+  * updated_at : timestamp
+}
+
+entity "shipment_requests" as shipment_requests #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * public_id : binary(16) <<UQ>>
+  * merchant_profile_id : bigint <<FK>>
+  * description : varchar(500)
+  * weight_kg : decimal(10,2)
+  * volume_m3 : decimal(7,2)
+  * pickup_address : varchar(255)
+  * pickup_location : point
+  * delivery_address : varchar(255)
+  * delivery_location : point
+  * pickup_from : timestamp
+  * pickup_until : timestamp
+  * status : varchar(20)
+    cancelled_at : timestamp
+    cancellation_reason : varchar(255)
+  * created_at : timestamp
+  * updated_at : timestamp
+}
+
+entity "match_proposals" as match_proposals #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * public_id : binary(16) <<UQ>>
+  * shipment_request_id : bigint <<FK>>
+  * return_route_id : bigint <<FK>>
+  * offered_rate : decimal(10,2)
+  * currency : varchar(3)
+  * status : varchar(20)
+    responded_at : timestamp
+  * created_at : timestamp
+  * updated_at : timestamp
+}
+
+entity "messages" as messages #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * match_proposal_id : bigint <<FK>>
+  * sender_user_id : bigint <<FK>>
+  * content : varchar(2000)
+  * sent_at : timestamp
+    read_at : timestamp
+}
+
+entity "carrier_profiles" as carrier_profiles #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "drivers" as drivers #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "merchant_profiles" as merchant_profiles #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "users" as users #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+entity "vehicles" as vehicles #EDEDED ##9E9E9E {
+  * id : bigint <<PK>>
+  --
+}
+
+carrier_profiles ||--o{ return_routes : carrier_profile_id
+vehicles ||--o{ return_routes : vehicle_id
+drivers |o--o{ return_routes : driver_id
+merchant_profiles ||--o{ shipment_requests : merchant_profile_id
+shipment_requests ||--o{ match_proposals : shipment_request_id
+return_routes ||--o{ match_proposals : return_route_id
+match_proposals ||--o{ messages : match_proposal_id
+users ||--o{ messages : sender_user_id
+@enduml
