@@ -1,29 +1,40 @@
 ## 2.4. Big Picture Event Storming
 
-El Big Picture Event Storming es un taller de diseño colaborativo que permite modelar los flujos de negocio mediante la identificación de eventos de dominio, comandos, actores y sistemas externos. Para Trazza, esta técnica nos ayuda a descubrir el comportamiento del sistema logístico desde diferentes perspectivas.
+El Big Picture Event Storming es un taller de diseño colaborativo orientado a explorar y comprender el dominio del negocio en su estado actual (As-Is). En esta sesión, el equipo exploró el landscape general del transporte de carga terrestre y la logística para pymes en Lima, identificando los eventos de negocio más representativos, los actores participantes, las herramientas y canales que se utilizan actualmente y, fundamentalmente, los puntos de dolor (pain points) y cuellos de botella operativos que existen antes de la intervención de una plataforma digital.
 
-A continuación, se presenta el esquema visual del Event Storming:
+L El equipo siguió el procedimiento del Big Picture Event Storming: exploración de eventos de dominio en pasado, ordenamiento en una línea de tiempo, identificación de los actores y de las acciones manuales que los desencadenan, registro de las herramientas y reglas informales que se usan hoy, y marcación de los puntos de dolor. El resultado se organizó en cuatro fases: Onboarding, Emparejamiento, Ejecución y monitoreo, y Cierre. Al tratarse de un modelado As-Is, el tablero no incluye ningún sistema de Trazza; los eventos, herramientas y puntos de dolor se sustentan en las entrevistas (2.2.2) y su análisis (2.2.3).
 
-![Event Storming - Parte 1](../assets/images/chapter2/big-picture-event-storming/event-storming-1.png)
+A continuación, se presenta el esquema visual del Big Picture Event Storming. En el tablero, los post-its amarillos representan actores; los azules, comandos; los naranjas, eventos de dominio; los verdes, herramientas o canales actuales; los morados, reglas informales; y los rojos, puntos de dolor.
+
+![Big Picture Event Storming As-Is - Fase de Onboarding](../assets/images/chapter2/big-picture-event-storming/as-is-onboarding.png)
+<p align="center"><em>Figura 2.4.1. Fase de Onboarding. Fuente: elaboración propia en FigJam.</em></p>
 <br>
-![Event Storming - Parte 2](../assets/images/chapter2/big-picture-event-storming/event-storming-2.png)
+
+![Big Picture Event Storming As-Is - Fase de Emparejamiento](../assets/images/chapter2/big-picture-event-storming/as-is-emparejamiento.png)
+<p align="center"><em>Figura 2.4.2. Fase de Emparejamiento. Fuente: elaboración propia en FigJam.</em></p>
 <br>
-![Event Storming - Parte 3](../assets/images/chapter2/big-picture-event-storming/event-storming-3.png)
 
-> *Fuente: Elaboración propia en [Figma - Big Picture Event Storming](https://www.figma.com/board/WxMU6oKF4Vo3Z5UQ5XZrkm/Sin-t%C3%ADtulo?node-id=0-1&t=yjmq4uC9nUQyFJMh-1)*
+![Big Picture Event Storming As-Is - Fase de Ejecución y monitoreo](../assets/images/chapter2/big-picture-event-storming/as-is-ejecucion-monitoreo.png)
+<p align="center"><em>Figura 2.4.3. Fase de Ejecución y monitoreo. Fuente: elaboración propia en FigJam.</em></p>
+<br>
 
-### Narrativas de Negocio
+![Big Picture Event Storming As-Is - Fase de Cierre](../assets/images/chapter2/big-picture-event-storming/as-is-cierre.png)
+<p align="center"><em>Figura 2.4.4. Fase de Cierre. Fuente: elaboración propia en FigJam.</em></p>
 
-A partir de este análisis, se han derivado las siguientes narrativas principales que describen el comportamiento esperado del sistema:
+> Big Picture Event Storming (As-Is): https://www.figma.com/board/BvAITEgpN7W3CHoXmjdnHA/AS-IS?node-id=0-1&p=f&t=z44Swmzm1nfj6CPB-0
 
-**Narrativa 1: El Retorno Rentable (Perspectiva del Transportista)**
-Carlos finaliza una descarga en Lurín y no quiere volver con la tolva vacía hasta su cochera en Los Olivos. Abre Trazza y ejecuta Publicar Ruta de Retorno. En segundos, el motor de grafos cruza su trayecto y dispara Cliente encontrado. Carlos revisa la distancia del desvío, decide pulsar Aceptar Propuesta de Viaje y se traslada al almacén de la MYPE. Al llegar, presiona Confirmar Recojo de Carga, arranca el motor (Viaje iniciado) y se incorpora a la Panamericana Sur sabiendo que su retorno ya está cubierto económicamente.
+### Narrativas de Negocio (As-Is)
 
-**Narrativa 2: Despacho Confiable y Trazable (Perspectiva de la MYPE)**
-Lucía administra un taller textil en San Juan de Lurigancho y necesita trasladar 12 fardos de tela hacia una tienda en el Centro de Lima. Publica la solicitud con peso y volumen requeridos (Solicitud de Carga Publicada). El sistema le notifica una coincidencia compatible y le abre el canal de mensajería integrado. Lucía observa que el transportista cuenta con DNI validado y calificación superior a 4 estrellas. Una vez completado el trayecto, Lucía recibe la mercadería, presiona Confirmar Recepción Conforme, procesa el abono del flete y califica positivamente el servicio.
+A partir de la exploración del dominio actual, se han derivado las siguientes narrativas principales que reflejan el funcionamiento operativo cotidiano y los problemas reales que enfrentan los actores involucrados. Cada una se sustenta en los hallazgos del análisis de entrevistas (2.2.3) y alimenta el Design-Level EventStorming (4.6.1).
 
-**Narrativa 3: Alerta de Desvío en Ruta (Políticas de Telemetría IoT)**
-El camión avanza por la Vía de Evitamiento emitiendo ráfagas periódicas de posición (Coordenada GPS Registrada). Para esquivar un bloqueo imprevisto, el conductor toma un atajo hacia una zona no planificada. Al superar el umbral de los 2 km de desvío respecto a la polilínea calculada por OpenRouteService, la política de monitoreo se activa en segundo plano y emite una notificación de advertencia al cliente. El conductor retoma la ruta principal antes del límite de tiempo, el sistema restablece el estado de alerta a normal y la entrega concluye con la confirmación de la carga en destino.
+**Narrativa 1: La Búsqueda Informal y el Retorno Vacío (Perspectiva del Transportista)**
+Joaquín culmina la descarga de un flete de abarrotes en el Centro de Lima y se estaciona en la vía pública para evaluar su viaje de regreso hacia su base en La Molina. Con el objetivo de no regresar con la tolva vacía y perder dinero en combustible y peajes, abre su teléfono móvil y revisa manualmente múltiples grupos de WhatsApp de transportistas, además de realizar llamadas directas a conocidos y comerciantes habituales. Tras esperar cerca de una hora entre mensajes dispersos, tarifas no estandarizadas y solicitudes incompatibles con la capacidad de su vehículo, Joaquín no logra concretar ningún flete. Frustrado por el tiempo perdido y el tráfico acumulado en la Vía de Evitamiento, enciende el camión y retorna con la unidad vacía, asumiendo el gasto operativo con los ingresos obtenidos únicamente en el viaje de ida.
 
-**Narrativa 4: Cancelación Temprana y Compensación (Flujo Alternativo)**
-Un comerciante solicita un flete de urgencia, pero 20 minutos antes de la hora fijada para el recojo decide anular la operación pulsando Cancelar Solicitud de Viaje. La plataforma evalúa la política de penalidades: al ocurrir con el transportista ya en trayecto hacia el punto de carga, el sistema cobra una tasa de compensación básica al solicitante por lucro cesante, envía una notificación de liberación inmediata al camión y vuelve a dejar disponible el retorno del transportista en el motor de emparejamiento para que intente capturar otra carga cercana.
+**Narrativa 2: Coordinación Fragmentada e Incertidumbre en el Despacho (Perspectiva de la MYPE)**
+Jannet administra su emprendimiento de cosméticos en Ate y necesita trasladar urgentemente veinte paquetes de mercadería hacia diversos clientes en distritos vecinos. Al no contar con una flota de reparto propia, recurre a su proveedor de transporte habitual mediante llamadas y mensajes de WhatsApp. Sin embargo, el transportista le indica que sus unidades están ocupadas en otra ruta y no puede atenderla ese día. Ante la premura, Jannet solicita recomendaciones en grupos de comerciantes y contacta a un conductor desconocido. Tras negociar una tarifa de flete de manera informal y sin garantías claras, entrega los paquetes con alta preocupación, debiendo llamar repetidamente al conductor durante la tarde para saber si su mercadería sigue en camino o si ya fue entregada, careciendo de cualquier mecanismo de seguimiento en vivo.
+
+**Narrativa 3: Intermediación Abusiva y Riesgos en el Cobro (Fricción en Ruta)**
+Ariana, transportista independiente en San Juan de Lurigancho, termina un viaje de reparto interurbano y se acerca a una zona de descarga buscando conseguir carga hacia el norte de la ciudad. Un intermediario informal le ofrece conectarla con un comerciante que busca flete inmediato, pero le exige el pago de una comisión injusta solo por compartirle el número telefónico de contacto. Ariana acepta por necesidad de rentabilizar su retorno y se comunica con el cliente, acordando de palabra las condiciones del traslado y el pago. Durante todo el trayecto hacia el punto de destino, Ariana experimenta la incertidumbre de no saber si el cliente cumplirá con cancelar el dinero al descargar, arriesgando su tiempo y el desgaste de su furgón en un entorno de alta desconfianza.
+
+**Narrativa 4: Retrasos y Falta de Visibilidad en Entregas Críticas (Punto de Dolor de la Distribución)**
+Almendra, encargada de operaciones en una pyme tecnológica en La Victoria, acumula pedidos de computadoras y repuestos para ser recogidos al finalizar la tarde por una empresa de carga tercerizada, con la promesa comercial de entregarlos a sus clientes finales en menos de 24 horas. Ante una congestión vehicular severa en las avenidas principales de Lima, el transportista toma desvíos imprevistos y se demora más de lo acordado, sin poder comunicarse oportunamente con Almendra por estar al volante. Almendra empieza a recibir llamadas y reclamos de clientes insatisfechos y se ve imposibilitada de darles una respuesta precisa sobre la hora de llegada o la ubicación exacta de los equipos de alto valor, evidenciando una grave falta de trazabilidad y comunicación estructurada en el servicio tradicional.
