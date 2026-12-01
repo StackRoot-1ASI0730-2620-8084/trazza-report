@@ -149,10 +149,42 @@ Las contribuciones específicas en esta entrega se distribuyeron de la siguiente
 - **Gabriel Augusto Peñaranda Caldas (`gapc2024`):** Integración de la aplicación web y los *web services* con la API de OpenStreetMap (OSM), mejora del *branding* y refinamiento de las descripciones de los *User Personas*, completado del *Product Backlog*, además de la consolidación final del repositorio `Trazza-report` hacia la rama `main`.
 - **Rodrigo Matias Vite Celis (`rodriznnn`):** Actualización de la *Landing Page* con la incorporación de la sección *About-the-Product*, edición y publicación del video *About-the-Team*, y documentación de sus evidencias en el informe.
 
-#### Analíticas de colaboración y commits finales en Trazza-report (TB2)
+#### Analíticas de colaboración en Trazza-report (Contributors y Network Graph)
 
-![GitHub Contributors TB2](../../assets/images/tb2-contributors.png)
+**Contributors:**
 
-![GitHub Pulse TB2](../../assets/images/tb2-pulse.png)
+![GitHub Contributors Trazza-report - TB2](../../assets/images/tb2-report-contributors.png)
 
-![Commits finales en Trazza-report TB2](../../assets/images/tb2-commits.png)
+**Network Graph:**
+
+![GitHub Network Graph Trazza-report - TB2](../../assets/images/tb2-report-network-graph.png)
+
+#### Analíticas de colaboración en Trazza-website (Contributors y Network Graph)
+
+**Contributors:**
+
+![GitHub Contributors Trazza-website - TB2](../../assets/images/tb2-website-contributors.png)
+
+**Network Graph:**
+
+![GitHub Network Graph Trazza-website - TB2](../../assets/images/tb2-website-network-graph.png)
+
+#### Analíticas de colaboración en Trazza-webapp (Contributors y Network Graph)
+
+**Contributors:**
+
+![GitHub Contributors Trazza-webapp - TB2](../../assets/images/tb2-webapp-contributors.png)
+
+**Network Graph:**
+
+![GitHub Network Graph Trazza-webapp - TB2](../../assets/images/tb2-webapp-network-graph.png)
+
+#### Analíticas de colaboración en Trazza-platform (Contributors y Network Graph)
+
+**Contributors:**
+
+![GitHub Contributors Trazza-platform - TB2](../../assets/images/tb2-platform-contributors.png)
+
+**Network Graph:**
+
+![GitHub Network Graph Trazza-platform - TB2](../../assets/images/tb2-platform-network-graph.png)
