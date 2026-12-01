@@ -693,12 +693,12 @@ El 29/11/2026 se publicaron y desplegaron las siguientes versiones:
 
 | Producto | Versión | Servicio | URL |
 | :--- | :--- | :--- | :--- |
-| Landing Page | `v1.1.0` | AWS Amplify Hosting | https://main.d2c543oob0ogxp.amplifyapp.com |
+| Landing Page | `v1.1.0` (`v1.2.0` desde el 30/11/2026) | AWS Amplify Hosting | https://main.d2c543oob0ogxp.amplifyapp.com |
 | Web Application | `v2.1.0` | AWS Amplify Hosting | https://main.d32sst26l9v5eu.amplifyapp.com |
 | Web Services (Trazza Platform) | `v2.1.0` | Amazon CloudFront + Amazon EC2 (systemd) + Amazon RDS (MySQL 8) | https://d3mwl1okiudzcg.cloudfront.net/api/v1 |
 | Documentación de los Web Services | `v2.1.0` | Amazon CloudFront + Amazon EC2 | https://d3mwl1okiudzcg.cloudfront.net/swagger · https://d3mwl1okiudzcg.cloudfront.net/scalar/v1 |
 
-El 30/11/2026 se integró a `main` la versión `v1.2.0` del Landing Page, que agrega la sección del video *About-the-Team*.
+El 30/11/2026 se publicó y desplegó en AWS Amplify la versión `v1.2.0` del Landing Page, que agrega la sección del video *About-the-Team* ([release v1.2.0](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-website/releases/tag/v1.2.0)).
 
 En AWS Amplify, la aplicación `trazza-landingpage-webapp` registra el despliegue del Landing Page del 29/11/2026 a las 22:06 (hora de Lima), con la rama `main` y la URL pública del sitio.
 
