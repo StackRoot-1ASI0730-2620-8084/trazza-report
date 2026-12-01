@@ -526,6 +526,10 @@ La base de datos MySQL 8 se ejecuta en la instancia `trazza-mysql` de Amazon RDS
 
 ![Instancia trazza-mysql de Amazon RDS en estado Disponible](../assets/images/chapter5/sprint4/rds-trazza-mysql.png)
 
+La API se ejecuta como servicio systemd en la instancia `trazza-webApp` de Amazon EC2 (t3.small, Amazon Linux 2023), con la IP elástica `Trazza-webApp-IP`.
+
+![Instancia trazza-webApp de Amazon EC2 en ejecución](../assets/images/chapter5/sprint4/ec2-trazza-webapp.png)
+
 
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint
@@ -707,6 +711,10 @@ La aplicación `trazza-frontend-webapp` registra el despliegue de la Web Applica
 La instancia `trazza-mysql` de Amazon RDS (MySQL 8) se mantiene disponible como base de datos de los Web Services.
 
 ![Instancia trazza-mysql de Amazon RDS en estado Disponible](../assets/images/chapter5/sprint4/rds-trazza-mysql.png)
+
+La API se ejecuta como servicio systemd en la instancia `trazza-webApp` de Amazon EC2 (t3.small, Amazon Linux 2023), con la IP elástica `Trazza-webApp-IP`.
+
+![Instancia trazza-webApp de Amazon EC2 en ejecución](../assets/images/chapter5/sprint4/ec2-trazza-webapp.png)
 
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
