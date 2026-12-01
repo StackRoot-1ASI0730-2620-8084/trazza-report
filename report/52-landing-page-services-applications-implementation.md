@@ -34,7 +34,7 @@ Los aspectos del Sprint 1 son la implementación del Landing Page, el diseño de
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | L |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Medina Merma, Ingrid Melani | Grini913 | C | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
  
 #### 5.2.1.3. Sprint Backlog 1
@@ -149,7 +149,7 @@ En esta sección se presentan los líderes y colaboradores responsables de los p
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Medina Merma, Ingrid Melani | Grini913 | L | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | C | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2124 | C | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
 
 #### 5.2.2.3. Sprint Backlog 2
@@ -174,7 +174,7 @@ Las horas de cada tarea son una estimación a partir de los Story Points de sus 
 | US15 a US17, US24 | Service Execution & Monitoring | T06 | Vistas de viaje activo y seguimiento | Implementar viaje activo, seguimiento del envío e historiales de viajes y envíos. | 10 | Vite Celis, Rodrigo Matias | Done |
 | — | Payment & Billing: planes de suscripción | T07 | Bounded context de Billing | Implementar value objects, agregados, API, store, rutas y la vista de planes y facturación. | 8 | Lozano Quispe, Fabricio Jofred | Done |
 | — | Constraint: API simulada | T08 | Fake API con json-server | Exponer los recursos del frontend con `json-server` y apuntar `.env.production` al endpoint publicado. | 5 | Peñaranda Caldas, Gabriel Augusto | Done |
-| — | Constraint: despliegue | T09 | Despliegue del frontend en AWS Amplify | Publicar la rama `main` de `trazza-webapp` en AWS Amplify Hosting. | 4 | [Pendiente] | Done |
+| — | Constraint: despliegue | T09 | Despliegue del frontend en AWS Amplify | Publicar la rama `main` de `trazza-webapp` en AWS Amplify Hosting. | 4 | Peñaranda Caldas, Gabriel Augusto | Done |
 
 #### 5.2.2.4. Development Evidence for Sprint Review
 
