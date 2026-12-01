@@ -139,15 +139,15 @@ Durante la elaboración del avance AV2 correspondiente al Sprint 3, el equipo St
 ### Trabajo Final - TB2
 #### Versión 4.0 (período 14/11/2026 – 30/11/2026)
 
-Para la entrega del Trabajo Final (TB2), el equipo StackRoot realizó la actualización y cierre integral del informe, aplicando las correcciones pendientes para asegurar la total coherencia entre la documentación, los artefactos de diseño y el código en producción. Además de las asignaciones individuales, todos los integrantes participaron conjuntamente en la mejora del video *About-the-Team* (incorporando evidencias fotográficas de reuniones de equipo, experiencias personales en el curso y observaciones alineadas al *Student Outcome 3* de comunicación efectiva), la elaboración del *Keynote* y la grabación del video final de exposición.
+Para la entrega del Trabajo Final (TB2), el equipo StackRoot realizó la actualización y cierre integral del informe, aplicando las correcciones pendientes para asegurar la total coherencia entre la documentación, los artefactos de diseño y el código en producción. Además de las asignaciones individuales, todos los integrantes participaron conjuntamente en la mejora del video *About-the-Team* (incorporando evidencias fotográficas de reuniones de equipo, experiencias personales en el curso y observaciones alineadas al *Student Outcome 3* de comunicación efectiva), la elaboración del *Keynote* y la grabación del video final de exposición. Los cinco integrantes cumplieron con las tareas que se propusieron para esta entrega.
 
 Las contribuciones específicas en esta entrega se distribuyeron de la siguiente manera:
 
 - **Emanuel Renato Checalla Apaza (`Emanuelca135`):** Actualización del análisis de entrevistas y reestructuración de los diagramas de *Event Storming*, diferenciando el *Big Picture* (escenario *As-Is*) y el *Design Level* (escenario *To-Be*).
 - **Fabricio Jofred Lozano Quispe (`FabricioZz15`):** Actualización del diagrama de clases y del Diagrama Entidad-Relación (DER) para reflejar con exactitud el estado final del código fuente y la base de datos.
-- **Ingrid Melani Medina Merma (`Grini913`):** Revisión y completado de las matrices, casillas y registros pendientes en la documentación de los sprints.
-- **Gabriel Augusto Peñaranda Caldas (`gapc2024`):** Integración de la aplicación web y los *web services* con la API de OpenStreetMap (OSM), mejora del *branding* y refinamiento de las descripciones de los *User Personas*, además de la consolidación final del repositorio `Trazza-report` hacia la rama `main`.
-- **Rodrigo Matias Vite Celis (`rodriznnn`):** Actualización de la *Landing Page* con la incorporación de la sección *About-the-Product* y documentación de sus evidencias en el informe.
+- **Ingrid Melani Medina Merma (`Grini913`):** Revisión y completado de las matrices, casillas y registros pendientes en la documentación de los sprints anteriores y actualización del Sprint 4.
+- **Gabriel Augusto Peñaranda Caldas (`gapc2024`):** Integración de la aplicación web y los *web services* con la API de OpenStreetMap (OSM), mejora del *branding* y refinamiento de las descripciones de los *User Personas*, completado del *Product Backlog*, además de la consolidación final del repositorio `Trazza-report` hacia la rama `main`.
+- **Rodrigo Matias Vite Celis (`rodriznnn`):** Actualización de la *Landing Page* con la incorporación de la sección *About-the-Product*, edición y publicación del video *About-the-Team*, y documentación de sus evidencias en el informe.
 
 #### Analíticas de colaboración y commits finales en Trazza-report (TB2)
 
