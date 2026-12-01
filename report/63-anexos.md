@@ -19,7 +19,7 @@ A continuación, se listan progresivamente los enlaces a las exposiciones corres
 | **AV1** | Exposición Sprint Review AV1 | https://tinyurl.com/mrxzz2yd |
 | **TB1** | Exposición Sprint Review TB1 | https://tinyurl.com/457ck4x6 |
 | **AV2** | Exposición Sprint Review AV2 | https://tinyurl.com/2e76c6n3 |
-| **TF1** | Exposición Sprint Review TF1 |  |
+| **TB2** | Exposición Release Review TB2 | [upc-pre-202620-1asi0730-8084-StackRoot-expo-tb2.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBGadibirvQSY2QcjjY_jZ2AcA6jHfHPPKHhAb6oGzJysE?e=IL16Cc&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 
 ## Anexo D. Formato para Evaluación de User Experience según Heurísticas
 
@@ -45,6 +45,9 @@ Este anexo contiene el tablero completo de Event Storming realizado para el proy
 
 Este anexo contiene el diagrama entidad-relación completo de la base de datos de Trazza, organizado según los Bounded Contexts definidos mediante Domain-Driven Design.
 
-**Enlace al diagrama interactivo:**  https://dbdiagram.io/d/DBD-Trazza-6ac45a0d0f25a52d019c48b2
+**Fuente del diagrama (PlantUML):** [`assets/diagram-as-code/trazza-er-diagram.puml`](https://github.com/StackRoot-1ASI0730-2620-8084/trazza-report/blob/develop/assets/diagram-as-code/trazza-er-diagram.puml)
 
-> El diagrama permite explorar de forma interactiva todas las tablas, relaciones, claves primarias y foráneas de los Bounded Contexts: IAM & Profiles, Matchmaking & Routing, Service Execution & Monitoring, Payment & Billing y Loyalty & Reputation.
+![Diagrama Entidad-Relación completo - Trazza](../assets/images/chapter4/database-design/trazza-er-diagram.png)
+
+> El diagrama incluye las 29 tablas, con sus claves primarias, foráneas y restricciones de unicidad, de los Bounded Contexts IAM & Profiles, Matchmaking & Routing, Service Execution & Monitoring, Payment & Billing y Loyalty & Reputation.
+

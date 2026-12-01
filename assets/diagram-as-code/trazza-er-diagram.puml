@@ -1,149 +1,404 @@
-@startuml Trazza_ER_Diagram
+@startuml Trazza_Database_Diagram
+title Trazza - Database Diagram
 hide circle
 hide methods
-
 skinparam linetype ortho
-skinparam nodesep 70
-skinparam ranksep 60
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
-skinparam style strictuml
+skinparam roundcorner 6
+skinparam dpi 150
+skinparam ArrowColor #444444
 
-entity "USUARIO" as usuario {
-  * id : uuid <<PK>>
+entity "users" as users #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
   --
-  email : varchar
-  password_hash : varchar
-  rol : varchar
-  estado_cuenta : varchar
-  creado_en : timestamp
+  * public_id : binary(16) <<UQ>>
+  * email : varchar(255) <<UQ>>
+  * password_hash : varchar(255)
+  * is_active : boolean
+  * failed_login_count : smallint
+    locked_until : timestamp
+    last_login_at : timestamp
+  * created_at : timestamp
+  * updated_at : timestamp
+    deleted_at : timestamp
 }
 
-entity "PERFIL_TRANSPORTISTA" as perfil_transportista {
-  * id : uuid <<PK>>
+entity "user_roles" as user_roles #D9E4EC ##306B99 {
+  * user_id : bigint <<PK,FK>>
+  * role : varchar(20) <<PK>>
   --
-  usuario_id : uuid <<FK>>
-  dni : varchar
-  nombres : varchar
-  apellidos : varchar
-  telefono : varchar
-  estado_verificacion : varchar
+  * granted_at : timestamp
 }
 
-entity "PERFIL_EMPRENDEDOR" as perfil_emprendedor {
-  * id : uuid <<PK>>
+entity "person_identities" as person_identities #D9E4EC ##306B99 {
+  * user_id : bigint <<PK,FK>>
   --
-  usuario_id : uuid <<FK>>
-  razon_social : varchar
-  ruc : varchar
-  direccion_comercial : varchar
-  contacto : varchar
+  * full_name : varchar(200)
+  * dni_encrypted : varbinary
+  * dni_hash : varbinary <<UQ>>
+  * dni_last3 : char(3)
+  * phone_encrypted : varbinary
+  * kyc_status : varchar(20)
+  * created_at : timestamp
+  * updated_at : timestamp
 }
 
-entity "VEHICULO" as vehiculo {
-  * id : uuid <<PK>>
+entity "identity_verifications" as identity_verifications #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
   --
-  transportista_id : uuid <<FK>>
-  placa : varchar
-  tipo_carroceria : varchar
-  capacidad_carga_kg : decimal
-  volumen_m3 : decimal
+  * user_id : bigint <<FK>>
+  * provider : varchar(30)
+  * status : varchar(20)
+    external_reference : varchar(100)
+    rejection_reason : varchar(255)
+    document_front_s3_key : varchar(512)
+    document_back_s3_key : varchar(512)
+  * submitted_at : timestamp
+    reviewed_at : timestamp
 }
 
-entity "RUTA_RETORNO" as ruta_retorno {
-  * id : uuid <<PK>>
+entity "refresh_tokens" as refresh_tokens #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
   --
-  transportista_id : uuid <<FK>>
-  vehiculo_id : uuid <<FK>>
-  origen : varchar
-  destino : varchar
-  fecha_salida : timestamp
-  capacidad_disponible_kg : decimal
-  estado : varchar
+  * user_id : bigint <<FK>>
+  * token_hash : varbinary
+  * expires_at : timestamp
+    revoked_at : timestamp
+  * created_at : timestamp
 }
 
-entity "SOLICITUD_ENVIO" as solicitud_envio {
-  * id : uuid <<PK>>
+entity "carrier_profiles" as carrier_profiles #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
   --
-  emprendedor_id : uuid <<FK>>
-  origen : varchar
-  destino : varchar
-  fecha_limite_recojo : timestamp
-  peso_kg : decimal
-  volumen_m3 : decimal
-  descripcion_carga : text
-  estado : varchar
+  * user_id : bigint <<FK,UQ>>
+  * created_at : timestamp
+  * updated_at : timestamp
 }
 
-entity "PROPUESTA_MATCH" as propuesta_match {
-  * id : uuid <<PK>>
+entity "merchant_profiles" as merchant_profiles #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
   --
-  solicitud_envio_id : uuid <<FK>>
-  ruta_retorno_id : uuid <<FK>>
-  monto_ofrecido : decimal
-  tarifa_acordada : decimal
-  estado : varchar
-  creado_en : timestamp
+  * user_id : bigint <<FK,UQ>>
+  * business_name : varchar(255)
+  * ruc : varchar(11) <<UQ>>
+  * business_type : varchar(100)
+  * created_at : timestamp
+  * updated_at : timestamp
 }
 
-entity "VIAJE_LOGISTICO" as viaje_logistico {
-  * id : uuid <<PK>>
+entity "drivers" as drivers #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
   --
-  propuesta_match_id : uuid <<FK>>
-  fecha_recojo_real : timestamp
-  fecha_entrega_estimada : timestamp
-  estado_viaje : varchar
+  * carrier_profile_id : bigint <<FK>>
+  * full_name : varchar(200)
+    sex : char(1)
+  * experience_stars : tinyint
+  * is_active : boolean
+  * created_at : timestamp
+  * updated_at : timestamp
 }
 
-entity "INCIDENCIA" as incidencia {
-  * id : uuid <<PK>>
+entity "vehicles" as vehicles #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
   --
-  viaje_id : uuid <<FK>>
-  tipo_incidencia : varchar
-  descripcion : text
-  marca_tiempo : timestamp
-  atendida : boolean
+  * public_id : binary(16) <<UQ>>
+  * carrier_profile_id : bigint <<FK>>
+  * plate : varchar(10) <<UQ>>
+  * model : varchar(100)
+  * max_load_kg : decimal(10,2)
+  * cargo_length_m : decimal(5,2)
+  * cargo_width_m : decimal(5,2)
+  * cargo_height_m : decimal(5,2)
+  * cargo_volume_m3 : decimal(7,2)
+    photo_s3_key : varchar(512)
+  * is_active : boolean
+  * created_at : timestamp
+  * updated_at : timestamp
 }
 
-entity "TRANSACCION_PAGO" as transaccion_pago {
-  * id : uuid <<PK>>
+entity "saved_addresses" as saved_addresses #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
   --
-  viaje_id : uuid <<FK>>
-  monto_total : decimal
-  comision_plataforma : decimal
-  monto_neto_transportista : decimal
-  estado_pago : varchar
-  actualizado_en : timestamp
+  * user_id : bigint <<FK>>
+  * label : varchar(100)
+  * address : varchar(255)
+    district : varchar(100)
+  * location : point
+  * created_at : timestamp
 }
 
-entity "CALIFICACION" as calificacion {
-  * id : uuid <<PK>>
+entity "return_routes" as return_routes #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
   --
-  viaje_id : uuid <<FK>>
-  evaluador_id : uuid <<FK>>
-  evaluado_id : uuid <<FK>>
-  puntuacion : int
-  comentario : text
-  fecha : timestamp
+  * public_id : binary(16) <<UQ>>
+  * carrier_profile_id : bigint <<FK>>
+  * vehicle_id : bigint <<FK>>
+    driver_id : bigint <<FK>>
+  * origin_address : varchar(255)
+  * origin_location : point
+  * destination_address : varchar(255)
+  * destination_location : point
+  * departure_at : timestamp
+  * max_shipments : tinyint
+  * status : varchar(20)
+  * created_at : timestamp
+  * updated_at : timestamp
 }
 
-' Relaciones
-usuario ||--o| perfil_transportista : "tiene"
-usuario ||--o| perfil_emprendedor : "tiene"
+entity "shipment_requests" as shipment_requests #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * public_id : binary(16) <<UQ>>
+  * merchant_profile_id : bigint <<FK>>
+  * description : varchar(500)
+  * weight_kg : decimal(10,2)
+  * volume_m3 : decimal(7,2)
+  * pickup_address : varchar(255)
+  * pickup_location : point
+  * delivery_address : varchar(255)
+  * delivery_location : point
+  * pickup_from : timestamp
+  * pickup_until : timestamp
+  * status : varchar(20)
+    cancelled_at : timestamp
+    cancellation_reason : varchar(255)
+  * created_at : timestamp
+  * updated_at : timestamp
+}
 
-perfil_transportista ||--o{ vehiculo : "registra"
-perfil_transportista ||--o{ ruta_retorno : "publica"
-vehiculo ||--o{ ruta_retorno : "asignado a"
+entity "match_proposals" as match_proposals #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * public_id : binary(16) <<UQ>>
+  * shipment_request_id : bigint <<FK>>
+  * return_route_id : bigint <<FK>>
+  * offered_rate : decimal(10,2)
+  * currency : varchar(3)
+  * status : varchar(20)
+    responded_at : timestamp
+  * created_at : timestamp
+  * updated_at : timestamp
+}
 
-perfil_emprendedor ||--o{ solicitud_envio : "solicita"
+entity "messages" as messages #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * match_proposal_id : bigint <<FK>>
+  * sender_user_id : bigint <<FK>>
+  * content : varchar(2000)
+  * sent_at : timestamp
+    read_at : timestamp
+}
 
-solicitud_envio ||--o{ propuesta_match : "recibe"
-ruta_retorno ||--o{ propuesta_match : "genera"
+entity "trips" as trips #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * public_id : binary(16) <<UQ>>
+  * match_proposal_id : bigint <<FK,UQ>>
+    driver_id : bigint <<FK>>
+  * agreed_rate : decimal(10,2)
+  * currency : char(3)
+  * status : varchar(20)
+    picked_up_at : timestamp
+    delivered_at : timestamp
+    confirmed_at : timestamp
+    cancelled_at : timestamp
+    cancelled_by_user_id : bigint <<FK>>
+    cancellation_reason : varchar(255)
+    total_distance_km : decimal(8,2)
+  * created_at : timestamp
+  * updated_at : timestamp
+}
 
-propuesta_match ||--o| viaje_logistico : "deriva en"
+entity "trip_status_history" as trip_status_history #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+    from_status : varchar(20)
+  * to_status : varchar(20)
+    changed_by_user_id : bigint <<FK>>
+  * changed_at : timestamp
+}
 
-viaje_logistico ||--o{ incidencia : "registra"
-viaje_logistico ||--|| transaccion_pago : "genera"
-viaje_logistico ||--o{ calificacion : "recibe"
+entity "tracking_points" as tracking_points #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+  * location : point
+    speed_kmh : decimal(6,2)
+  * source : varchar(10)
+  * recorded_at : timestamp
+}
 
+entity "deviation_alerts" as deviation_alerts #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+  * location : point
+  * deviation_km : decimal(8,2)
+  * detected_at : timestamp
+    notified_at : timestamp
+    acknowledged_at : timestamp
+}
+
+entity "incidents" as incidents #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+  * reported_by_user_id : bigint <<FK>>
+  * type : varchar(20)
+  * description : varchar(1000)
+  * status : varchar(20)
+    resolution : varchar(1000)
+  * reported_at : timestamp
+    resolved_at : timestamp
+}
+
+entity "incident_evidences" as incident_evidences #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * incident_id : bigint <<FK>>
+  * s3_key : varchar(512)
+  * uploaded_at : timestamp
+}
+
+entity "iot_devices" as iot_devices #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * serial_number : varchar(60) <<UQ>>
+  * status : varchar(20)
+    assigned_vehicle_id : bigint <<FK>>
+    loaned_at : timestamp
+  * created_at : timestamp
+}
+
+entity "ratings" as ratings #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * trip_id : bigint <<FK>>
+  * rater_user_id : bigint <<FK>>
+  * rated_user_id : bigint <<FK>>
+  * score : tinyint
+    comment : varchar(500)
+  * created_at : timestamp
+}
+
+entity "loyalty_point_entries" as loyalty_point_entries #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+    trip_id : bigint <<FK>>
+  * points : int
+  * reason : varchar(20)
+  * created_at : timestamp
+}
+
+entity "plans" as plans #D9E4EC ##306B99 {
+  * id : smallint <<PK>>
+  --
+  * code : varchar(30) <<UQ>>
+  * name : varchar(100)
+  * monitoring_type : varchar(20)
+  * pricing_unit : varchar(20)
+  * price : decimal(10,2)
+  * currency : char(3)
+  * billing_period : varchar(20)
+  * min_vehicles : tinyint
+    max_vehicles : tinyint
+  * is_active : boolean
+}
+
+entity "subscriptions" as subscriptions #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * plan_id : smallint <<FK>>
+  * status : varchar(20)
+  * current_period_start : timestamp
+  * current_period_end : timestamp
+    gateway_subscription_id : varchar(100)
+    cancelled_at : timestamp
+  * created_at : timestamp
+}
+
+entity "subscription_vehicles" as subscription_vehicles #D9E4EC ##306B99 {
+  * subscription_id : bigint <<PK,FK>>
+  * vehicle_id : bigint <<PK,FK>>
+  --
+  * added_at : timestamp
+}
+
+entity "subscription_payments" as subscription_payments #D9E4EC ##306B99 {
+  * id : bigint <<PK>>
+  --
+  * subscription_id : bigint <<FK>>
+  * amount : decimal(10,2)
+  * currency : char(3)
+  * status : varchar(20)
+    gateway_payment_id : varchar(100)
+    paid_at : timestamp
+  * created_at : timestamp
+}
+
+entity "freight_settlements" as freight_settlements #D9E4EC ##306B99 {
+  * trip_id : bigint <<PK,FK>>
+  --
+  * amount : decimal(10,2)
+  * currency : char(3)
+    merchant_marked_paid_at : timestamp
+    carrier_confirmed_at : timestamp
+    external_reference : varchar(100)
+}
+
+entity "cancellation_compensations" as cancellation_compensations #D9E4EC ##306B99 {
+  * trip_id : bigint <<PK,FK>>
+  --
+  * amount : decimal(10,2)
+  * currency : char(3)
+  * status : varchar(20)
+  * created_at : timestamp
+    settled_at : timestamp
+}
+
+users ||--o{ user_roles : user_id
+users ||--o| person_identities : user_id
+users ||--o{ identity_verifications : user_id
+users ||--o{ refresh_tokens : user_id
+users ||--o| carrier_profiles : user_id
+users ||--o| merchant_profiles : user_id
+carrier_profiles ||--o{ drivers : carrier_profile_id
+carrier_profiles ||--o{ vehicles : carrier_profile_id
+users ||--o{ saved_addresses : user_id
+carrier_profiles ||--o{ return_routes : carrier_profile_id
+vehicles ||--o{ return_routes : vehicle_id
+drivers |o--o{ return_routes : driver_id
+merchant_profiles ||--o{ shipment_requests : merchant_profile_id
+shipment_requests ||--o{ match_proposals : shipment_request_id
+return_routes ||--o{ match_proposals : return_route_id
+match_proposals ||--o{ messages : match_proposal_id
+users ||--o{ messages : sender_user_id
+match_proposals ||--o| trips : match_proposal_id
+drivers |o--o{ trips : driver_id
+users |o--o{ trips : cancelled_by_user_id
+trips ||--o{ trip_status_history : trip_id
+users |o--o{ trip_status_history : changed_by_user_id
+trips ||--o{ tracking_points : trip_id
+trips ||--o{ deviation_alerts : trip_id
+trips ||--o{ incidents : trip_id
+users ||--o{ incidents : reported_by_user_id
+incidents ||--o{ incident_evidences : incident_id
+vehicles |o--o{ iot_devices : assigned_vehicle_id
+trips ||--o{ ratings : trip_id
+users ||--o{ ratings : rater_user_id
+users ||--o{ ratings : rated_user_id
+users ||--o{ loyalty_point_entries : user_id
+trips |o--o{ loyalty_point_entries : trip_id
+users ||--o{ subscriptions : user_id
+plans ||--o{ subscriptions : plan_id
+subscriptions ||--o{ subscription_vehicles : subscription_id
+vehicles ||--o{ subscription_vehicles : vehicle_id
+subscriptions ||--o{ subscription_payments : subscription_id
+trips ||--o| freight_settlements : trip_id
+trips ||--o| cancellation_compensations : trip_id
 @enduml

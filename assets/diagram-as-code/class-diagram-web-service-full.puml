@@ -1,0 +1,1565 @@
+@startuml
+title Trazza - Class Diagram (Web Service, by Bounded Context)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "IAM & Profiles Bounded Context" as bc1 {
+  package "Domain" as bc1_Domain {
+    package "Aggregates" as bc1_Domain_Aggregates {
+      class CarrierProfile <<aggregate root>> {
+          + Id: ulong
+          + UserId: ulong
+          + CreatedAt: DateTime
+          + UpdatedAt: DateTime
+
+          # CarrierProfile()
+          + CarrierProfile(userId: ulong)
+      }
+
+      class Driver <<aggregate root>> {
+          + Id: ulong
+          + CarrierProfileId: ulong
+          + FullName: string
+          + Sex: DriverSex?
+          + ExperienceStars: byte
+          + IsActive: bool
+          + CreatedAt: DateTime
+          + UpdatedAt: DateTime
+
+          # Driver()
+          + Driver(carrierProfileId: ulong, fullName: string, sex: DriverSex?, experienceStars: byte)
+          + Update(fullName: string, sex: DriverSex?, experienceStars: byte, isActive: bool): void
+          + Deactivate(): void
+      }
+
+      class IdentityVerification <<aggregate root>> {
+          + {static} SimulatedProvider: string
+          + Id: ulong
+          + UserId: ulong
+          + Provider: string
+          + Status: VerificationStatus
+          + ExternalReference: string?
+          + RejectionReason: string?
+          + DocumentFrontS3Key: string?
+          + DocumentBackS3Key: string?
+          + SubmittedAt: DateTime
+          + ReviewedAt: DateTime?
+
+          # IdentityVerification()
+          + IdentityVerification(userId: ulong, documentFrontS3Key: string?, documentBackS3Key: string?, now: DateTime)
+          + Validate(externalReference: string, now: DateTime): void
+          + Reject(reason: string, now: DateTime): void
+      }
+
+      class MerchantProfile <<aggregate root>> {
+          + Id: ulong
+          + UserId: ulong
+          + BusinessName: string
+          + Ruc: string
+          + BusinessType: string
+          + CreatedAt: DateTime
+          + UpdatedAt: DateTime
+
+          # MerchantProfile()
+          + MerchantProfile(userId: ulong, businessName: string, ruc: string, businessType: string)
+          + Update(businessName: string, businessType: string): void
+      }
+
+      class PersonIdentity <<aggregate root>> {
+          + UserId: ulong
+          + FullName: string
+          + DniEncrypted: byte[]
+          + DniHash: byte[]
+          + DniLast3: string
+          + PhoneEncrypted: byte[]
+          + KycStatus: KycStatus
+          + CreatedAt: DateTime
+          + UpdatedAt: DateTime
+
+          # PersonIdentity()
+          + PersonIdentity(userId: ulong, fullName: string, dniEncrypted: byte[], dniHash: byte[], dniLast3: string, phoneEncrypted: byte[])
+          + UpdateContact(fullName: string, phoneEncrypted: byte[]): void
+          + SetKycStatus(status: KycStatus): void
+      }
+
+      class RefreshToken <<aggregate root>> {
+          + Id: ulong
+          + UserId: ulong
+          + TokenHash: byte[]
+          + ExpiresAt: DateTime
+          + RevokedAt: DateTime?
+          + CreatedAt: DateTime
+
+          # RefreshToken()
+          + RefreshToken(userId: ulong, tokenHash: byte[], expiresAt: DateTime, now: DateTime)
+          + IsActive(now: DateTime): bool
+          + Revoke(now: DateTime): void
+      }
+
+      class SavedAddress <<aggregate root>> {
+          + Id: ulong
+          + UserId: ulong
+          + Label: string
+          + Address: string
+          + District: string?
+          + Latitude: double
+          + Longitude: double
+          + CreatedAt: DateTime
+      }
+
+      class User <<aggregate root>> {
+          + {static} MaxFailedLogins: int
+          + {static} LockoutDuration: TimeSpan
+          - _roles: List<UserRole>
+          + Id: ulong
+          + PublicId: Guid
+          + Email: string
+          + PasswordHash: string
+          + IsActive: bool
+          + FailedLoginCount: ushort
+          + LockedUntil: DateTime?
+          + LastLoginAt: DateTime?
+          + CreatedAt: DateTime
+          + UpdatedAt: DateTime
+          + DeletedAt: DateTime?
+          + Roles: IReadOnlyCollection<UserRole>
+          + CanSignIn: bool
+
+          # User()
+          + User(email: string, passwordHash: string)
+          + HasRole(role: UserRoleType): bool
+          + GrantRole(role: UserRoleType, now: DateTime): bool
+          + IsLocked(now: DateTime): bool
+          + RegisterFailedLogin(now: DateTime): void
+          + RegisterSuccessfulLogin(now: DateTime): void
+      }
+
+      class UserRole <<entity>> {
+          + UserId: ulong
+          + Role: UserRoleType
+          + GrantedAt: DateTime
+
+          # UserRole()
+          + UserRole(role: UserRoleType, grantedAt: DateTime)
+      }
+
+      class Vehicle <<aggregate root>> {
+          + Id: ulong
+          + PublicId: Guid
+          + CarrierProfileId: ulong
+          + Plate: string
+          + Model: string
+          + MaxLoadKg: decimal
+          + CargoLengthM: decimal
+          + CargoWidthM: decimal
+          + CargoHeightM: decimal
+          + CargoVolumeM3: decimal
+          + PhotoS3Key: string?
+          + IsActive: bool
+          + CreatedAt: DateTime
+          + UpdatedAt: DateTime
+
+          # Vehicle()
+          + Vehicle(carrierProfileId: ulong, plate: string, model: string, maxLoadKg: decimal, cargoLengthM: decimal, cargoWidthM: decimal, cargoHeightM: decimal, cargoVolumeM3: decimal, photoS3Key: string?)
+          + Update(plate: string, model: string, maxLoadKg: decimal, cargoLengthM: decimal, cargoWidthM: decimal, cargoHeightM: decimal, cargoVolumeM3: decimal, photoS3Key: string?, isActive: bool): void
+          + Deactivate(): void
+      }
+
+    }
+    package "Repositories" as bc1_Domain_Repositories {
+      interface ICarrierProfileRepository <<repository>> {
+          + FindByUserIdAsync(userId: ulong, cancellationToken: CancellationToken): Task<CarrierProfile?>
+      }
+
+      interface IDriverRepository <<repository>> {
+          + ListByCarrierAsync(carrierProfileId: ulong, cancellationToken: CancellationToken): Task<List<Driver>>
+      }
+
+      interface IIdentityVerificationRepository <<repository>> {
+          + ListByUserAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<IdentityVerification>>
+      }
+
+      interface IMerchantProfileRepository <<repository>> {
+          + FindByUserIdAsync(userId: ulong, cancellationToken: CancellationToken): Task<MerchantProfile?>
+          + ExistsByRucAsync(ruc: string, cancellationToken: CancellationToken): Task<bool>
+      }
+
+      interface IPersonIdentityRepository <<repository>> {
+          + FindByUserIdAsync(userId: ulong, cancellationToken: CancellationToken): Task<PersonIdentity?>
+          + ExistsByDniHashAsync(dniHash: byte[], cancellationToken: CancellationToken): Task<bool>
+      }
+
+      interface IRefreshTokenRepository <<repository>> {
+          + FindByHashAsync(tokenHash: byte[], cancellationToken: CancellationToken): Task<RefreshToken?>
+      }
+
+      interface ISavedAddressRepository <<repository>> {
+          + AddAsync(address: SavedAddress, cancellationToken: CancellationToken): Task<SavedAddress>
+          + ListByUserAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<SavedAddress>>
+          + DeleteAsync(id: ulong, userId: ulong, cancellationToken: CancellationToken): Task<bool>
+      }
+
+      interface IUserRepository <<repository>> {
+          + FindByEmailAsync(email: string, cancellationToken: CancellationToken): Task<User?>
+          + FindByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<User?>
+          + FindWithRolesAsync(id: ulong, cancellationToken: CancellationToken): Task<User?>
+          + ExistsByEmailAsync(email: string, cancellationToken: CancellationToken): Task<bool>
+      }
+
+      interface IVehicleRepository <<repository>> {
+          + ListByCarrierAsync(carrierProfileId: ulong, cancellationToken: CancellationToken): Task<List<Vehicle>>
+          + ListByIdsAsync(ids: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<Vehicle>>
+          + FindByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<Vehicle?>
+          + ExistsByPlateAsync(plate: string, exceptVehicleId: ulong?, cancellationToken: CancellationToken): Task<bool>
+      }
+
+    }
+    package "Services" as bc1_Domain_Services {
+      interface IFleetCommandService <<command service>> {
+          + Handle(command: CreateVehicleCommand, ct: CancellationToken): Task<Result<Vehicle, CommandError>>
+          + Handle(command: UpdateVehicleCommand, ct: CancellationToken): Task<Result<Vehicle, CommandError>>
+          + Handle(command: DeactivateVehicleCommand, ct: CancellationToken): Task<Result<Vehicle, CommandError>>
+          + Handle(command: CreateDriverCommand, ct: CancellationToken): Task<Result<Driver, CommandError>>
+          + Handle(command: UpdateDriverCommand, ct: CancellationToken): Task<Result<Driver, CommandError>>
+          + Handle(command: DeactivateDriverCommand, ct: CancellationToken): Task<Result<Driver, CommandError>>
+          + Handle(command: CreateSavedAddressCommand, ct: CancellationToken): Task<Result<SavedAddress, CommandError>>
+          + Handle(command: DeleteSavedAddressCommand, ct: CancellationToken): Task<Result<bool, CommandError>>
+      }
+
+      interface IFleetQueryService <<query service>> {
+          + ListVehiclesAsync(userId: ulong, ct: CancellationToken): Task<List<Vehicle>>
+          + ListDriversAsync(userId: ulong, ct: CancellationToken): Task<List<Driver>>
+          + ListSavedAddressesAsync(userId: ulong, ct: CancellationToken): Task<List<SavedAddress>>
+      }
+
+      interface IUserCommandService <<command service>> {
+          + Handle(command: SignUpCommand, ct: CancellationToken): Task<Result<AuthenticatedSession, CommandError>>
+          + Handle(command: SignInCommand, ct: CancellationToken): Task<Result<AuthenticatedSession, CommandError>>
+          + Handle(command: RefreshSessionCommand, ct: CancellationToken): Task<Result<AuthenticatedSession, CommandError>>
+          + Handle(command: SignOutCommand, ct: CancellationToken): Task<Result<bool, CommandError>>
+          + Handle(command: UpdateIdentityCommand, ct: CancellationToken): Task<Result<UserAccount, CommandError>>
+          + Handle(command: AddRoleCommand, ct: CancellationToken): Task<Result<UserAccount, CommandError>>
+          + Handle(command: UpdateMerchantProfileCommand, ct: CancellationToken): Task<Result<UserAccount, CommandError>>
+          + Handle(command: SubmitIdentityVerificationCommand, ct: CancellationToken): Task<Result<IdentityVerification, CommandError>>
+      }
+
+      interface IUserQueryService <<query service>> {
+          + GetAccountAsync(userId: ulong, ct: CancellationToken): Task<UserAccount?>
+          + ListVerificationsAsync(userId: ulong, ct: CancellationToken): Task<List<IdentityVerification>>
+      }
+
+    }
+    package "Value Objects" as bc1_Domain_ValueObjects {
+      class Dni <<value object>> {
+          + Value: string
+          + LastThree: string
+
+          + {static} Create(value: string?): Result<Dni, CommandError>
+          - {static} Pattern(): Regex
+      }
+
+      enum DriverSex {
+          F
+          M
+          X
+      }
+
+      class EmailAddress <<value object>> {
+          + Value: string
+
+          + {static} Create(value: string?): Result<EmailAddress, CommandError>
+          - {static} Pattern(): Regex
+      }
+
+      enum KycStatus {
+          Pending
+          Validated
+          Rejected
+      }
+
+      class LicensePlate <<value object>> {
+          + Value: string
+
+          + {static} Create(value: string?): Result<LicensePlate, CommandError>
+          - {static} NonAlphanumeric(): Regex
+      }
+
+      class Roles <<value object>> {
+          + {static} Carrier: string
+          + {static} Merchant: string
+      }
+
+      class Ruc <<value object>> {
+          + Value: string
+
+          + {static} Create(value: string?): Result<Ruc, CommandError>
+          - {static} Pattern(): Regex
+      }
+
+      enum UserRoleType {
+          Carrier
+          Merchant
+      }
+
+      enum VerificationStatus {
+          Submitted
+          Validated
+          Rejected
+      }
+
+    }
+  }
+  package "Interfaces" as bc1_Interfaces {
+    package "Controllers" as bc1_Interfaces_Controllers {
+      class AuthenticationController <<controller>> {
+          - userCommandService: IUserCommandService
+          - localizer: IStringLocalizer<SharedResource>
+
+          + SignUp(resource: SignUpResource, ct: CancellationToken): Task<IActionResult>
+          + SignIn(resource: SignInResource, ct: CancellationToken): Task<IActionResult>
+          + Refresh(resource: RefreshSessionResource, ct: CancellationToken): Task<IActionResult>
+          + SignOut(resource: RefreshSessionResource, ct: CancellationToken): Task<IActionResult>
+      }
+
+      class DriversController <<controller>> {
+          - fleetCommandService: IFleetCommandService
+          - fleetQueryService: IFleetQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + List(ct: CancellationToken): Task<IActionResult>
+          + Create(resource: SaveDriverResource, ct: CancellationToken): Task<IActionResult>
+          + Update(driverId: ulong, resource: SaveDriverResource, ct: CancellationToken): Task<IActionResult>
+          + Deactivate(driverId: ulong, ct: CancellationToken): Task<IActionResult>
+      }
+
+      class SavedAddressesController <<controller>> {
+          - fleetCommandService: IFleetCommandService
+          - fleetQueryService: IFleetQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + List(ct: CancellationToken): Task<IActionResult>
+          + Create(resource: CreateSavedAddressResource, ct: CancellationToken): Task<IActionResult>
+          + Delete(savedAddressId: ulong, ct: CancellationToken): Task<IActionResult>
+      }
+
+      class UsersController <<controller>> {
+          - userCommandService: IUserCommandService
+          - userQueryService: IUserQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + GetMe(ct: CancellationToken): Task<IActionResult>
+          + UpdateIdentity(resource: UpdateIdentityResource, ct: CancellationToken): Task<IActionResult>
+          + AddRole(resource: AddRoleResource, ct: CancellationToken): Task<IActionResult>
+          + UpdateMerchantProfile(resource: UpdateMerchantProfileResource, ct: CancellationToken): Task<IActionResult>
+          + ListIdentityVerifications(ct: CancellationToken): Task<IActionResult>
+          + SubmitIdentityVerification(resource: SubmitIdentityVerificationResource, ct: CancellationToken): Task<IActionResult>
+      }
+
+      class VehiclesController <<controller>> {
+          - fleetCommandService: IFleetCommandService
+          - fleetQueryService: IFleetQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + List(ct: CancellationToken): Task<IActionResult>
+          + Create(resource: SaveVehicleResource, ct: CancellationToken): Task<IActionResult>
+          + Update(vehicleId: Guid, resource: SaveVehicleResource, ct: CancellationToken): Task<IActionResult>
+          + Deactivate(vehicleId: Guid, ct: CancellationToken): Task<IActionResult>
+      }
+
+    }
+  }
+}
+
+Driver "1" --> "0..1" DriverSex : sex
+IdentityVerification "1" --> "1" VerificationStatus : status
+PersonIdentity "1" --> "1" KycStatus : kycStatus
+User "1" *-- "0..*" UserRole : roles
+UserRole "1" --> "1" UserRoleType : role
+AuthenticationController "1" --> "1" IUserCommandService : userCommandService
+VehiclesController "1" --> "1" IFleetCommandService : fleetCommandService
+VehiclesController "1" --> "1" IFleetQueryService : fleetQueryService
+DriversController "1" --> "1" IFleetCommandService : fleetCommandService
+DriversController "1" --> "1" IFleetQueryService : fleetQueryService
+SavedAddressesController "1" --> "1" IFleetCommandService : fleetCommandService
+SavedAddressesController "1" --> "1" IFleetQueryService : fleetQueryService
+UsersController "1" --> "1" IUserCommandService : userCommandService
+UsersController "1" --> "1" IUserQueryService : userQueryService
+IUserRepository ..> User : manages
+IPersonIdentityRepository ..> PersonIdentity : manages
+IIdentityVerificationRepository ..> IdentityVerification : manages
+IRefreshTokenRepository ..> RefreshToken : manages
+ICarrierProfileRepository ..> CarrierProfile : manages
+IMerchantProfileRepository ..> MerchantProfile : manages
+IDriverRepository ..> Driver : manages
+IVehicleRepository ..> Vehicle : manages
+ISavedAddressRepository ..> SavedAddress : uses / manages
+IUserCommandService ..> IdentityVerification : returns
+IUserQueryService ..> IdentityVerification : returns
+IFleetCommandService ..> Vehicle : returns
+IFleetCommandService ..> Driver : returns
+IFleetCommandService ..> SavedAddress : returns
+IFleetQueryService ..> Vehicle : returns
+IFleetQueryService ..> Driver : returns
+IFleetQueryService ..> SavedAddress : returns
+CarrierProfile "0..1" --> "1" User : userId
+MerchantProfile "0..1" --> "1" User : userId
+Vehicle "0..*" --> "1" CarrierProfile : carrierProfileId
+Driver "0..*" --> "1" CarrierProfile : carrierProfileId
+IdentityVerification "0..*" --> "1" User : userId
+PersonIdentity "0..1" --> "1" User : userId
+RefreshToken "0..*" --> "1" User : userId
+
+package "Matchmaking & Routing Bounded Context" as bc2 {
+  package "Domain" as bc2_Domain {
+    package "Aggregates" as bc2_Domain_Aggregates {
+      class MatchProposal <<aggregate root>> {
+          + Id: MatchProposalId
+          + PublicId: Guid
+          + ShipmentRequestId: ShipmentRequestId
+          + ReturnRouteId: ReturnRouteId
+          + OfferedRate: Money
+          + Status: EMatchProposalStatus
+          + RespondedAt: DateTimeOffset?
+          + IsPending: bool
+          + IsAccepted: bool
+          + CreatedAt: DateTimeOffset?
+          + UpdatedAt: DateTimeOffset?
+
+          + MatchProposal()
+          + MatchProposal(shipmentRequestId: ShipmentRequestId, returnRouteId: ReturnRouteId, offeredRate: Money)
+          + RaiseSubmitted(): void
+          + Accept(now: DateTimeOffset): Error
+          + Reject(now: DateTimeOffset): Error
+          + Expire(): Error
+          + Cancel(now: DateTimeOffset): Error
+      }
+
+      class Message <<aggregate root>> {
+          + {static} MaxContentLength: int
+          + Id: MessageId
+          + MatchProposalId: MatchProposalId
+          + SenderUserId: UserId
+          + Content: string
+          + SentAt: DateTimeOffset
+          + ReadAt: DateTimeOffset?
+          + IsRead: bool
+
+          + Message()
+          + Message(matchProposalId: MatchProposalId, senderUserId: UserId, content: string, sentAt: DateTimeOffset)
+          + RaiseSent(): void
+          + MarkAsRead(now: DateTimeOffset): void
+          + {static} IsValidContent(content: string?): bool
+      }
+
+      class ReturnRoute <<aggregate root>> {
+          + {static} DefaultMaxShipments: byte
+          + Id: ReturnRouteId
+          + PublicId: Guid
+          + CarrierProfileId: CarrierProfileId
+          + VehicleId: VehicleId
+          + DriverId: DriverId?
+          + Origin: AddressPoint
+          + Destination: AddressPoint
+          + DepartureAt: DateTimeOffset
+          + MaxShipments: byte
+          + Status: EReturnRouteStatus
+          + IsPublished: bool
+          + CreatedAt: DateTimeOffset?
+          + UpdatedAt: DateTimeOffset?
+
+          + ReturnRoute()
+          + ReturnRoute(carrierProfileId: CarrierProfileId, vehicleId: VehicleId, driverId: DriverId?, origin: AddressPoint, destination: AddressPoint, departureAt: DateTimeOffset, maxShipments: byte)
+          + RaisePublished(): void
+          + EnsureCanTakeShipment(acceptedShipments: int, acceptedWeightKg: decimal, cargo: Cargo, vehicleMaxLoadKg: decimal): Error
+          + RegisterAcceptedShipment(acceptedShipmentsAfter: int): Error
+          + MarkFull(): Error
+          + Reopen(): Error
+          + Start(): Error
+          + Complete(): Error
+          + Cancel(): Error
+          ~ AssignGeneratedId(id: ReturnRouteId): void
+          ~ ApplyLocations(origin: GeoLocation, destination: GeoLocation): void
+      }
+
+      class ShipmentRequest <<aggregate root>> {
+          + {static} MaxDescriptionLength: int
+          + {static} MaxCancellationReasonLength: int
+          + Id: ShipmentRequestId
+          + PublicId: Guid
+          + MerchantProfileId: MerchantProfileId
+          + Description: string
+          + Cargo: Cargo
+          + Pickup: AddressPoint
+          + Delivery: AddressPoint
+          + PickupWindow: TimeWindow
+          + Status: EShipmentRequestStatus
+          + CancelledAt: DateTimeOffset?
+          + CancellationReason: string?
+          + IsOpen: bool
+          + CreatedAt: DateTimeOffset?
+          + UpdatedAt: DateTimeOffset?
+
+          + ShipmentRequest()
+          + ShipmentRequest(merchantProfileId: MerchantProfileId, description: string, cargo: Cargo, pickup: AddressPoint, delivery: AddressPoint, pickupWindow: TimeWindow)
+          + RaiseCreated(): void
+          + MarkMatched(): Error
+          + Reopen(): Error
+          + MarkInTransit(): Error
+          + MarkDelivered(): Error
+          + Cancel(reason: string?, now: DateTimeOffset): Error
+          ~ AssignGeneratedId(id: ShipmentRequestId): void
+          ~ ApplyLocations(pickup: GeoLocation, delivery: GeoLocation): void
+      }
+
+    }
+    package "Repositories" as bc2_Domain_Repositories {
+      interface IMatchProposalRepository <<repository>> {
+          + FindByShipmentRequestIdAsNoTrackingAsync(shipmentRequestId: ShipmentRequestId, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + FindByReturnRouteIdAsNoTrackingAsync(returnRouteId: ReturnRouteId, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + ExistsAsync(shipmentRequestId: ShipmentRequestId, returnRouteId: ReturnRouteId, cancellationToken: CancellationToken): Task<bool>
+          + ListPendingByShipmentRequestIdAsync(shipmentRequestId: ShipmentRequestId, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + GetAcceptedLoadAsync(returnRouteId: ReturnRouteId, cancellationToken: CancellationToken): Task<(int Shipments, decimal WeightKg)>
+          + FindIdByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<MatchProposalId?>
+          + FindPublicIdsAsync(ids: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<IReadOnlyDictionary<ulong, Guid>>
+          + FindByReturnRouteIdsAsNoTrackingAsync(ids: IReadOnlyCollection<ReturnRouteId>, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + FindByShipmentRequestIdsAsNoTrackingAsync(ids: IReadOnlyCollection<ShipmentRequestId>, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+      }
+
+      interface IMessageRepository <<repository>> {
+          + FindByMatchProposalIdAsNoTrackingAsync(matchProposalId: MatchProposalId, cancellationToken: CancellationToken): Task<IEnumerable<Message>>
+          + DeleteByMatchProposalIdAsync(matchProposalId: MatchProposalId, cancellationToken: CancellationToken): Task<int>
+          + ListUnreadSentByOthersAsync(matchProposalId: MatchProposalId, reader: UserId, cancellationToken: CancellationToken): Task<IEnumerable<Message>>
+      }
+
+      interface IReturnRouteRepository <<repository>> {
+          + FindByCarrierProfileIdAsNoTrackingAsync(carrierProfileId: CarrierProfileId, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRoute>>
+          + FindByIdForUpdateAsync(returnRouteId: ReturnRouteId, cancellationToken: CancellationToken): Task<ReturnRoute?>
+          + SearchPublishedAsNoTrackingAsync(pickup: GeoLocation, delivery: GeoLocation, pickupWindow: TimeWindow, maxDistanceKm: double, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRoute>>
+          + FindIdByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ReturnRouteId?>
+          + FindPublicIdsAsync(ids: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<IReadOnlyDictionary<ulong, Guid>>
+      }
+
+      interface IShipmentRequestRepository <<repository>> {
+          + FindByMerchantProfileIdAsNoTrackingAsync(merchantProfileId: MerchantProfileId, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + SearchOpenAsNoTrackingAsync(origin: GeoLocation, destination: GeoLocation, departureAt: DateTimeOffset, maxDistanceKm: double, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + FindIdByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ShipmentRequestId?>
+          + FindPublicIdsAsync(ids: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<IReadOnlyDictionary<ulong, Guid>>
+          + ListOpenAsNoTrackingAsync(now: DateTimeOffset, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+      }
+
+    }
+    package "Services" as bc2_Domain_Services {
+      interface IRouteMatchingService {
+          + IsCompatible(route: ReturnRoute, request: ShipmentRequest, maxDistanceKm: double): bool
+          + DistanceScoreKm(route: ReturnRoute, request: ShipmentRequest): double
+      }
+
+    }
+    package "Value Objects" as bc2_Domain_ValueObjects {
+      class AddressPoint <<value object>> {
+          + Address: string
+          + Location: GeoLocation
+          + {static} MaxAddressLength: int
+          + IsValid: bool
+
+          + AddressPoint()
+      }
+
+      class Cargo <<value object>> {
+          + WeightKg: decimal
+          + VolumeM3: decimal
+          + IsValid: bool
+
+          + Cargo()
+          + Cargo(weightKg: decimal, volumeM3: decimal)
+      }
+
+      class CarrierProfileId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: CarrierProfileId): implicit operator
+          + {static} CarrierProfileId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class DriverId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: DriverId): implicit operator
+          + {static} DriverId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      enum EMatchProposalStatus {
+          Pending
+          Accepted
+          Rejected
+          Expired
+          Cancelled
+      }
+
+      enum EReturnRouteStatus {
+          Published
+          Full
+          InProgress
+          Completed
+          Cancelled
+      }
+
+      enum EShipmentRequestStatus {
+          Open
+          Matched
+          InTransit
+          Delivered
+          Cancelled
+      }
+
+      class GeoLocation <<value object>> {
+          + Latitude: double
+          + Longitude: double
+          - {static} EarthRadiusKm: double
+          + IsValid: bool
+
+          + GeoLocation()
+          + DistanceKmTo(other: GeoLocation): double
+          - {static} ToRadians(degrees: double): double
+      }
+
+      class MatchProposalId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: MatchProposalId): implicit operator
+          + {static} MatchProposalId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class MerchantProfileId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: MerchantProfileId): implicit operator
+          + {static} MerchantProfileId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class MessageId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: MessageId): implicit operator
+          + {static} MessageId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class ReturnRouteId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: ReturnRouteId): implicit operator
+          + {static} ReturnRouteId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class ShipmentRequestId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: ShipmentRequestId): implicit operator
+          + {static} ShipmentRequestId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class TimeWindow <<value object>> {
+          + From: DateTimeOffset
+          + Until: DateTimeOffset
+          + IsValid: bool
+
+          + TimeWindow()
+          + Contains(moment: DateTimeOffset): bool
+      }
+
+      class UserId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: UserId): implicit operator
+          + {static} UserId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+      class VehicleId <<value object>> {
+          + Value: ulong
+
+          + {static} ulong(id: VehicleId): implicit operator
+          + {static} VehicleId(value: ulong): implicit operator
+          + ToString(): string
+      }
+
+    }
+  }
+  package "Application" as bc2_Application {
+    package "Command Services" as bc2_Application_CommandServices {
+      interface IMatchProposalCommandService <<command service>> {
+          + Handle(command: SubmitMatchProposalCommand, cancellationToken: CancellationToken): Task<Result<MatchProposal>>
+          + Handle(command: AcceptMatchProposalCommand, cancellationToken: CancellationToken): Task<Result<MatchProposal>>
+          + Handle(command: RejectMatchProposalCommand, cancellationToken: CancellationToken): Task<Result<MatchProposal>>
+          + Handle(command: CancelMatchProposalCommand, cancellationToken: CancellationToken): Task<Result<MatchProposal>>
+      }
+
+      interface IMessageCommandService <<command service>> {
+          + Handle(command: SendMessageCommand, cancellationToken: CancellationToken): Task<Result<Message>>
+          + Handle(command: MarkMessagesAsReadCommand, cancellationToken: CancellationToken): Task<Result<int>>
+      }
+
+      interface IReturnRouteCommandService <<command service>> {
+          + Handle(command: PublishReturnRouteCommand, cancellationToken: CancellationToken): Task<Result<ReturnRoute>>
+          + Handle(command: CancelReturnRouteCommand, cancellationToken: CancellationToken): Task<Result<ReturnRoute>>
+      }
+
+      interface IShipmentRequestCommandService <<command service>> {
+          + Handle(command: CreateShipmentRequestCommand, cancellationToken: CancellationToken): Task<Result<ShipmentRequest>>
+          + Handle(command: CancelShipmentRequestCommand, cancellationToken: CancellationToken): Task<Result<ShipmentRequest>>
+      }
+
+    }
+    package "Query Services" as bc2_Application_QueryServices {
+      interface IMatchProposalQueryService <<query service>> {
+          + Handle(query: GetMatchProposalByIdQuery, cancellationToken: CancellationToken): Task<MatchProposal?>
+          + Handle(query: GetProposalsByRouteQuery, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + Handle(query: GetProposalsByShipmentQuery, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+          + Handle(query: GetProposalsByUserQuery, cancellationToken: CancellationToken): Task<IEnumerable<MatchProposal>>
+      }
+
+      interface IMessageQueryService <<query service>> {
+          + Handle(query: GetMessagesByProposalQuery, cancellationToken: CancellationToken): Task<Result<IEnumerable<Message>>>
+      }
+
+      interface IPublicIdQueryService <<query service>> {
+          + FindReturnRouteIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ReturnRouteId?>
+          + FindShipmentRequestIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ShipmentRequestId?>
+          + FindMatchProposalIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<MatchProposalId?>
+          + FetchProposalPublicIdsAsync(proposals: IEnumerable<MatchProposal>, cancellationToken: CancellationToken): Task<ProposalPublicIds>
+      }
+
+      interface IReturnRouteQueryService <<query service>> {
+          + Handle(query: GetReturnRouteByIdQuery, cancellationToken: CancellationToken): Task<ReturnRoute?>
+          + Handle(query: SearchReturnRoutesQuery, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRoute>>
+          + Handle(query: GetReturnRoutesByCarrierQuery, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRoute>>
+          + Handle(query: GetSuggestedReturnRoutesQuery, cancellationToken: CancellationToken): Task<Result<IEnumerable<ReturnRoute>>>
+      }
+
+      interface IShipmentRequestQueryService <<query service>> {
+          + Handle(query: GetShipmentRequestByIdQuery, cancellationToken: CancellationToken): Task<ShipmentRequest?>
+          + Handle(query: GetShipmentRequestsByMerchantQuery, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + Handle(query: SearchOpenShipmentRequestsQuery, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + Handle(query: GetOpenShipmentRequestsQuery, cancellationToken: CancellationToken): Task<IEnumerable<ShipmentRequest>>
+          + Handle(query: GetSuggestedShipmentRequestsQuery, cancellationToken: CancellationToken): Task<Result<IEnumerable<ShipmentRequest>>>
+      }
+
+    }
+  }
+  package "Interfaces" as bc2_Interfaces {
+    package "Controllers" as bc2_Interfaces_Controllers {
+      class MatchProposalsController <<controller>> {
+          - matchProposalCommandService: IMatchProposalCommandService
+          - matchProposalQueryService: IMatchProposalQueryService
+          - executionContextFacade: IExecutionContextFacade
+          - publicIdQueryService: IPublicIdQueryService
+          - problemDetailsFactory: ProblemDetailsFactory
+
+          + SubmitMatchProposal(resource: SubmitMatchProposalResource, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetMatchProposals(cancellationToken: CancellationToken): Task<IActionResult>
+          + GetMatchProposalById(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + AcceptMatchProposal(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          - FindTripIdAsync(matchProposalId: ulong, cancellationToken: CancellationToken): Task<Guid?>
+          - FindIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<MatchProposalId>
+          - FetchPublicIds(proposal: MatchProposal?, cancellationToken: CancellationToken): Task<ProposalPublicIds>
+          + RejectMatchProposal(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + CancelMatchProposal(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+      }
+
+      class MessagesController <<controller>> {
+          - messageCommandService: IMessageCommandService
+          - messageQueryService: IMessageQueryService
+          - publicIdQueryService: IPublicIdQueryService
+          - problemDetailsFactory: ProblemDetailsFactory
+
+          + GetMessages(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + SendMessage(matchProposalId: Guid, resource: SendMessageResource, cancellationToken: CancellationToken): Task<IActionResult>
+          + MarkMessagesAsRead(matchProposalId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          - FindIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<MatchProposalId>
+      }
+
+      class ReturnRoutesController <<controller>> {
+          - returnRouteCommandService: IReturnRouteCommandService
+          - returnRouteQueryService: IReturnRouteQueryService
+          - matchProposalQueryService: IMatchProposalQueryService
+          - shipmentRequestQueryService: IShipmentRequestQueryService
+          - executionContextFacade: IExecutionContextFacade
+          - publicIdQueryService: IPublicIdQueryService
+          - profilesService: IProfilesService
+          - problemDetailsFactory: ProblemDetailsFactory
+
+          + PublishReturnRoute(resource: PublishReturnRouteResource, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetReturnRouteById(returnRouteId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetReturnRoutes(cancellationToken: CancellationToken): Task<IActionResult>
+          + GetMyReturnRoutes(cancellationToken: CancellationToken): Task<IActionResult>
+          + SearchReturnRoutes(pickupLatitude: double, pickupLongitude: double, deliveryLatitude: double, deliveryLongitude: double, pickupFrom: DateTimeOffset, pickupUntil: DateTimeOffset, maxDistanceKm: double?, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetProposalsByReturnRoute(returnRouteId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetSuggestedShipmentRequests(returnRouteId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + CancelReturnRoute(returnRouteId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          - FindIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ReturnRouteId>
+          - FetchVehiclePublicIds(routes: IEnumerable<ReturnRoute>, cancellationToken: CancellationToken): Task<IReadOnlyDictionary<VehicleId, Guid>>
+          - ToResources(routes: IEnumerable<ReturnRoute>, cancellationToken: CancellationToken): Task<IEnumerable<ReturnRouteResource>>
+      }
+
+      class ShipmentRequestsController <<controller>> {
+          - shipmentRequestCommandService: IShipmentRequestCommandService
+          - shipmentRequestQueryService: IShipmentRequestQueryService
+          - matchProposalQueryService: IMatchProposalQueryService
+          - returnRouteQueryService: IReturnRouteQueryService
+          - profilesService: IProfilesService
+          - executionContextFacade: IExecutionContextFacade
+          - publicIdQueryService: IPublicIdQueryService
+          - problemDetailsFactory: ProblemDetailsFactory
+
+          + CreateShipmentRequest(resource: CreateShipmentRequestResource, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetShipmentRequestById(shipmentRequestId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetShipmentRequests(cancellationToken: CancellationToken): Task<IActionResult>
+          + GetOpenShipmentRequests(cancellationToken: CancellationToken): Task<IActionResult>
+          + GetMyShipmentRequests(cancellationToken: CancellationToken): Task<IActionResult>
+          + SearchOpenShipmentRequests(originLatitude: double, originLongitude: double, destinationLatitude: double, destinationLongitude: double, departureAt: DateTimeOffset, maxDistanceKm: double?, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetProposalsByShipmentRequest(shipmentRequestId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + GetSuggestedReturnRoutes(shipmentRequestId: Guid, cancellationToken: CancellationToken): Task<IActionResult>
+          + CancelShipmentRequest(shipmentRequestId: Guid, reason: string?, cancellationToken: CancellationToken): Task<IActionResult>
+          - FindIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<ShipmentRequestId>
+      }
+
+    }
+  }
+}
+
+MatchProposal "1" --> "1" MatchProposalId : id
+MatchProposal "1" --> "1" ShipmentRequestId : shipmentRequestId
+MatchProposal "1" --> "1" ReturnRouteId : returnRouteId
+MatchProposal "1" --> "1" EMatchProposalStatus : status
+Message "1" --> "1" MessageId : id
+Message "1" --> "1" MatchProposalId : matchProposalId
+Message "1" --> "1" UserId : senderUserId
+ReturnRoute "1" --> "1" ReturnRouteId : id
+ReturnRoute "1" --> "1" CarrierProfileId : carrierProfileId
+ReturnRoute "1" --> "1" VehicleId : vehicleId
+ReturnRoute "1" --> "0..1" DriverId : driverId
+ReturnRoute "1" --> "2" AddressPoint : origin / destination
+ReturnRoute "1" --> "1" EReturnRouteStatus : status
+ShipmentRequest "1" --> "1" ShipmentRequestId : id
+ShipmentRequest "1" --> "1" MerchantProfileId : merchantProfileId
+ShipmentRequest "1" --> "1" Cargo : cargo
+ShipmentRequest "1" --> "2" AddressPoint : pickup / delivery
+ShipmentRequest "1" --> "1" TimeWindow : pickupWindow
+ShipmentRequest "1" --> "1" EShipmentRequestStatus : status
+AddressPoint "1" --> "1" GeoLocation : location
+MatchProposalsController "1" --> "1" IMatchProposalCommandService : matchProposalCommandService
+MatchProposalsController "1" --> "1" IMatchProposalQueryService : matchProposalQueryService
+MatchProposalsController "1" --> "1" IPublicIdQueryService : publicIdQueryService
+MessagesController "1" --> "1" IMessageCommandService : messageCommandService
+MessagesController "1" --> "1" IMessageQueryService : messageQueryService
+MessagesController "1" --> "1" IPublicIdQueryService : publicIdQueryService
+ReturnRoutesController "1" --> "1" IReturnRouteCommandService : returnRouteCommandService
+ReturnRoutesController "1" --> "1" IReturnRouteQueryService : returnRouteQueryService
+ReturnRoutesController "1" --> "1" IMatchProposalQueryService : matchProposalQueryService
+ReturnRoutesController "1" --> "1" IShipmentRequestQueryService : shipmentRequestQueryService
+ReturnRoutesController "1" --> "1" IPublicIdQueryService : publicIdQueryService
+ShipmentRequestsController "1" --> "1" IShipmentRequestCommandService : shipmentRequestCommandService
+ShipmentRequestsController "1" --> "1" IShipmentRequestQueryService : shipmentRequestQueryService
+ShipmentRequestsController "1" --> "1" IMatchProposalQueryService : matchProposalQueryService
+ShipmentRequestsController "1" --> "1" IReturnRouteQueryService : returnRouteQueryService
+ShipmentRequestsController "1" --> "1" IPublicIdQueryService : publicIdQueryService
+IMatchProposalCommandService ..> MatchProposal : returns
+IMessageCommandService ..> Message : returns
+IReturnRouteCommandService ..> ReturnRoute : returns
+IShipmentRequestCommandService ..> ShipmentRequest : returns
+IMatchProposalQueryService ..> MatchProposal : returns
+IMessageQueryService ..> Message : returns
+IPublicIdQueryService ..> MatchProposal : uses
+IReturnRouteQueryService ..> ReturnRoute : returns
+IShipmentRequestQueryService ..> ShipmentRequest : returns
+ReturnRoute ..> Cargo : uses
+ReturnRoute ..> GeoLocation : uses
+ShipmentRequest ..> GeoLocation : uses
+IMatchProposalRepository ..> MatchProposal : manages
+IMessageRepository ..> Message : manages
+IReturnRouteRepository ..> ReturnRoute : manages
+IReturnRouteRepository ..> GeoLocation : uses
+IReturnRouteRepository ..> TimeWindow : uses
+IShipmentRequestRepository ..> ShipmentRequest : manages
+IShipmentRequestRepository ..> GeoLocation : uses
+IRouteMatchingService ..> ReturnRoute : uses
+IRouteMatchingService ..> ShipmentRequest : uses
+MatchProposalsController ..> MatchProposal : uses
+ReturnRoutesController ..> GeoLocation : creates
+ReturnRoutesController ..> TimeWindow : creates
+ReturnRoutesController ..> ReturnRoute : uses
+ShipmentRequestsController ..> GeoLocation : creates
+
+package "Service Execution & Monitoring Bounded Context" as bc3 {
+  package "Domain" as bc3_Domain {
+    package "Aggregates" as bc3_Domain_Aggregates {
+      class DeviationAlert <<aggregate root>> {
+          + Id: ulong
+          + TripId: ulong
+          + Latitude: double
+          + Longitude: double
+          + DeviationKm: decimal
+          + DetectedAt: DateTime
+          + NotifiedAt: DateTime?
+          + AcknowledgedAt: DateTime?
+      }
+
+      class Incident <<aggregate root>> {
+          - _evidences: List<IncidentEvidence>
+          + Id: ulong
+          + TripId: ulong
+          + ReportedByUserId: ulong
+          + Type: IncidentType
+          + Description: string
+          + Status: IncidentStatus
+          + Resolution: string?
+          + ReportedAt: DateTime
+          + ResolvedAt: DateTime?
+          + Evidences: IReadOnlyCollection<IncidentEvidence>
+
+          # Incident()
+          + Incident(tripId: ulong, reportedByUserId: ulong, type: IncidentType, description: string, now: DateTime)
+          + AddEvidence(s3Key: string, now: DateTime): IncidentEvidence
+          + Resolve(resolution: string, now: DateTime): void
+      }
+
+      class IncidentEvidence <<entity>> {
+          + Id: ulong
+          + IncidentId: ulong
+          + S3Key: string
+          + UploadedAt: DateTime
+
+          # IncidentEvidence()
+          + IncidentEvidence(incidentId: ulong, s3Key: string, uploadedAt: DateTime)
+      }
+
+      class IotDevice <<aggregate root>> {
+          + Id: ulong
+          + SerialNumber: string
+          + Status: IotDeviceStatus
+          + AssignedVehicleId: ulong?
+          + LoanedAt: DateTime?
+          + CreatedAt: DateTime
+
+          # IotDevice()
+          + IotDevice(serialNumber: string)
+          + LoanTo(vehicleId: ulong, now: DateTime): void
+          + Return(): void
+      }
+
+      class TrackingPoint <<aggregate root>> {
+          + Id: ulong
+          + TripId: ulong
+          + Latitude: double
+          + Longitude: double
+          + SpeedKmh: decimal?
+          + Source: TrackingSource
+          + RecordedAt: DateTime
+      }
+
+      class Trip <<aggregate root>> {
+          - _history: List<TripStatusChange>
+          + Id: ulong
+          + PublicId: Guid
+          + MatchProposalId: ulong
+          + DriverId: ulong?
+          + AgreedRate: decimal
+          + Currency: string
+          + Status: TripStatus
+          + PickedUpAt: DateTime?
+          + DeliveredAt: DateTime?
+          + ConfirmedAt: DateTime?
+          + CancelledAt: DateTime?
+          + CancelledByUserId: ulong?
+          + CancellationReason: string?
+          + TotalDistanceKm: decimal?
+          + CreatedAt: DateTimeOffset?
+          + UpdatedAt: DateTimeOffset?
+          + History: IReadOnlyCollection<TripStatusChange>
+          + IsClosed: bool
+          + IsOnTheRoad: bool
+
+          # Trip()
+          + Trip(matchProposalId: ulong, driverId: ulong?, agreedRate: decimal, currency: string, createdByUserId: ulong, now: DateTime)
+          + AssignDriver(driverId: ulong): Result<Trip, CommandError>
+          + PickUp(userId: ulong, now: DateTime): Result<Trip, CommandError>
+          + RegisterMovement(addedDistanceKm: double, userId: ulong, now: DateTime): void
+          + Deliver(userId: ulong, now: DateTime): Result<Trip, CommandError>
+          + Confirm(userId: ulong, now: DateTime): Result<Trip, CommandError>
+          + Cancel(userId: ulong, reason: string, now: DateTime): Result<Trip, CommandError>
+          - ChangeStatus(status: TripStatus, userId: ulong, now: DateTime): Trip
+      }
+
+      class TripStatusChange <<entity>> {
+          + Id: ulong
+          + TripId: ulong
+          + FromStatus: string?
+          + ToStatus: string
+          + ChangedByUserId: ulong?
+          + ChangedAt: DateTime
+
+          # TripStatusChange()
+          + TripStatusChange(fromStatus: TripStatus?, toStatus: TripStatus, changedByUserId: ulong?, changedAt: DateTime)
+      }
+
+    }
+    package "Repositories" as bc3_Domain_Repositories {
+      interface IDeviationAlertRepository <<repository>> {
+          + AddAsync(alert: DeviationAlert, cancellationToken: CancellationToken): Task<DeviationAlert>
+          + ListByTripAsync(tripId: ulong, cancellationToken: CancellationToken): Task<List<DeviationAlert>>
+          + FindLastOpenAsync(tripId: ulong, cancellationToken: CancellationToken): Task<DeviationAlert?>
+          + AcknowledgeAsync(alertId: ulong, tripId: ulong, now: DateTime, cancellationToken: CancellationToken): Task<bool>
+      }
+
+      interface IIncidentRepository <<repository>> {
+          + ListByTripAsync(tripId: ulong, cancellationToken: CancellationToken): Task<List<Incident>>
+          + FindWithEvidencesAsync(incidentId: ulong, tripId: ulong, cancellationToken: CancellationToken): Task<Incident?>
+      }
+
+      interface IIotDeviceRepository <<repository>> {
+          + ListAvailableAsync(count: int, cancellationToken: CancellationToken): Task<List<IotDevice>>
+          + ListByVehicleIdsAsync(vehicleIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<IotDevice>>
+      }
+
+      interface ITrackingPointRepository <<repository>> {
+          + AddAsync(point: TrackingPoint, cancellationToken: CancellationToken): Task<TrackingPoint>
+          + ListByTripAsync(tripId: ulong, cancellationToken: CancellationToken): Task<List<TrackingPoint>>
+          + FindLastAsync(tripId: ulong, cancellationToken: CancellationToken): Task<TrackingPoint?>
+      }
+
+      interface ITripRepository <<repository>> {
+          + FindByPublicIdAsync(publicId: Guid, includeHistory: bool, cancellationToken: CancellationToken): Task<Trip?>
+          + FindByProposalIdAsync(matchProposalId: ulong, cancellationToken: CancellationToken): Task<Trip?>
+          + ListByProposalIdsAsync(matchProposalIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<Trip>>
+      }
+
+    }
+    package "Services" as bc3_Domain_Services {
+      interface IExecutionQueryService <<query service>> {
+          + ListMyTripsAsync(userId: ulong, ct: CancellationToken): Task<List<TripView>>
+          + GetTripAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<TripView, CommandError>>
+          + ListHistoryAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<List<TripStatusChange>, CommandError>>
+          + ListTrackingPointsAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<List<TrackingPoint>, CommandError>>
+          + ListDeviationAlertsAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<List<DeviationAlert>, CommandError>>
+          + ListIncidentsAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<List<Incident>, CommandError>>
+          + ListMyIotDevicesAsync(userId: ulong, ct: CancellationToken): Task<List<IotDeviceView>>
+      }
+
+      interface IIncidentCommandService <<command service>> {
+          + Handle(command: ReportIncidentCommand, ct: CancellationToken): Task<Result<Incident, CommandError>>
+          + Handle(command: AddIncidentEvidenceCommand, ct: CancellationToken): Task<Result<Incident, CommandError>>
+          + Handle(command: ResolveIncidentCommand, ct: CancellationToken): Task<Result<Incident, CommandError>>
+      }
+
+      interface ITrackingCommandService <<command service>> {
+          + Handle(command: RecordTrackingPointCommand, ct: CancellationToken): Task<Result<TrackingResult, CommandError>>
+          + Handle(command: AcknowledgeDeviationAlertCommand, ct: CancellationToken): Task<Result<bool, CommandError>>
+      }
+
+      interface ITripCommandService <<command service>> {
+          + Handle(command: AssignDriverCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
+          + Handle(command: PickUpTripCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
+          + Handle(command: DeliverTripCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
+          + Handle(command: ConfirmTripCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
+          + Handle(command: CancelTripCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
+      }
+
+    }
+    package "Value Objects" as bc3_Domain_ValueObjects {
+      enum IncidentStatus {
+          Open
+          InReview
+          Resolved
+      }
+
+      enum IncidentType {
+          Damaged
+          Incomplete
+          Delay
+          Other
+      }
+
+      enum IotDeviceStatus {
+          Available
+          Loaned
+          Maintenance
+          Retired
+      }
+
+      enum TrackingSource {
+          Phone
+          Iot
+      }
+
+      enum TripStatus {
+          Scheduled
+          PickedUp
+          InTransit
+          Delivered
+          Confirmed
+          Cancelled
+      }
+
+    }
+  }
+  package "Interfaces" as bc3_Interfaces {
+    package "Controllers" as bc3_Interfaces_Controllers {
+      class IotDevicesController <<controller>> {
+          - queryService: IExecutionQueryService
+          - localizer: IStringLocalizer<SharedResource>
+
+          + ListMine(ct: CancellationToken): Task<IActionResult>
+      }
+
+      class TripsController <<controller>> {
+          - tripCommandService: ITripCommandService
+          - trackingCommandService: ITrackingCommandService
+          - incidentCommandService: IIncidentCommandService
+          - queryService: IExecutionQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + ListMine(ct: CancellationToken): Task<IActionResult>
+          + Get(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + History(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + AssignDriver(tripId: Guid, resource: AssignDriverResource, ct: CancellationToken): Task<IActionResult>
+          + PickUp(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + Deliver(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + Confirm(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + Cancel(tripId: Guid, resource: CancelTripResource, ct: CancellationToken): Task<IActionResult>
+          + ListTrackingPoints(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + RecordTrackingPoint(tripId: Guid, resource: RecordTrackingPointResource, ct: CancellationToken): Task<IActionResult>
+          + ListDeviationAlerts(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + AcknowledgeDeviationAlert(tripId: Guid, alertId: ulong, ct: CancellationToken): Task<IActionResult>
+          + ListIncidents(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + ReportIncident(tripId: Guid, resource: ReportIncidentResource, ct: CancellationToken): Task<IActionResult>
+          + AddIncidentEvidence(tripId: Guid, incidentId: ulong, resource: AddIncidentEvidenceResource, ct: CancellationToken): Task<IActionResult>
+          + ResolveIncident(tripId: Guid, incidentId: ulong, resource: ResolveIncidentResource, ct: CancellationToken): Task<IActionResult>
+      }
+
+    }
+  }
+}
+
+Incident "1" *-- "0..*" IncidentEvidence : evidences
+Incident "1" --> "1" IncidentType : type
+Incident "1" --> "1" IncidentStatus : status
+IotDevice "1" --> "1" IotDeviceStatus : status
+Trip "1" *-- "0..*" TripStatusChange : history
+Trip "1" --> "1" TripStatus : status
+TrackingPoint "1" --> "1" TrackingSource : source
+TripsController "1" --> "1" ITripCommandService : tripCommandService
+TripsController "1" --> "1" ITrackingCommandService : trackingCommandService
+TripsController "1" --> "1" IIncidentCommandService : incidentCommandService
+TripsController "1" --> "1" IExecutionQueryService : queryService
+IotDevicesController "1" --> "1" IExecutionQueryService : queryService
+ITripRepository ..> Trip : manages
+ITrackingPointRepository ..> TrackingPoint : uses / manages
+IDeviationAlertRepository ..> DeviationAlert : uses / manages
+IIncidentRepository ..> Incident : manages
+IIotDeviceRepository ..> IotDevice : manages
+IIncidentCommandService ..> Incident : returns
+IExecutionQueryService ..> TripStatusChange : returns
+IExecutionQueryService ..> TrackingPoint : returns
+IExecutionQueryService ..> DeviationAlert : returns
+IExecutionQueryService ..> Incident : returns
+TrackingPoint "0..*" --> "1" Trip : tripId
+DeviationAlert "0..*" --> "1" Trip : tripId
+Incident "0..*" --> "1" Trip : tripId
+
+package "Loyalty & Reputation Bounded Context" as bc4 {
+  package "Domain" as bc4_Domain {
+    package "Aggregates" as bc4_Domain_Aggregates {
+      class LoyaltyPointEntry <<aggregate root>> {
+          + {static} TripCompletedPoints: int
+          + {static} RatingGivenPoints: int
+          + Id: ulong
+          + UserId: ulong
+          + TripId: ulong?
+          + Points: int
+          + Reason: LoyaltyReason
+          + CreatedAt: DateTime
+
+          # LoyaltyPointEntry()
+          + LoyaltyPointEntry(userId: ulong, tripId: ulong?, points: int, reason: LoyaltyReason, now: DateTime)
+      }
+
+      enum LoyaltyReason {
+          TripCompleted
+          RatingGiven
+          Redemption
+          Adjustment
+      }
+
+      class Rating <<aggregate root>> {
+          + {static} MaxCommentLength: int
+          + Id: ulong
+          + TripId: ulong
+          + RaterUserId: ulong
+          + RatedUserId: ulong
+          + Score: byte
+          + Comment: string?
+          + CreatedAt: DateTime
+
+          # Rating()
+          + Rating(tripId: ulong, raterUserId: ulong, ratedUserId: ulong, score: byte, comment: string?, now: DateTime)
+      }
+
+    }
+    package "Repositories" as bc4_Domain_Repositories {
+      interface ILoyaltyPointEntryRepository <<repository>> {
+          + ListByUserAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<LoyaltyPointEntry>>
+          + GetBalanceAsync(userId: ulong, cancellationToken: CancellationToken): Task<int>
+          + ExistsAsync(userId: ulong, tripId: ulong, reason: LoyaltyReason, cancellationToken: CancellationToken): Task<bool>
+      }
+
+      interface IRatingRepository <<repository>> {
+          + ExistsAsync(tripId: ulong, raterUserId: ulong, cancellationToken: CancellationToken): Task<bool>
+          + ListReceivedAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<Rating>>
+          + ListGivenAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<Rating>>
+      }
+
+    }
+    package "Services" as bc4_Domain_Services {
+      interface IReputationCommandService <<command service>> {
+          + Handle(command: RateTripCommand, ct: CancellationToken): Task<Result<RatingView, CommandError>>
+          + Handle(command: RedeemPointsCommand, ct: CancellationToken): Task<Result<LoyaltyAccount, CommandError>>
+      }
+
+      interface IReputationQueryService <<query service>> {
+          + ListReceivedAsync(userId: ulong, ct: CancellationToken): Task<List<RatingView>>
+          + ListGivenAsync(userId: ulong, ct: CancellationToken): Task<List<RatingView>>
+          + GetSummaryAsync(userPublicId: Guid, ct: CancellationToken): Task<Result<ReputationSummary, CommandError>>
+          + GetLoyaltyAccountAsync(userId: ulong, ct: CancellationToken): Task<LoyaltyAccount>
+      }
+
+    }
+  }
+  package "Interfaces" as bc4_Interfaces {
+    package "Controllers" as bc4_Interfaces_Controllers {
+      class LoyaltyController <<controller>> {
+          - commandService: IReputationCommandService
+          - queryService: IReputationQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + Points(ct: CancellationToken): Task<IActionResult>
+          + Redeem(resource: RedeemPointsResource, ct: CancellationToken): Task<IActionResult>
+      }
+
+      class RatingsController <<controller>> {
+          - commandService: IReputationCommandService
+          - queryService: IReputationQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + Rate(resource: RateTripResource, ct: CancellationToken): Task<IActionResult>
+          + Received(ct: CancellationToken): Task<IActionResult>
+          + Given(ct: CancellationToken): Task<IActionResult>
+          + Summary(userId: Guid, ct: CancellationToken): Task<IActionResult>
+      }
+
+    }
+  }
+}
+
+LoyaltyPointEntry "1" --> "1" LoyaltyReason : reason
+RatingsController "1" --> "1" IReputationCommandService : commandService
+RatingsController "1" --> "1" IReputationQueryService : queryService
+LoyaltyController "1" --> "1" IReputationCommandService : commandService
+LoyaltyController "1" --> "1" IReputationQueryService : queryService
+IRatingRepository ..> Rating : manages
+ILoyaltyPointEntryRepository ..> LoyaltyPointEntry : manages
+
+package "Payment & Billing Bounded Context" as bc5 {
+  package "Domain" as bc5_Domain {
+    package "Aggregates" as bc5_Domain_Aggregates {
+      class CancellationCompensation <<aggregate root>> {
+          + TripId: ulong
+          + Amount: decimal
+          + Currency: string
+          + Status: CompensationStatus
+          + CreatedAt: DateTime
+          + SettledAt: DateTime?
+          + IsOpen: bool
+
+          # CancellationCompensation()
+          + CancellationCompensation(tripId: ulong, amount: decimal, currency: string, now: DateTime)
+          + ConfirmPaid(now: DateTime): void
+          + Waive(now: DateTime): void
+          + Dispute(): void
+          - Settle(status: CompensationStatus, now: DateTime): void
+      }
+
+      class FreightSettlement <<aggregate root>> {
+          + TripId: ulong
+          + Amount: decimal
+          + Currency: string
+          + MerchantMarkedPaidAt: DateTime?
+          + CarrierConfirmedAt: DateTime?
+          + ExternalReference: string?
+          + Status: SettlementStatus
+
+          # FreightSettlement()
+          + FreightSettlement(tripId: ulong, amount: decimal, currency: string)
+          + MarkPaid(externalReference: string?, now: DateTime): void
+          + ConfirmReceived(now: DateTime): void
+      }
+
+      class Plan <<aggregate root>> {
+          + Id: ushort
+          + Code: string
+          + Name: string
+          + MonitoringType: MonitoringType
+          + PricingUnit: PricingUnit
+          + Price: decimal
+          + Currency: string
+          + BillingPeriod: BillingPeriod
+          + MinVehicles: byte
+          + MaxVehicles: byte?
+          + IsActive: bool
+          + IncludesIot: bool
+
+          # Plan()
+          + AcceptsVehicleCount(count: int): bool
+          + PriceFor(vehicleCount: int): decimal
+      }
+
+      class Subscription <<aggregate root>> {
+          - _vehicles: List<SubscriptionVehicle>
+          + Id: ulong
+          + UserId: ulong
+          + PlanId: ushort
+          + Status: SubscriptionStatus
+          + CurrentPeriodStart: DateTime
+          + CurrentPeriodEnd: DateTime
+          + GatewaySubscriptionId: string?
+          + CancelledAt: DateTime?
+          + CreatedAt: DateTime
+          + Vehicles: IReadOnlyCollection<SubscriptionVehicle>
+          + IsActive: bool
+
+          # Subscription()
+          + Subscription(userId: ulong, planId: ushort, vehicleIds: IEnumerable<ulong>, gatewaySubscriptionId: string, now: DateTime)
+          + Renew(): void
+          + Cancel(now: DateTime): void
+      }
+
+      class SubscriptionPayment <<aggregate root>> {
+          + Id: ulong
+          + SubscriptionId: ulong
+          + Amount: decimal
+          + Currency: string
+          + Status: PaymentStatus
+          + GatewayPaymentId: string?
+          + PaidAt: DateTime?
+          + CreatedAt: DateTime
+
+          # SubscriptionPayment()
+          + {static} Simulated(subscriptionId: ulong, amount: decimal, currency: string, now: DateTime): SubscriptionPayment
+      }
+
+      class SubscriptionVehicle <<entity>> {
+          + SubscriptionId: ulong
+          + VehicleId: ulong
+          + AddedAt: DateTime
+
+          # SubscriptionVehicle()
+          + SubscriptionVehicle(vehicleId: ulong, addedAt: DateTime)
+      }
+
+    }
+    package "Repositories" as bc5_Domain_Repositories {
+      interface ICancellationCompensationRepository <<repository>> {
+          + ListByTripIdsAsync(tripIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<CancellationCompensation>>
+      }
+
+      interface IFreightSettlementRepository <<repository>> {
+          + ListByTripIdsAsync(tripIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<FreightSettlement>>
+      }
+
+      interface IPlanRepository <<repository>> {
+          + ListActiveAsync(cancellationToken: CancellationToken): Task<List<Plan>>
+          + ListAllAsync(cancellationToken: CancellationToken): Task<List<Plan>>
+          + FindByCodeAsync(code: string, cancellationToken: CancellationToken): Task<Plan?>
+      }
+
+      interface ISubscriptionPaymentRepository <<repository>> {
+          + ListBySubscriptionIdsAsync(subscriptionIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<SubscriptionPayment>>
+      }
+
+      interface ISubscriptionRepository <<repository>> {
+          + ListByUserAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<Subscription>>
+          + FindWithVehiclesAsync(id: ulong, cancellationToken: CancellationToken): Task<Subscription?>
+          + ListSubscribedVehicleIdsAsync(vehicleIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<ulong>>
+      }
+
+    }
+    package "Services" as bc5_Domain_Services {
+      interface IBillingQueryService <<query service>> {
+          + ListPlansAsync(ct: CancellationToken): Task<List<Plan>>
+          + ListMySubscriptionsAsync(userId: ulong, ct: CancellationToken): Task<List<SubscriptionView>>
+          + ListMySettlementsAsync(userId: ulong, ct: CancellationToken): Task<List<FreightSettlementView>>
+          + ListMyCompensationsAsync(userId: ulong, ct: CancellationToken): Task<List<CompensationView>>
+      }
+
+      interface ISettlementCommandService <<command service>> {
+          + Handle(command: MarkFreightPaidCommand, ct: CancellationToken): Task<Result<FreightSettlementView, CommandError>>
+          + Handle(command: ConfirmFreightReceivedCommand, ct: CancellationToken): Task<Result<FreightSettlementView, CommandError>>
+          + Handle(command: UpdateCompensationCommand, ct: CancellationToken): Task<Result<CompensationView, CommandError>>
+      }
+
+      interface ISubscriptionCommandService <<command service>> {
+          + Handle(command: SubscribeCommand, ct: CancellationToken): Task<Result<SubscriptionView, CommandError>>
+          + Handle(command: RenewSubscriptionCommand, ct: CancellationToken): Task<Result<SubscriptionView, CommandError>>
+          + Handle(command: CancelSubscriptionCommand, ct: CancellationToken): Task<Result<SubscriptionView, CommandError>>
+      }
+
+    }
+    package "Value Objects" as bc5_Domain_ValueObjects {
+      enum BillingPeriod {
+          Monthly
+      }
+
+      enum CompensationStatus {
+          Pending
+          PaidExternally
+          Waived
+          Disputed
+      }
+
+      enum MonitoringType {
+          Route
+          IotCargo
+          Full
+      }
+
+      enum PaymentStatus {
+          Pending
+          Paid
+          Failed
+          Refunded
+      }
+
+      enum PricingUnit {
+          PerVehicle
+          Package
+      }
+
+      enum SettlementStatus {
+          Pending
+          MarkedPaid
+          Settled
+      }
+
+      enum SubscriptionStatus {
+          Active
+          PastDue
+          Cancelled
+      }
+
+    }
+  }
+  package "Interfaces" as bc5_Interfaces {
+    package "Controllers" as bc5_Interfaces_Controllers {
+      class CancellationCompensationsController <<controller>> {
+          - commandService: ISettlementCommandService
+          - queryService: IBillingQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + ListMine(ct: CancellationToken): Task<IActionResult>
+          + ConfirmPaid(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + Waive(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + Dispute(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          - UpdateAsync(tripId: Guid, action: CompensationAction, ct: CancellationToken): Task<IActionResult>
+      }
+
+      class FreightSettlementsController <<controller>> {
+          - commandService: ISettlementCommandService
+          - queryService: IBillingQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + ListMine(ct: CancellationToken): Task<IActionResult>
+          + MarkPaid(tripId: Guid, resource: MarkFreightPaidResource?, ct: CancellationToken): Task<IActionResult>
+          + Confirm(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+      }
+
+      class PlansController <<controller>> {
+          - queryService: IBillingQueryService
+          - localizer: IStringLocalizer<SharedResource>
+
+          + List(ct: CancellationToken): Task<IActionResult>
+      }
+
+      class SubscriptionsController <<controller>> {
+          - commandService: ISubscriptionCommandService
+          - queryService: IBillingQueryService
+          - localizer: IStringLocalizer<SharedResource>
+          - UserId: ulong
+
+          + ListMine(ct: CancellationToken): Task<IActionResult>
+          + Subscribe(resource: SubscribeResource, ct: CancellationToken): Task<IActionResult>
+          + Renew(subscriptionId: ulong, ct: CancellationToken): Task<IActionResult>
+          + Cancel(subscriptionId: ulong, ct: CancellationToken): Task<IActionResult>
+      }
+
+    }
+  }
+}
+
+Plan "1" --> "1" MonitoringType : monitoringType
+Plan "1" --> "1" PricingUnit : pricingUnit
+Plan "1" --> "1" BillingPeriod : billingPeriod
+FreightSettlement "1" --> "1" SettlementStatus : status
+CancellationCompensation "1" --> "1" CompensationStatus : status
+Subscription "1" *-- "0..*" SubscriptionVehicle : vehicles
+Subscription "1" --> "1" SubscriptionStatus : status
+SubscriptionPayment "1" --> "1" PaymentStatus : status
+PlansController "1" --> "1" IBillingQueryService : queryService
+SubscriptionsController "1" --> "1" ISubscriptionCommandService : commandService
+SubscriptionsController "1" --> "1" IBillingQueryService : queryService
+FreightSettlementsController "1" --> "1" ISettlementCommandService : commandService
+FreightSettlementsController "1" --> "1" IBillingQueryService : queryService
+CancellationCompensationsController "1" --> "1" ISettlementCommandService : commandService
+CancellationCompensationsController "1" --> "1" IBillingQueryService : queryService
+IPlanRepository ..> Plan : manages
+ISubscriptionRepository ..> Subscription : manages
+ISubscriptionPaymentRepository ..> SubscriptionPayment : manages
+IFreightSettlementRepository ..> FreightSettlement : manages
+ICancellationCompensationRepository ..> CancellationCompensation : manages
+IBillingQueryService ..> Plan : returns
+Subscription "0..*" --> "1" Plan : planId
+SubscriptionPayment "0..*" --> "1" Subscription : subscriptionId
+
+' ---- Between bounded contexts (by identifier) ----
+ReturnRoute "0..*" --> "1" Vehicle : vehicleId
+ReturnRoute "0..*" --> "0..1" Driver : driverId
+ReturnRoute "0..*" --> "1" CarrierProfile : carrierProfileId
+ShipmentRequest "0..*" --> "1" MerchantProfile : merchantProfileId
+Message "0..*" --> "1" User : senderUserId
+Trip "0..1" --> "1" MatchProposal : matchProposalId
+Trip "0..*" --> "0..1" Driver : driverId
+IotDevice "0..*" --> "0..1" Vehicle : assignedVehicleId
+Rating "0..*" --> "1" Trip : tripId
+Rating "0..*" --> "1" User : raterUserId / ratedUserId
+LoyaltyPointEntry "0..*" --> "1" User : userId
+FreightSettlement "0..1" --> "1" Trip : tripId
+CancellationCompensation "0..1" --> "1" Trip : tripId
+Subscription "0..*" --> "1" User : userId
+SubscriptionVehicle "0..*" --> "1" Vehicle : vehicleId
+@enduml
