@@ -692,6 +692,10 @@ El 29/11/2026 se publicaron y desplegaron las siguientes versiones:
 
 El 30/11/2026 se integró a `main` la versión `v1.2.0` del Landing Page, que agrega la sección del video *About-the-Team*.
 
+En AWS Amplify, la aplicación `trazza-landingpage-webapp` registra el despliegue del Landing Page del 29/11/2026 a las 22:06 (hora de Lima), con la rama `main` y la URL pública del sitio.
+
+![Historial de despliegues del Landing Page en AWS Amplify](../assets/images/chapter5/sprint4/amplify-landing-deployments.png)
+
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
