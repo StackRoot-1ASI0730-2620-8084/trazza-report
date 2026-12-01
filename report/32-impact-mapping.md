@@ -1,4 +1,4 @@
-### 3.2. Impact Mapping
+## 3.2. Impact Mapping
 
 El Impact Mapping es una técnica visual y estratégica de planificación que conecta los objetivos del negocio digital con las características del producto de software a través de los actores y los comportamientos esperados. Permite alinear el desarrollo hacia la entrega de valor real, asegurando que cada funcionalidad implementada responda a una meta estratégica clara.
 

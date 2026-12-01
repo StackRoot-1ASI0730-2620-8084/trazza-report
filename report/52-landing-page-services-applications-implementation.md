@@ -22,8 +22,8 @@ En el Sprint Planning 1 el equipo definió el objetivo del Sprint y seleccionó 
 | Sprint 0 Retrospective Summary | N/A. Es el primer Sprint del proyecto. |
 | **Sprint Goal & User Stories** | |
 | Sprint 1 Goal | **Nuestro enfoque está en** ofrecer a los transportistas independientes con viajes de retorno vacíos y a los comerciantes MYPE de Lima una primera experiencia que les permita conocer los beneficios de Trazza y manifestar su interés en formar parte de su comunidad. **Creemos que esto entrega** a los transportistas independientes una oportunidad para aprovechar sus viajes de retorno vacíos y a los comerciantes MYPE una alternativa más sencilla y accesible para el envío de mercadería dentro de Lima, brindando a ambos segmentos una razón clara y confiable para registrarse. **Esto se confirmará cuando** visitantes de ambos segmentos puedan ingresar al portal público de Trazza, identificar los beneficios correspondientes a sus necesidades, consultar testimonios y completar el envío de sus datos de registro de acuerdo con su perfil. |
-| Sprint 1 Velocity | 5 Story Points |
-| Sum of Story Points | 5 Story Points (US04: 2, US05: 2, US25: 1) |
+| Sprint 1 Velocity | 6 Story Points |
+| Sum of Story Points | 6 Story Points (US04: 2, US05: 2, US25: 2) |
  
 #### 5.2.1.2. Aspect Leaders and Collaborators
  
