@@ -264,7 +264,7 @@ Los conteos consideran commits sin merges con fecha entre el 19 de septiembre y 
 <!-- Pendiente: capturas de GitHub Insights (Contributors) de trazza-webapp y trazza-website en el Sprint 2 -->
 <div align="center">
 
-![Foto](../assets/images/chapter5/sprint2/contribution.jpeg)
+![Foto](../assets/images/chapter5/Sprint2/contribution.jpeg)
 
 
 ![Foto](../assets/images/chapter5/Sprint2/insights.jpeg)
@@ -561,8 +561,8 @@ En esta sección se registra el avance en producto y en trabajo colaborativo del
 | Sprint 3 Retrospective Summary | El trabajo colaborativo, la distribución de responsabilidades por bounded context y el uso de GitFlow con Pull Requests facilitaron el desarrollo paralelo y la integración de los componentes de Trazza. Como oportunidades de mejora, se propone fortalecer la comunicación entre los responsables de cada módulo, realizar pruebas de integración con mayor anticipación y distribuir de manera equilibrada las actividades de corrección y validación, con el propósito de garantizar una entrega final organizada, consistente y de calidad.|
 | **Sprint Goal & User Stories** | |
 | Sprint 4 Goal |**Nuestro enfoque está en** ofrecer a los transportistas independientes y comerciantes MYPE de Lima una experiencia integral, intuitiva y confiable en Trazza, consolidando y mejorando las funcionalidades que les permiten conocer los beneficios del servicio, establecer acuerdos de transporte y completar sus operaciones. **Creemos que esto entrega** a los transportistas independientes una forma más eficiente y confiable de aprovechar sus viajes de retorno vacíos y gestionar sus servicios de transporte, y a los comerciantes MYPE una alternativa más sencilla y segura para concretar sus envíos y realizar el seguimiento de su mercadería, brindando a ambos segmentos mayor confianza y satisfacción durante toda la experiencia. **Esto se confirmará cuando** los usuarios de ambos segmentos puedan conocer la propuesta de valor de Trazza, registrarse, gestionar sus perfiles, publicar rutas o solicitudes de envío, concretar acuerdos de transporte, realizar el seguimiento del viaje, confirmar la entrega, gestionar la liquidación, calificarse mutuamente y consultar su historial de operaciones, sin errores que impidan completar el servicio y con las mejoras identificadas durante las iteraciones anteriores incorporadas.|
-| Sprint 4 Velocity |  |
-| Sum of Story Points |  |
+| Sprint 4 Velocity | 7 Story Points |
+| Sum of Story Points | 7 Story Points (US33: 1, US35: 2, US36: 1, US41: 3) |
 
 ![Sprint Planning 4 en Zoom con los cinco integrantes](../assets/images/chapter5/sprint4/sprint-planning-4.png)
 
@@ -589,32 +589,90 @@ Las tareas del Sprint 4 se iniciaron el miércoles 25/11/2026 y se completaron e
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **User Story** | | **Work-Item / Task** | | | | | |
 | **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-| — | Documentación: Project Report | T01 | Análisis de entrevistas | Actualizar el análisis de las entrevistas con los hallazgos de las transcripciones. | [Pendiente] | Checalla Apaza, Emanuel Renato | Done (30/11/2026, 9:00 a. m.) |
-| — | Documentación: Project Report | T02 | Event Storming Big Picture | Corregir el Event Storming *Big Picture* (escenario *As-Is*) y diferenciarlo del *Design Level*. | [Pendiente] | Checalla Apaza, Emanuel Renato | Done (30/11/2026, 9:00 a. m.) |
-| — | Documentación: Project Report | T03 | Diagrama de clases | Actualizar el diagrama de clases al estado actual del código. | [Pendiente] | Lozano Quispe, Fabricio Jofred | Done (29/11/2026, 11:00 p. m.) |
-| — | Documentación: Project Report | T04 | Diagrama Entidad-Relación | Actualizar el DER al estado actual de la base de datos. | [Pendiente] | Lozano Quispe, Fabricio Jofred | Done (29/11/2026, 11:00 p. m.) |
-| — | Documentación: Project Report | T05 | Registros de sprints anteriores | Completar las casillas y registros pendientes de los Sprints 1 a 3. | [Pendiente] | Medina Merma, Ingrid Melani | Done (29/11/2026, 12:00 p. m.) |
-| — | Documentación: Project Report | T06 | Registro del Sprint 4 | Actualizar la sección del Sprint 4 en el informe. | [Pendiente] | Medina Merma, Ingrid Melani | Done (29/11/2026, 12:00 p. m.) |
-| — | Landing Page | T07 | Sección About-the-Product | Incorporar la sección *About-the-Product* en la Landing Page. | [Pendiente] | Vite Celis, Rodrigo Matias | Done (30/11/2026, 3:00 p. m.) |
-| — | Landing Page | T08 | Publicación del video About-the-Team | Editar el video *About-the-Team* y publicarlo en la Landing Page. | [Pendiente] | Vite Celis, Rodrigo Matias | Done (30/11/2026, 3:00 p. m.) |
-| — | Web Application y Web Services | T09 | Integración con OpenStreetMap | Conectar la Web Application y los Web Services a la API de OpenStreetMap (OSM). | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done (30/11/2026, 8:00 p. m.) |
-| — | Documentación: Project Report | T10 | Product Backlog | Completar el Product Backlog del informe. | [Pendiente] | Peñaranda Caldas, Gabriel Augusto | Done (30/11/2026, 8:00 p. m.) |
-| — | Video About-the-Team | T11 | Contenido del video About-the-Team | Mejorar el video con imágenes de las reuniones del equipo, la experiencia personal de cada integrante en el curso y en el equipo, y observaciones basadas en el *Student Outcome 3* (comunicación efectiva). | [Pendiente] | Todos los integrantes | Done |
-| — | Exposición TB2 | T12 | Video de exposición | Grabar el video final de exposición. | [Pendiente] | Todos los integrantes | Done |
+| — | Documentación: Project Report | T01 | Análisis de entrevistas | Actualizar el análisis de las entrevistas con los hallazgos de las transcripciones. | 4 | Checalla Apaza, Emanuel Renato | Done (30/11/2026, 9:00 a. m.) |
+| — | Documentación: Project Report | T02 | Event Storming Big Picture | Corregir el Event Storming *Big Picture* (escenario *As-Is*) y diferenciarlo del *Design Level*. | 4 | Checalla Apaza, Emanuel Renato | Done (30/11/2026, 9:00 a. m.) |
+| — | Documentación: Project Report | T03 | Diagrama de clases | Actualizar el diagrama de clases al estado actual del código. | 5 | Lozano Quispe, Fabricio Jofred | Done (29/11/2026, 11:00 p. m.) |
+| — | Documentación: Project Report | T04 | Diagrama Entidad-Relación | Actualizar el DER al estado actual de la base de datos. | 4 | Lozano Quispe, Fabricio Jofred | Done (29/11/2026, 11:00 p. m.) |
+| — | Documentación: Project Report | T05 | Registros de sprints anteriores | Completar las casillas y registros pendientes de los Sprints 1 a 3. | 3 | Medina Merma, Ingrid Melani | Done (29/11/2026, 12:00 p. m.) |
+| — | Documentación: Project Report | T06 | Registro del Sprint 4 | Actualizar la sección del Sprint 4 en el informe. | 3 | Medina Merma, Ingrid Melani | Done (29/11/2026, 12:00 p. m.) |
+| US33 | Landing Page: Video About-the-Product | T07 | Sección About-the-Product | Incorporar la sección *About-the-Product* en la Landing Page. | 2 | Vite Celis, Rodrigo Matias | Done (30/11/2026, 3:00 p. m.) |
+| — | Landing Page | T08 | Publicación del video About-the-Team | Editar el video *About-the-Team* y publicarlo en la Landing Page. | 3 | Vite Celis, Rodrigo Matias | Done (30/11/2026, 3:00 p. m.) |
+| US41 | Fuente de Seguimiento del Viaje | T09 | Integración con OpenStreetMap | Conectar la Web Application y los Web Services a los servicios de OpenStreetMap: búsqueda de direcciones con Nominatim y rutas por calles con OSRM (mejoras de US08 y US09, ya contadas en el Sprint 2), y elección de la fuente de seguimiento del viaje (GPS del celular o simulador con dispositivos IoT simulados). | 8 | Peñaranda Caldas, Gabriel Augusto | Done (30/11/2026, 8:00 p. m.) |
+| — | Documentación: Project Report | T10 | Product Backlog | Completar el Product Backlog del informe. | 5 | Peñaranda Caldas, Gabriel Augusto | Done (30/11/2026, 8:00 p. m.) |
+| — | Video About-the-Team | T11 | Contenido del video About-the-Team | Mejorar el video con imágenes de las reuniones del equipo, la experiencia personal de cada integrante en el curso y en el equipo, y observaciones basadas en el *Student Outcome 3* (comunicación efectiva). | 6 | Todos los integrantes | Done |
+| — | Exposición TB2 | T12 | Video de exposición | Grabar el video final de exposición. | 4 | Todos los integrantes | Done |
+| US36 | Landing Page: Términos y Privacidad | T13 | Términos, privacidad y SEO | Crear las páginas de términos y condiciones y de política de privacidad, enlazarlas desde el Landing Page y agregar meta tags SEO. | 3 | Vite Celis, Rodrigo Matias | Done (29/11/2026, 6:35 p. m.) |
+| US35 | Landing Page: Cambio de Idioma | T14 | Idiomas en-US y es-419 | Usar los locales `en-US` (por defecto) y `es-419` en el Landing Page, la Web Application y los Web Services. | 3 | Peñaranda Caldas, Gabriel Augusto | Done (29/11/2026, 9:41 p. m.) |
+| — | Constraint: Web Services | T15 | Swagger UI y pruebas automatizadas | Publicar la documentación OpenAPI con Swagger UI y agregar pruebas unitarias y de aceptación de la API con xUnit. | 6 | Peñaranda Caldas, Gabriel Augusto | Done (29/11/2026, 10:02 p. m.) |
 
 
 #### 5.2.4.4. Development Evidence for Sprint Review
-En el Sprint 4 se registran los commits de consolidación, corrección y optimización de los repositorios trazza-platform, trazza-webapp, trazza-website y trazza-report. La siguiente tabla muestra los commits principales por bounded context.
+En el Sprint 4 se registran los commits de consolidación, corrección y optimización de los repositorios trazza-platform, trazza-webapp, trazza-website y trazza-report. La siguiente tabla muestra los commits principales del Sprint, entre el 25/11/2026 y el 30/11/2026 (hora de Lima). Los commits siguen Conventional Commits con un asunto corto y sin cuerpo, por lo que la columna *Commit Message Body* se indica con un guion.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| |  |  |   |  |  |
+| StackRoot-1ASI0730-2620-8084/trazza-platform | develop | a7c5b94 | feat: seed simulated iot devices | - | 27/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-platform | develop | 2f37cf4 | feat: choose gps simulator source | - | 27/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-platform | develop | 568dc79 | feat: add swagger ui | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-platform | develop | 9e0b2c7 | feat: support en-US and es-419 cultures | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-platform | develop | 0293687 | test: add unit and api acceptance tests | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-platform | develop | 330dea1 | chore: release v2.1.0 | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-platform | develop | f5d447d | fix(openapi): publish assembly version in api document | - | 30/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-webapp | develop | 7b1ad11 | feat: add gps simulator page | - | 27/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-webapp | develop | 05ac0af | feat: search addresses with nominatim | - | 27/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-webapp | develop | c2434b2 | feat: draw street routes with osrm | - | 27/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-webapp | develop | 2bf6aab | style: use primevue material preset | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-webapp | develop | 50785ca | feat: add legal links footer | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-webapp | develop | 50dac73 | chore: release v2.1.0 | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-website | develop | c7ce267 | feat: add landing testimonials | - | 27/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-website | develop | 2edbf39 | feat: add terms and privacy pages | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-website | develop | 6a31252 | feat: link legal pages and add SEO meta tags | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-website | develop | 8f285c2 | feat: use en-US and es-419 locales | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-website | develop | 315e597 | feat: add about-the-team video section | - | 30/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-website | develop | c0b4a78 | chore: release v1.2.0 | - | 30/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-report | develop | 748bc8c | docs: add sprint 4 sections and About the Team screenshot | - | 27/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-report | develop | d2f47ad | docs: add board screenshots and URLs to sprint backlog | - | 28/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-report | develop | 62720dd | doc(database-design): add dbml files for er diagrams | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-report | develop | 9c6246c | docs(class-diagrams): add updated PlantUML class diagrams by bounded context | - | 29/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-report | develop | 9783ce6 | docs(chapter2): rewrite 2.4 big picture event storming as-is and add event storming captures | - | 30/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-report | develop | cefd594 | docs(chapter4): add 4.6.1 design-level event storming | - | 30/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-report | develop | 768dcc7 | docs: add TB2 student outcome for Rodrigo Vite | - | 30/11/2026 |
+| StackRoot-1ASI0730-2620-8084/trazza-report | develop | 587b515 | docs: fill sprint backlog 4 | - | 30/11/2026 |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 Al cierre del Sprint 4, la Landing Page, la Web Application y los Web Services quedan consolidados en su versión final. La siguiente tabla resume las evidencias de ejecución que se presentarán en la revisión del Sprint, siguiendo el recorrido completo de ambos segmentos.
 
+| Evidence | Description | Related User Story | Status |
+| :--- | :--- | :--- | :--- |
+| Búsqueda de direcciones | Al publicar una ruta de retorno o una solicitud de envío, el usuario busca la dirección por texto y la Web App la ubica en el mapa con Nominatim (OpenStreetMap). | US08, US09 | Done |
+| Rutas por calles | El mapa del viaje y de la propuesta dibuja el recorrido real por calles con OSRM en lugar de una línea recta. | US15 | Done |
+| Fuente de seguimiento del viaje | El transportista elige si el viaje envía la ubicación desde el GPS de su celular o desde el simulador GPS, que usa los dispositivos IoT simulados `SIM-IOT-001` a `SIM-IOT-020`. | US41 | Done |
+| Funciones simuladas rotuladas | La verificación de identidad (RENIEC) y los dispositivos IoT se muestran como simulados, porque el prototipo no usa servicios reales. | US26, US41 | Done |
+| Evidencias de incidencias | Las incidencias del viaje registran sus evidencias como enlaces a las fotos. | US21 | Done |
+| Puntos de fidelidad en el menú | El menú lateral muestra la vista de puntos de fidelidad. | US40 | Done |
+| Tema e idiomas | La Web App usa el preset Material de PrimeVue y los idiomas `en-US` (por defecto) y `es-419` en los tres productos. | US35 | Done |
+| Enlaces legales | El pie de la Web App y del Landing Page enlaza los términos y condiciones y la política de privacidad. | US36 | Done |
+| Landing Page final | Testimonios, páginas legales, meta tags SEO y la sección del video *About-the-Team* (versión `v1.2.0`). | US25, US33, US36 | Done |
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+En el Sprint 4 la documentación de los Web Services se completó con Swagger UI, además de Scalar, ambos generados desde la misma especificación OpenAPI. La especificación publica la versión del ensamblado (`2.1.0`), y los mensajes de error se localizan en `en-US` o `es-419` según el encabezado `Accept-Language`. Los endpoints y su organización por tags no cambiaron respecto del Sprint 3 (sección 5.2.3.6).
+
+**Swagger UI:** [https://d3mwl1okiudzcg.cloudfront.net/swagger](https://d3mwl1okiudzcg.cloudfront.net/swagger)
+
+**Scalar:** [https://d3mwl1okiudzcg.cloudfront.net/scalar/v1](https://d3mwl1okiudzcg.cloudfront.net/scalar/v1)
+
+**Especificación OpenAPI:** [https://d3mwl1okiudzcg.cloudfront.net/openapi/v1.json](https://d3mwl1okiudzcg.cloudfront.net/openapi/v1.json)
+
+| Endpoint / Service | Method | Description | Documentation Evidence |
+| :--- | :---: | :--- | :--- |
+| `/swagger` | GET | Documentación interactiva con Swagger UI, que permite autenticarse con el token JWT y probar cada endpoint. | Swagger UI |
+| `/openapi/v1.json` | GET | Especificación OpenAPI con la versión `2.1.0` de Trazza Platform. | OpenAPI |
+| `/api/v1/iot-devices` | GET | Dispositivos IoT simulados que el transportista puede elegir como fuente de seguimiento. | Swagger UI · tag IotDevices |
+| `/api/v1/trips/{id}/tracking-points` | GET, POST | Puntos de seguimiento enviados desde el GPS del celular o desde el simulador. | Swagger UI · tag Trips |
+| `/api/v1/health` | GET | Estado de la API y de la conexión con la base de datos. | Swagger UI · tag Health |
+
+Además, el proyecto `Trazza.Platform.Tests` (xUnit) agrega pruebas unitarias del dominio (`MatchProposalTests`, `ValueObjectTests`) y pruebas de aceptación de la API (`ApiAcceptanceTests`) que levantan la aplicación con una base de datos en memoria. Se ejecutan con `dotnet test`.
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 En el Sprint 4 se redespliegan los artefactos finales de Trazza con las correcciones y mejoras del Sprint. La API se ejecuta sobre Kestrel como servicio systemd en Amazon EC2, detrás de Amazon CloudFront, con base de datos MySQL 8 en Amazon RDS; la Web Application y el Landing Page se publican en AWS Amplify Hosting.
@@ -628,5 +686,31 @@ El 29/11/2026 se publicaron y desplegaron las siguientes versiones:
 | Web Services (Trazza Platform) | `v2.1.0` | Amazon CloudFront + Amazon EC2 (systemd) + Amazon RDS (MySQL 8) | https://d3mwl1okiudzcg.cloudfront.net/api/v1 |
 | Documentación de los Web Services | `v2.1.0` | Amazon CloudFront + Amazon EC2 | https://d3mwl1okiudzcg.cloudfront.net/swagger · https://d3mwl1okiudzcg.cloudfront.net/scalar/v1 |
 
+El 30/11/2026 se integró a `main` la versión `v1.2.0` del Landing Page, que agrega la sección del video *About-the-Team*.
+
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
+
+En el Sprint 4 el equipo trabajó en los cuatro repositorios con GitFlow: las mejoras se desarrollaron en ramas `feature/*`, las correcciones en ramas `fix/*`, y todo se integró a `develop` mediante Pull Requests. Las versiones finales se integraron a `main` con Pull Requests de release: `trazza-platform` y `trazza-webapp` en `v2.0.0` y `v2.1.0`, y `trazza-website` en `v1.0.0`, `v1.1.0` y `v1.2.0`.
+
+| Team Member | GitHub Username | Repository | Commits | Pull Requests | Main Contribution |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| Checalla Apaza, Emanuel Renato | Emanuelca135 | trazza-report | 5 | 1 | Event Storming *Big Picture* (*As-Is*) y *Design Level*. |
+| Lozano Quispe, Fabricio Jofred | FabricioZz15 | trazza-report | 12 | 2 | Diagramas de clases y diagrama entidad-relación actualizados. |
+| Medina Merma, Ingrid Melani | Grini913 | trazza-report | 5 | 0 | Estructura de la sección del Sprint 4 y evidencias de los tableros de los Sprint Backlogs. |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | trazza-platform, trazza-webapp, trazza-website, trazza-report | 90 | 38 | Integración con OpenStreetMap, simulador GPS, Swagger UI y pruebas, idiomas, releases y despliegue, y actualización del informe. |
+| Vite Celis, Rodrigo Matias | rodriznnn | trazza-website, trazza-report | 5 | 5 | Páginas legales, SEO, sección *About-the-Team* y release `v1.2.0` del Landing Page. |
+
+Los conteos consideran commits sin merges en la rama `develop` con fecha entre el 25 y el 30 de noviembre de 2026 (hora de Lima). Los Pull Requests figuran a nombre de quien los abrió.
+
+<div align="center">
+
+![GitHub Contributors de trazza-platform en TB2](../assets/images/tb2-platform-contributors.png)
+
+![GitHub Contributors de trazza-webapp en TB2](../assets/images/tb2-webapp-contributors.png)
+
+![GitHub Contributors de trazza-website en TB2](../assets/images/tb2-website-contributors.png)
+
+![GitHub Contributors de trazza-report en TB2](../assets/images/tb2-report-contributors.png)
+
+</div>
