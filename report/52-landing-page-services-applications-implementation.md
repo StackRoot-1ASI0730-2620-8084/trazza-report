@@ -98,6 +98,8 @@ En el Sprint 1 se creó la aplicación en AWS Amplify Hosting para la rama `main
 
 ![Landing Page v1 deployed on AWS Amplify](../assets/images/trazzalandingpagedesplegada.jpeg)
 
+![Historial de despliegues del Landing Page en AWS Amplify](../assets/images/chapter5/sprint4/amplify-landing-deployments.png)
+
 
 #### 5.2.1.8. Team Collaboration Insights during Sprint
  
@@ -245,7 +247,7 @@ En el Sprint 2 se publicó la Web Application en AWS Amplify Hosting. La API sim
 | Fake API (json-server) | Amazon EC2 + DuckDNS | trazza-webapp / main (`server/`) | https://trazza-api.duckdns.org/api/v1 | Deployed (retirada en el Sprint 3) |
 
 
-<!-- Pendiente: captura del despliegue del Sprint 2 en AWS Amplify, en assets/images/chapter5/ -->
+![Historial de despliegues de la Web Application en AWS Amplify](../assets/images/chapter5/sprint4/amplify-webapp-deployments.png)
 
 
 #### 5.2.2.8. Team Collaboration Insights during Sprint
@@ -695,6 +697,10 @@ El 30/11/2026 se integró a `main` la versión `v1.2.0` del Landing Page, que ag
 En AWS Amplify, la aplicación `trazza-landingpage-webapp` registra el despliegue del Landing Page del 29/11/2026 a las 22:06 (hora de Lima), con la rama `main` y la URL pública del sitio.
 
 ![Historial de despliegues del Landing Page en AWS Amplify](../assets/images/chapter5/sprint4/amplify-landing-deployments.png)
+
+La aplicación `trazza-frontend-webapp` registra el despliegue de la Web Application `v2.1.0` del 29/11/2026 a las 22:06 (hora de Lima), con la rama `main`.
+
+![Historial de despliegues de la Web Application en AWS Amplify](../assets/images/chapter5/sprint4/amplify-webapp-deployments.png)
 
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
